@@ -12,7 +12,7 @@ fs.mkdirSync('.checks',{recursive:true})
 async function check(browser,short){
   const width=short?390:1366,height=short?844:768
   const p=await browser.newPage({viewport:{width,height},offline:!live,hasTouch:short})
-  const url=live?'http://127.0.0.1:4398/math-2026/'+(short?'short/':''):
+  const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(short?'short/':''):
     pathToFileURL(path.resolve('.renders/math-2026-'+(short?'short':'reader')+'.html')).href
   const issues=[]
   p.on('pageerror',e=>issues.push(e.message))

@@ -17,7 +17,7 @@ const notes=[
 ]
 const poses=[[-51,-17,-.04],[64,54,.039],[-36,34,-.096],[18,-48,.025],
   [43,6,.126],[57,-42,-.035],[-71,31,-.145],[-36,-38,-.013],[54,43,.13],[9,-32,-.047],[-21,22,.057]]
-function folio(v,i,local,front){
+function folio(v,i,local,front,short){
   const [,date,by,example]=notes[i],k='dec'+String.fromCharCode(65+i)
   const [x,y,a]=poses[i],u=i?1-ease(local,0,.57):0
   const dx=i%2?-1960:1810
@@ -32,11 +32,12 @@ function folio(v,i,local,front){
     v.text(v.word(k+'a'),0,-15,41,soft,1038)
     let label=example
     if(i===3)label=local<5?example:local<8?'1 + 8 = 9':local<11?'1 × 8 × 9 = 72':'2 × 3 = 6'
-    if(i===7&&local>7.1)label='x, y, z   >   2'
+    if(i===7&&local>(short?4.65:7.1))label='x, y, z   >   2'
     if(i===9&&local>7.32)label='rank   =   ord₁ L'
-    const ink=local>6.42&&[1,3,7,9].includes(i)?red:cobalt
+    const ink=local>(short&&i!==3?4.15:6.42)&&[1,3,7,9].includes(i)?red:cobalt
     v.text(label,0,125,109,ink,909)
-    v.fade(ease(local,6.62,7.14),()=>{
+    const caption=short&&i!==3?ease(local,3.96,4.4):ease(local,6.62,7.14)
+    v.fade(caption,()=>{
       v.line(-458,229,458,229,rule,1.2)
       v.text(v.word(k+'b'),0,281,42,navy,1026)
     })
@@ -65,14 +66,18 @@ export function december(v,{id,local:t,short,left,next}){
   const wide=[0,0,1910,0],tight=[x-Math.sin(r)*95,y+Math.cos(r)*95,1032,-r]
   const read=[x,y,1506,-r]
   const end=total-(next==='avalanche'?3.15:0)
-  const cam=pose(t,[[0,...wide],[1.31,...wide],[2.34,...read],[3.9,...read],
+  // The brief papers make one move to the result. A second push is
+  // reserved for the longer examples, with each step of abc on its own cue.
+  const cam=short&&i!==3?pose(t,[
+    [0,...wide],[.82,...wide],[2.16,...read],[end-1.32,...read],[end,...wide]
+  ]):pose(t,[[0,...wide],[1.31,...wide],[2.34,...read],[3.9,...read],
     [5.29,...(linger?tight:read)],[6.42,...(linger?tight:read)],[7.61,...read],
     [end-1.56,...read],[end,...wide]])
   v.start('#15315a')
   v.view(...cam)
   const stack=notes.map((_,j)=>j).filter(j=>j<=i&&(!short||[0,1,3,7,9].includes(j)))
   for(const j of stack){
-    folio(v,j,j===i?(i===3&&short?t*1.35:t):18,j===i||t<.48&&j===stack.at(-2))
+    folio(v,j,j===i?(i===3&&short?t*1.35:t):18,j===i||t<.48&&j===stack.at(-2),short)
   }
   if(next!=='avalanche'||left>=3.15)return
   for(let j=0;j<16;j++){

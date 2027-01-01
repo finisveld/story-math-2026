@@ -35,7 +35,7 @@ export function passage(from,to){
   if(from==='answer-line')return 'six'
   if(from==='shelves')return 'margin'
   if(/^last-[d-h]$/.test(from))return 'intertitle'
-  if(to==='gold')return 'medal'
+  if(to==='gold')return from==='spheres'?'medal':'margin'
   if(from==='gold')return 'archive'
   if(to==='mail'||to==='riemann')return 'phrase'
   if(to==='year-2026'||to==='year-2027')return 'year'

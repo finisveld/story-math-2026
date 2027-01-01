@@ -2,7 +2,7 @@
 import re
 
 from full_cues import schedule
-from short_voice import ROOT, recording_names
+from short_voice import ROOT
 
 # Pronunciation variants affect the recording input alone. Retain the author's
 # spelling in the listening script, captions and film metadata.
@@ -14,8 +14,8 @@ ENGLISH_READINGS = {
 
 # These two pickups have distinct filenames so an earlier take can be retained.
 PICKUPS = {
-    'honors': ('Tsimerman', "T'simmerman", '-pronounced'),
-    'riemann': ('Alpöge', 'Alp-uh-gay', '-reading-name'),
+    'honors': ('Tsimerman', "T'simmerman"),
+    'riemann': ('Alpöge', 'Alp-uh-gay'),
 }
 
 
@@ -39,18 +39,11 @@ def prepare(lang='zh'):
     if len(cues) != len(paragraphs):
         raise ValueError('Review full-script paragraph breaks against full_cues.py')
     takes = []
-    recordings = recording_names(cues, lang, full=True)
-    for n, ((scene, start), words) in enumerate(zip(cues, paragraphs), 1):
-        stem = next(recordings)
-        if scene == 'unity':
-            stem += '-grader' if n < len(cues) else '-workbooks'
+    for n, ((scene, start, stem), words) in enumerate(zip(cues, paragraphs, strict=True), 1):
         spoken = reading(lang, words)
         pickup = PICKUPS.get(scene) if lang == 'en' else None
         if pickup and pickup[0] in words:
-            spoken = words.replace(*pickup[:2])
-            stem += pickup[2]
-        elif spoken != words:
-            stem += '-reading'
+            spoken = words.replace(*pickup)
         source = folder / (stem + '.txt')
         if source.exists():
             if source.read_text(encoding='utf-8-sig').strip() != spoken:

@@ -106,7 +106,7 @@ def program():
     yield 'papers', 'score', 151, 3.0
     if not short:
         yield 'title-roll', 'score', 313, 1.7
-    yield 'closed', 'score', 67 if short else 16, 1.8
+    yield 'kakeya' if short else 'closed', 'score', 67 if short else 16, 1.8
     yield 'inbox-return', 'score', 317, 1.5
     yield 'riemann', 'score', 358, 2.2
     yield 'why', 'score', 158, 2.8

@@ -20,7 +20,7 @@ async function main(){
    const seek=ms=>p.evaluate(t=>window.mathDirectorFrame(t),ms)
    await seek(0)
    const {duration,cues}=await p.evaluate(()=>window.mathTiming())
-   assert.equal(cues.length,edition==='reader'?114:58)
+   assert.equal(cues.length,edition==='reader'?114:55)
    assert.equal(await p.locator('aside').isVisible(),false)
    const times=Object.fromEntries(cues.map(c=>[c.id,c.ms]))
    const letters=async ms=>{
@@ -34,11 +34,12 @@ async function main(){
        return p.locator('#titles').evaluate(list=>list.scrollTop/(list.scrollHeight-list.clientHeight))
      }
      assert.equal(await offset(0),0)
-     const middle=await offset(5700)
-     const marked=await offset(9500)
+     const hold=Number(await p.locator('#title-roll').getAttribute('data-hold'))
+     const middle=await offset(hold*.45)
+     const marked=await offset(hold*.8)
      assert.ok(middle>0&&middle<marked)
      assert.equal(await p.locator('#titles .focus-paper').count(),3)
-     assert.equal(await offset(5700),middle)
+     assert.equal(await offset(hold*.45),middle)
    }
    fs.writeFileSync('.checks/'+edition+'-timing.json',JSON.stringify({duration,cues},null,2))
    const stops=['answer-line','year-2026','unit-distance','unit-distance-detail','papers','papers-detail','inbox-return','shtuka','year-2027']

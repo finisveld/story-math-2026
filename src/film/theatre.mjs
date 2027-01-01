@@ -10,6 +10,7 @@ import {december} from './december.mjs'
 import {pies} from './pies.mjs'
 import {returns} from './returns.mjs'
 import {capSet} from './cap-set.mjs'
+import {notebooks} from './notebooks.mjs'
 
 const directions=new Map()
 function track(render,ids){
@@ -18,6 +19,7 @@ function track(render,ids){
 track(pies,'words steps')
 track(capSet,'cap')
 track(returns,'seven stability censorship escape tensor-curve')
+track(notebooks,'reciprocity')
 track(pointTables,'cohomology')
 track(exams,'aime gold-review library beyond')
 track(desk,'exam unity')

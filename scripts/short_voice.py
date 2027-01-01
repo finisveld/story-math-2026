@@ -19,59 +19,93 @@ ENGLISH = json.loads((ROOT/'scripts/film.en.json').read_bytes())
 
 # The film opens with the reader's 2020–2025 shots recut in short-opening.cjs.
 # The first nine takes use absolute milliseconds. From January on, each mark
-# is local to the reader shot. Two arrays mean Mandarin and English differ.
+# is local to the reader shot. Each language has its own marks.
 OPEN = [('arithmetic', 3180), ('words', 7860), ('steps', 11950), ('steps', 14640),
         ('silver', 21980), ('gold', 29330), ('library', 34300), ('library', 38300),
         ('beyond', 42100)]
-BODY = {
-    'first-pages': 540, 'footnote': 610, 'exam': ([470, 7150], [460]), 'curve': 720,
-    'unit-distance': ([520, 17500, 24500], [520, 16700, 24200]), 'unit-reveal': 960,
-    'product': 800, 'philadelphia': [730, -6500], 'kinetic': 750,
-    'critical': ([560, 7270], [600]), 'current': 510, 'papers': [430, 14220],
-    'unit-again': 630, 'names': 520, 'withdrawn': ([750, 6400], [510]), 'closed': 510,
-    'kakeya': 730, 'unforced': ([510, 7370], [460]),
-    'riemann': ([120, 6830, 13720], [120, 6530, 13700]),
-    'why': 860, 'december': 640, 'sphere-four': 720, 'abc': 620, 'beal': 530,
-    'rank': ([400, 8350], [400]), 'avalanche': 1640, 'cohomology': 15950,
-    'coefficient': 540, 'seven': 160, 'stability': 240, 'tensor-curve': ([300, 7540], [300, 6650]),
-    'reciprocity': 630, 'shtuka': ([550, 7950], [500]),
-    'triple': [2130, 11690], 'unity': [360, 6690],
+# Local milliseconds and recording stems. Paragraph numbers can change
+# without invalidating the existing readings of names or the shared pickups.
+MANDARIN = {
+    'first-pages': [(100, 'cut-first-pages')],
+    'footnote': [(420, '11-footnote')],
+    'exam': [(470, '12-exam'), (7150, '13-exam')],
+    'curve': [(210, 'cut-curve-short')],
+    'unit-distance': [(520, '15-unit-distance'), (17500, '16-unit-distance'), (24500, '17-unit-distance')],
+    'unit-reveal': [(410, '18-unit-reveal')],
+    'product': [(200, 'cut-product-short')],
+    'philadelphia': [(510, '20-philadelphia'), (11500, '21-philadelphia')],
+    'kinetic': [(440, '22-kinetic')],
+    'critical': [(330, '23-critical'), (7030, '24-critical')],
+    'current': [(510, '25-current')],
+    'papers': [(430, '26-papers'), (14220, '27-papers')],
+    'unit-again': [(730, 'cut-unit-again-short')],
+    'names': [(520, '29-names')],
+    'withdrawn': [(750, '30-withdrawn'), (6400, '31-withdrawn')],
+    'kakeya': [(340, 'cut-kakeya')],
+    'unforced': [(210, 'cut-unforced')],
+    'riemann': [(120, '36-riemann'), (6830, '37-riemann'), (13720, '38-riemann')],
+    'why': [(250, 'cut-why')],
+    'december': [(640, '40-december')],
+    'sphere-four': [(340, '41-sphere-four')],
+    'abc': [(620, '42-abc')],
+    'beal': [(530, '43-beal')],
+    'rank': [(240, '44-rank'), (7670, '45-rank')],
+    'avalanche': [(1640, '46-avalanche')],
+    'cohomology': [(12470, 'cut-cohomology-short')],
+    'coefficient': [(120, 'cut-coefficient')],
+    'seven': [(160, 'dec31-seven-1')],
+    'stability': [(240, 'dec31-stability-1')],
+    'tensor-curve': [(300, 'dec31-tensor-curve-1'), (7540, 'dec31-tensor-curve-2-volume')],
+    'reciprocity': [(200, 'cut-reciprocity-short')],
+    'shtuka': [(550, '50-shtuka'), (7950, '51-shtuka')],
+    'triple': [(2130, '52-triple'), (11690, '53-triple')],
+    'unity': [(360, '54-unity-grader'), (6690, '55-unity-workbooks')],
 }
+
+ENGLISH_CUES = {
+    'first-pages': [(100, 'cut-first-pages')],
+    'footnote': [(420, '11-footnote')],
+    'exam': [(260, 'cut-exam')],
+    'curve': [(210, 'cut-curve-short')],
+    'unit-distance': [(520, '14-unit-distance'), (16700, '15-unit-distance-reading'), (24200, '16-unit-distance-reading')],
+    'unit-reveal': [(410, '17-unit-reveal')],
+    'product': [(200, 'cut-product-short')],
+    'philadelphia': [(510, '19-philadelphia'), (11500, '20-philadelphia')],
+    'kinetic': [(440, '21-kinetic-reading')],
+    'critical': [(360, '22-critical')],
+    'current': [(320, 'cut-current-short')],
+    'papers': [(430, '24-papers'), (14220, '25-papers')],
+    'unit-again': [(730, 'cut-unit-again-short')],
+    'names': [(520, '27-names')],
+    'withdrawn': [(510, '28-withdrawn')],
+    'kakeya': [(340, 'cut-kakeya')],
+    'unforced': [(210, 'cut-unforced')],
+    'riemann': [(120, '32-riemann-reading-name'), (6530, '33-riemann'), (13700, '34-riemann')],
+    'why': [(250, 'cut-why')],
+    'december': [(460, 'cut-december-short')],
+    'sphere-four': [(340, '37-sphere-four')],
+    'abc': [(620, '38-abc')],
+    'beal': [(530, '39-beal')],
+    'rank': [(770, 'cut-rank-short')],
+    'avalanche': [(1640, '41-avalanche')],
+    'cohomology': [(12470, 'cut-cohomology-short')],
+    'coefficient': [(120, 'cut-coefficient')],
+    'seven': [(160, 'dec31-seven-1')],
+    'stability': [(240, 'dec31-stability-1')],
+    'tensor-curve': [(300, 'dec31-tensor-curve-1-line'), (6650, 'dec31-tensor-curve-2-volume')],
+    'reciprocity': [(200, 'cut-reciprocity-short')],
+    'shtuka': [(500, '45-shtuka')],
+    'triple': [(2130, '46-triple'), (11690, '47-triple')],
+    'unity': [(360, '48-unity-grader'), (6690, '49-unity-workbooks')],
+}
+
 # Preserve spelling in the recording book and subtitles.
 READINGS = {
-    '15-unit-distance': ('Erdős', 'Erdish'),
-    '16-unit-distance': ('Erdős', 'Erdish'),
-    '21-kinetic': ('Wang and Zahl', 'Wong and Zahl'),
-    '32-riemann': ('Alpöge', 'Alp-uh-gay'),
+    '15-unit-distance-reading': ('Erdős', 'Erdish'),
+    '16-unit-distance-reading': ('Erdős', 'Erdish'),
+    '21-kinetic-reading': ('Wang and Zahl', 'Wong and Zahl'),
+    '32-riemann-reading-name': ('Alpöge', 'Alp-uh-gay'),
 }
-
-
-# A recording is independent of its location in the edit. Keep the original
-# take numbers on disk and give the December pickups descriptive names.
-def recording_names(cues, lang, full=False):
-    index = 0
-    pickups = {}
-    for scene, _ in cues:
-        if scene in ('seven', 'stability', 'censorship', 'escape', 'tensor-curve'):
-            pickups[scene] = pickups.get(scene, 0) + 1
-            number = pickups[scene]
-            stem = f'dec31-{scene}-{number}'
-            if scene == 'tensor-curve':
-                # Both cuts refer to a volume of the research series, distinct
-                # from the exercise books on Nelson's desk.
-                if number == (3 if full else 2):
-                    stem += '-volume'
-                elif lang == 'en' and number == (2 if full else 1):
-                    stem += '-line'
-            yield stem
-            continue
-        index += 1
-        if not full:
-            yield f'{index:02}-{scene}'
-            continue
-        # The original library check followed the two takes on shtukas.
-        offset = {'check-gln': 2, 'shtuka': -1}.get(scene, 0)
-        yield f'{index + offset:03}'
 
 
 def schedule():
@@ -88,27 +122,16 @@ def prepare(lang):
     text = (ROOT / f'narration/{lang}-short.txt').read_text(encoding='utf-8').strip()
     paragraphs = re.split(r'\n\s*\n', text)
     at, duration = schedule()
-    cues = list(OPEN)
-    for scene, marks in BODY.items():
-        if isinstance(marks, tuple):
-            marks = marks[lang == 'en']
-        for local in marks if isinstance(marks, list) else [marks]:
-            # Back-time the venue to the page turn after the magazine.
-            anchor = at[scene] if local >= 0 else next(t for t in at.values() if t > at[scene])
-            cues.append((scene, anchor + local))
+    cues = [(scene, ms, f'{n:02}-{scene}') for n, (scene, ms) in enumerate(OPEN, 1)]
+    sheet = {'zh': MANDARIN, 'en': ENGLISH_CUES}[lang]
+    cues.extend((scene, at[scene]+ms, stem) for scene, pairs in sheet.items() for ms, stem in pairs)
     if len(cues) != len(paragraphs):
         raise ValueError('Review short-script paragraph breaks')
     result = []
-    recordings = recording_names(cues, lang)
-    for n, ((scene, start), words) in enumerate(zip(cues, paragraphs), 1):
+    for n, ((scene, start, stem), words) in enumerate(zip(cues, paragraphs, strict=True), 1):
         key = f'{n:02}-{scene}'
-        reading = lang == 'en' and key in READINGS
-        spoken = words.replace(*READINGS[key]) if reading else words
-        stem = next(recordings) + ('-reading' if reading else '')
-        if reading and key == '32-riemann':
-            stem += '-name'
-        if scene == 'unity':
-            stem += '-grader' if n < len(cues) else '-workbooks'
+        reading = lang == 'en' and stem in READINGS
+        spoken = words.replace(*READINGS[stem]) if reading else words
         source = folder / (stem + '.txt')
         if source.exists():
             if source.read_text(encoding='utf-8-sig').strip() != spoken:

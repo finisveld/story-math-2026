@@ -37,7 +37,7 @@ test('the correct answer precedes the wrong explanation in the short recording',
   assert.ok(sourceTime(at,38300)-at.library>5130)
 })
 
-for (const [lang,count] of [['zh',59],['en',53]]) {
+for (const [lang,count] of [['zh',57],['en',52]]) {
   test(lang+' uses nine opening takes and resumes with the January proof', () => {
     const copy=readFileSync(new URL('../narration/'+lang+'-short.txt',import.meta.url),'utf8').trim()
     const paragraphs=copy.split(/\r?\n\r?\n/u)

@@ -11,7 +11,7 @@ require('node:fs').mkdirSync('.checks',{recursive:true})
 
 async function check(browser,short){
   const width=short?390:1366,height=short?844:768
-  const url=live?'http://127.0.0.1:4398/math-2026/'+(en?'en/':'')+(short?'short/':''):
+  const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(en?'en/':'')+(short?'short/':''):
     pathToFileURL(path.resolve('.renders/math-2026-'+(short?'short':'reader')+(en?'-en':'')+'.html')).href
   const p=await browser.newPage({viewport:{width,height},offline:!live,hasTouch:short})
   const issues=[]
@@ -46,49 +46,70 @@ async function check(browser,short){
   await p.mouse.click(54,64)
   await p.waitForFunction(()=>document.querySelector('#score').currentTime>.1)
   const snap=name=>p.screenshot({path:'.checks/'+(en?'en-':'')+width+'-beat-'+name+'.png'})
-  const wheel=async id=>{
-    const delta=await p.locator('#'+id).evaluate(el=>el.offsetTop-scrollY)
-    await p.mouse.wheel(0,delta)
-    await p.waitForFunction(id=>Math.abs(scrollY-document.getElementById(id).offsetTop)<2,id)
-    return p.evaluate(()=>scrollY)
+  // A manual stop now holds its exact frame. Move through the pinned part of
+  // the article with the wheel, then let Play carry the typed lines and accents.
+  const wheel=async(id,ms=0)=>{
+    await p.mouse.move(75,90)
+    const top=await p.locator('#'+id).evaluate((s,t)=>Math.round(s.offsetTop+
+      (s.offsetHeight-s.firstElementChild.offsetHeight)*t/Number(s.dataset.hold)),ms)
+    const delta=top-await p.evaluate(()=>scrollY)
+    if(delta)await p.mouse.wheel(0,delta)
+    await p.waitForFunction(y=>Math.abs(scrollY-y)<2,top)
+    await p.waitForTimeout(360)
+    assert.equal(await p.locator('#play').getAttribute('aria-pressed'),'false')
+    return top
+  }
+  const play=async()=>{
+    await p.click('#gear')
+    await p.click('#play')
+    await p.waitForSelector('#play[aria-pressed=true]',{state:'attached'})
   }
   for(const [id,fx] of [['unit-reveal','press'],['current','pressure'],['riemann','converge']]){
     if(id==='riemann'){
-      const oldTop=await wheel('inbox-return')
+      await wheel('inbox-return',5500)
       assert.match(await p.locator('#inbox-return h2').innerText(),en?/Please stop sending me DeepSeek/:/不要投稿Deepseek/)
       await p.waitForSelector('#inbox-return .dispatches[data-rolling]')
       await p.waitForFunction(()=>Array.from(document.querySelectorAll('#inbox-return .dispatch'))
         .filter(e=>getComputedStyle(e).visibility==='visible'&&+getComputedStyle(e).opacity>.95).length===15)
       await snap('old-posts')
+      await wheel('inbox-return',7250)
       await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.original')).opacity===1)
       assert.match(await pile.locator('.original').innerText(),/humans and AIs in 2050/)
       assert.match(await pile.locator('.interview .speaker').innerText(),en?/Terence Tao/:/陶哲轩说/)
       assert.equal(await pile.locator('.estimate b').textContent(),'2050')
       assert.ok((await p.locator('.exchange-note a').first().getAttribute('href')).includes('bAnwMdfcMVw&t=1106s'))
       await snap('interview')
+      await wheel('inbox-return',9200)
       await p.waitForFunction(()=>{
         const left=document.querySelector('.past-sheet').getBoundingClientRect()
         const right=document.querySelector('.reply-sheet').getBoundingClientRect()
         return left.width>0&&left.x<0&&right.x>0&&Math.abs(left.right-right.left)<1
       })
+      await wheel('inbox-return',9900)
       await p.waitForFunction(()=>document.querySelector('.reply-sheet').style.transform==='translateX(0%)')
       assert.match(await pile.locator('.elapsed').textContent(),en?/35 days later/:/35 天后/)
       await snap('elapsed')
+      await wheel('inbox-return',11670)
       await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.today span')).opacity===1)
       assert.equal(await pile.locator('.reply-sheet .speaker').evaluate(e=>+getComputedStyle(e).opacity),1)
+      const oldTop=await wheel('inbox-return',12500)
       await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.today strong')).opacity===1)
       assert.equal(await pile.locator('.reply-sheet .speaker').textContent(),en?'Levent Alpöge says':'Levent Alpöge 说')
       assert.equal(await pile.locator('.today').textContent(),en?'No. Today.':'不，就在今天。')
       assert.match(await p.locator('.exchange-note').innerText(),en?/We wrote/:/拟写/)
       await snap('today')
       assert.equal(await p.evaluate(()=>scrollY),oldTop)
+      await wheel('inbox-return',13600)
       await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.past-sources')).opacity===1)
       await p.locator('.past-sources').click()
       await p.waitForFunction(()=>location.hash==='#old-doubts'&&document.querySelector('#old-doubts').getBoundingClientRect().top<innerHeight)
       await p.locator('#old-doubts > p a[href="#inbox-return"]').click()
+      await p.waitForFunction(()=>location.hash==='#inbox-return')
+      await wheel('inbox-return',2000)
       await p.waitForSelector('#inbox-return .dispatches[data-rolling]')
     }
-    const top=await wheel(id)
+    await wheel(id)
+    await play()
     if(id==='riemann'){
       await p.waitForSelector('#riemann .bulletin[data-rolling]')
       assert.equal(await p.locator('#riemann .display .letter-wait').count(),en?'Riemann hypothesis'.length:4)
@@ -103,12 +124,12 @@ async function check(browser,short){
     }
     if(id==='riemann'){
       assert.equal(await response.locator('.replies').count(),2)
-      for(const group of [0,1]){
-        await p.waitForFunction(i=>+getComputedStyle(document.querySelectorAll('.replies')[i].lastElementChild).opacity>.95,group)
-        const visible=await response.locator('.replies').evaluateAll(groups=>groups.map(g=>
-          Array.from(g.children).filter(e=>+getComputedStyle(e).opacity>.95).length))
-        assert.deepEqual(visible,group?[0,4]:[4,0])
-        await snap(group?'questions':'echoes')
+      for(const group of ['first','second']){
+        await p.waitForFunction(name=>+getComputedStyle(document.querySelector('.echo[data-screening='+name+']')).opacity>.95,group)
+        const visible=await response.locator('.echo').evaluateAll(items=>items
+          .filter(el=>el.getClientRects().length&&+getComputedStyle(el).opacity>.95).map(el=>el.dataset.screening))
+        assert.deepEqual(visible,[group])
+        await snap(group==='first'?'echoes':'questions')
       }
       assert.match(await response.locator('.echo b').last().textContent(),en?/Will humans be able to read it/:/人类又是否能够读懂它/)
     }
@@ -117,7 +138,7 @@ async function check(browser,short){
     assert.equal(await voices.last().isVisible(),false)
     await voices.last().waitFor({state:'visible'})
     await p.waitForFunction(id=>+getComputedStyle(document.querySelector('#'+id+' .voice:last-child')).opacity===1,id)
-    assert.equal(await p.evaluate(()=>scrollY),top)
+    assert.ok(await p.locator('#'+id+' article').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<2))
     const sample=await p.evaluate(()=>({
       effects:window.heard,hidden:document.hidden,score:document.querySelector('#score').paused,
       states:Array.from(document.querySelectorAll('audio[data-effect]'),a=>[a.dataset.effect,a.currentTime,a.error?.code])
@@ -125,6 +146,7 @@ async function check(browser,short){
     assert.equal(sample.effects.at(-1),fx,JSON.stringify(sample))
     assert.equal(await voices.count(),3)
     assert.ok(await voices.evaluateAll(links=>links.every(a=>a.href.startsWith('https://')&&a.target==='_blank')))
+    await p.click('#gear')
     await snap(id)
   }
   assert.equal(await response.isVisible(),false)
@@ -132,14 +154,17 @@ async function check(browser,short){
   await p.waitForFunction(()=>location.hash==='#riemann-press'&&document.querySelector('#riemann-press').getBoundingClientRect().top<innerHeight)
   await snap('archive')
   await p.locator('#riemann-press > a').click()
+  await p.waitForFunction(()=>location.hash==='#riemann')
+  await wheel('riemann',800)
   await p.waitForSelector('#riemann .bulletin[data-rolling]')
   await p.click('#gear')
   await p.click('#music')
   await p.click('#gear')
-  await wheel('kakeya')
+  await wheel('kakeya',4300)
   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#kakeya .dimensions i:last-child')).opacity===1)
   await snap('needle')
   await wheel('unit-reveal')
+  await wheel('unit-reveal',3800)
   await p.waitForSelector('#unit-reveal .voice')
   assert.deepEqual(await p.evaluate(()=>window.heard),['press','pressure','converge'])
   await p.emulateMedia({reducedMotion:'reduce'})

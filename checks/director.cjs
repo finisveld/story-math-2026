@@ -57,7 +57,7 @@ try{
       if(index<rows.length-1){
         const half=Number(s.dataset.travel)/2
         step(half)
-        if(!long&&s.id==='spheres'&&(!q('#gold figure')||q('#projection')))bad.push('medal')
+        if(!long&&s.id==='mail'&&(!q('#gold figure')||q('#projection')))bad.push('medal')
         step(half)
       }
     }
@@ -94,7 +94,7 @@ try{
   },long)
   console.log(result,errors)
   assert.deepEqual(errors,[])
-  assert.equal(result.count,long?112:56)
+  assert.equal(result.count,long?112:53)
   assert.deepEqual(result.bad,[])
   assert.ok(Math.abs(result.end)<=1)
   assert.equal(result.paused,'false')

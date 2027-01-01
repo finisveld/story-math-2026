@@ -60,7 +60,7 @@ export function magazine(v,{id,local:t,left,next}){
   v.line(2590,-582,2590,652,gold,3)
   v.text(v.word('ceremony'),3480,-272,54,gold,1121)
   for(const [i,[medal,person]] of [['abacus','Shayan Oveis Gharan'],['gauss','Yurii Nesterov'],['chern','Graeme Segal'],['leela','Hannah Fry']].entries()){
-    const y=-104+i*146,active=!first&&!hall&&Math.min(3,Math.floor((t-1.47)/3.99))===i
+    const y=-104+i*146,active=!first&&!hall&&Math.min(3,Math.floor((t-1.47)/2))===i
     v.line(2864,y-72,4076,y-72,'#9fb7ff55',1.6)
     v.text(v.word(medal),2864,y,50,active?gold:pale,413,'left')
     v.text(person,4076,y,68,active?gold:paper,721,'right')

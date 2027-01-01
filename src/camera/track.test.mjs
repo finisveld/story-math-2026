@@ -52,6 +52,8 @@ test('a taller than screen page keeps ordinary scrolling and suppresses coasting
 test('both editions land on the same page and equation after optional inserts',()=>{
   for(const id of ['routes','current'])assert.equal(passage(id,'papers'),'sheet')
   for(const id of ['calendar','letter'])assert.equal(passage(id,'last-line'),'sum')
+  assert.equal(passage('spheres','gold'),'medal')
+  assert.equal(passage('mail','gold'),'margin')
   assert.equal(passage('gold','library'),'archive')
   assert.equal(passage('library','year-2026'),passage('last-line','year-2027'))
 })

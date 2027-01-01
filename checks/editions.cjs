@@ -23,7 +23,7 @@ async function check(browser,root,short,js){
   async function verify(url,count){
     await page.waitForURL(href=>href.origin===new URL(url).origin&&href.pathname.replace(/\/index\.html$/,'/')===new URL(url).pathname.replace(/\/index\.html$/,'/'))
     assert.equal(await page.locator('main section').count(),count)
-    assert.equal(await page.locator('section[data-long]').count(),count-56)
+    assert.equal(await page.locator('section[data-long]').count(),count-53)
     assert.equal(await page.locator('dialog li').count(),386)
     const {edition}=await import('../src/edition.mjs')
     const rows=edition(count===112)
@@ -56,9 +56,9 @@ async function check(browser,root,short,js){
       assert.equal(await page.locator('aside').isVisible(),false)
     }
     await change()
-    await verify(short,56)
+    await verify(short,53)
     if(js){
-      await expect('#closed',0)
+      await expect('#withdrawn',0)
       assert.equal(await page.locator('#music').getAttribute('aria-checked'),'false')
       assert.ok(await page.locator('#score').evaluate(audio=>audio.paused))
       await jump('#unit-distance')

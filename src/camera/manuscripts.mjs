@@ -59,7 +59,7 @@ function page(section){
   }
   return {el,bounds,pick,find,runs,type,clip:el.style.clipPath}
 }
-const stopWords=['暂停','停止','关闭','不再','停收','投稿','提交','封']
+const stopWords=['关了','closed the comments','暂停','停止','关闭','不再','停收','投稿','提交','封']
 // Resolve both literal choices before trying synonyms in the body. Use the
 // same reservation at both ends of the penalty page, including on a seek.
 function choices(p){

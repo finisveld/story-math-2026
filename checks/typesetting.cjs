@@ -44,8 +44,12 @@ async function run(){
   const failures=[]
   try{
     for(const cut of ['reader','short']){
-      const page=await browser.newPage({offline:true})
-      await page.goto(pathToFileURL(path.resolve('.renders/math-2026-'+cut+'.html')).href+'?studio&film')
+      const live=process.argv.includes('--dev')
+      const page=await browser.newPage({offline:!live})
+      const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(cut==='short'?'short/':''):
+        pathToFileURL(path.resolve('.renders/math-2026-'+cut+'.html')).href
+      await page.goto(url+'?studio&film')
+      await page.waitForFunction(()=>typeof window.mathDirectorFrame==='function')
       for(const [width,height] of sizes){
         await page.setViewportSize({width,height})
         await page.evaluate(()=>window.mathDirectorFrame(0))

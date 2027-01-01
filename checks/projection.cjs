@@ -77,7 +77,23 @@ async function check(browser,cut,en){
     assert.deepEqual(visible,[expected],file+' reaction at '+offset)
   }
   assert.equal(at.reciprocity-at.seven,cut==='full'?60000:30000)
-  assert.equal(timing.duration,cut==='full'?1547520:758720)
+  assert.equal(timing.duration,cut==='full'?1197400:607500)
+  // Long holds need a change on screen. Keep the complete reading with its evidence.
+  const stills=await page.locator('main section').evaluateAll(sections=>sections
+    .filter(s=>Number(s.dataset.hold)>=8000&&!s.matches(
+      '.illustrated,.engraved,[data-beat],[data-focus-end],.year,#title-roll,#unity,#tensor,#powers,[data-detail],.closing'))
+    .map(s=>s.id))
+  assert.deepEqual(stills,[],file+' long text holds')
+  assert.equal(await page.locator('#reciprocity canvas.scene-art').count(),1)
+  if(cut==='full'){
+    const brief=await page.locator('#closed .answer').innerText()
+    const note=await page.locator('#ref-closed .reading-note').innerText()
+    assert.match(brief,en?/Who will explain how/:/写清楚思路/)
+    assert.match(note,en?/new solution claims/:/解题申报/)
+    assert.ok(brief.length<note.length)
+  }else{
+    assert.equal(await page.locator('#closed, #ref-closed').count(),0)
+  }
   const schedule='.checks/projection-'+cut+'.json'
   if(en)assert.deepEqual(timing,JSON.parse(fs.readFileSync(schedule)))
   else{
@@ -101,13 +117,15 @@ async function check(browser,cut,en){
         await seek(at[id]+(id==='cohomology'?5800:0)+delta)
         const visible=await page.evaluate(id=>{
           const section=document.getElementById(id)
-          let el=section.querySelector('figure svg,figure canvas,#plane')
-          if(!el||!el.getBoundingClientRect().width)return false
-          for(;el!==section;el=el.parentElement){
-            const css=getComputedStyle(el)
-            if(css.visibility!=='visible'||Number(css.opacity)<.01)return false
-          }
-          return true
+          // The curve hands off from its SVG to a canvas of point tables.
+          return [...section.querySelectorAll('figure svg,figure canvas,#plane')].some(el=>{
+            if(!el.getBoundingClientRect().width)return false
+            for(;el!==section;el=el.parentElement){
+              const css=getComputedStyle(el)
+              if(css.visibility!=='visible'||Number(css.opacity)<.01)return false
+            }
+            return true
+          })
         },id)
         assert.ok(visible,cut+' missing '+id+' at '+delta)
       }
@@ -140,10 +158,10 @@ async function check(browser,cut,en){
     if(at['title-roll']){
       assert.equal(at.seven-at['last-d'],20000)
       assert.equal(await page.locator('.quick p').count(),0)
-      await seek(at['title-roll']+9500)
+      await seek(at['title-roll']+7150)
       assert.equal(await page.locator('#titles .focus-paper').count(),3)
     }
-    for(const [id,offset] of [['seven',7800],['tensor-curve',8500],['answer-line',3350],['gold',2170],['unit-distance-detail',1400],
+    for(const [id,offset] of [['reciprocity',6200],['seven',7800],['tensor-curve',8500],['answer-line',3350],['gold',2170],['unit-distance-detail',1400],
       ['powers',1820],['cohomology',1500],['cohomology',3000],['cohomology',6380],['everything',1250],['year-2027',5400]]){
       await seek(at[id]+offset)
       const frame=await page.screenshot()

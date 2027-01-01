@@ -35,7 +35,10 @@ try {
       for (const f of [end-1,Math.floor((start+end)/2)])
         assert.equal(await pixels(f),first,`${variant} ${id} moved at frame ${f}`)
     }
-    const samples = [0,48,95,shots.find(s=>s.id==='steps').start+90,
+    const notebooks = shots.find(s=>s.id==='reciprocity')
+    assert.ok(!holds.some(h=>h.start<notebooks.end&&h.end>notebooks.start))
+    assert.notEqual(await pixels(notebooks.start+60),await pixels(notebooks.start+210))
+    const samples = [0,48,95,shots.find(s=>s.id==='steps').start+90,notebooks.start+210,
       shots.find(s=>s.id==='rank').end-6,shots.at(-1).end-1]
     const expected = new Map()
     for (const f of samples) expected.set(f,await pixels(f,true))

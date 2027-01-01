@@ -2,7 +2,7 @@
 
 // With Astro running on port 4398: node checks/overflow.cjs
 const { chromium } = require('playwright-core')
-const url = 'http://127.0.0.1:4398/math-2026/'
+const url = (process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'
 
 async function ready(page) {
   await page.waitForSelector('main.tracking')

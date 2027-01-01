@@ -1,5 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {reading} from '../src/lib/reading.ts'
 import {all, scenes} from '../src/edition.mjs'
 import en from '../src/lib/scenes.en.json' with {type:'json'}
 import {lessonText, pie, working, addition} from '../src/lib/lesson.mjs'
@@ -14,7 +15,7 @@ for (const cut of [all, scenes]) {
     assert.deepEqual(performed.map(s => s.id), cut === all
       ? [...shared.slice(0, 4), 'cap-limit', ...shared.slice(4)] : shared)
     for (const s of performed) for (const english of [false, true]) {
-      const {title, body} = english ? en[s.id] : s
+      const {title, body} = reading(english ? {...s,...en[s.id]} : s,english,cut===all)
       const parts = lessonText(s.id, title, body, english)
       for (const [group, value] of [[parts.headline, title], [parts.body, body]]) {
         assert.equal(group.map(c => c.value).join(''), value, s.id)

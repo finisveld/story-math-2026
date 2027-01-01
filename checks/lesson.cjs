@@ -60,7 +60,7 @@ async function check(browser, file, width, height) {
     check(!same(right.image, flip.image) && flip.text.length > right.text.length, 'steps', 17800, 'reveal the working')
     const back = await seek('words', 7400)
     check(same(back.image, q.image) && back.text === q.text, 'words', 7400, 'reverse seek changed the example')
-    await seek('cap', 16500)
+    await seek('cap', document.documentElement.dataset.length==='short'?8000:16500)
     return failures
   })
   assert.deepEqual(report, [], file + ' ' + width + ': ' + JSON.stringify(report))

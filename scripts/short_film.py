@@ -57,7 +57,7 @@ def mixdown(folder, lang, clock, full=False):
         (1360, bed, 0, 1220), (at['first-pages'], bed, 313, 2600),
         (at['unit-distance'], piano, 0, 1600), (at['product'], bed, 201, 2700),
         (at['philadelphia'], bed, 39, 2100), (at['current'], bed, 362, 1800),
-        (at['papers'], bed, 151, 3000), (at['closed'], bed, 67, 1800),
+        (at['papers'], bed, 151, 3000), (at['kakeya'], bed, 67, 1800),
         (at['inbox-return'], bed, 317, 1500), (at['riemann'], bed, 358, 2200),
         (at['why'], bed, 158, 2800), (at['december'], bed, 17, 3000),
         (at['rank'], bed, 211, 2500), (at['cohomology'], bed, 329, 2600),

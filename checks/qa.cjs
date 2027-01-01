@@ -107,7 +107,7 @@ assert.equal(await p.locator('#play').getAttribute('aria-pressed'),'false')
 await go('unit-distance',.41)
 const pos=()=>p.locator('#unit-distance').evaluate(s=>s.getBoundingClientRect().top)
 const origin=await pos()
-for(const count of [112,56]){
+for(const count of [112,53]){
   await p.locator('#gear').click()
   await p.locator('#editions').click()
   await p.locator('#cut').click()

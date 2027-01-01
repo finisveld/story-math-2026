@@ -18,6 +18,10 @@ The [December 27 list](https://github.com/openai/math/blob/0364b3e06d1c3b9101035
 
 The [BSD log](https://math.mit.edu/~drew/full-bsd/) covers eleven statements with eight checks apiece and patches to nine of the statements. The [anonymous project log](https://math.mit.edu/~drew/gln/) records six passes and two checks without verdicts at 23:42 UTC on December 31. Neither log supplies a count of verified claims in the last release.
 
+## A worked comparison at 5
+
+The two notebooks use a known example, independent of the anonymous submission. On [curve 32.a3](https://www.lmfdb.org/EllipticCurve/Q/32/a/3), reduce y² = x³ − x modulo 5. For x = 0, 1, 2, 3, 4 the numbers of solutions in y are 1, 1, 2, 2, 1. Include the point at infinity to get 8. The trace 5 + 1 − 8 = −2 matches the coefficient of q⁵ in [newform 32.2.a.a](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/). This one prime illustrates what matching data means. It does not verify the definitions or proof in the separate GLₙ project.
+
 ## Reproduction
 
 - Run `python -X utf8 research/tools/question_cut.py --fetch --check` for four SHA-256 checked catalogues. The compiler verifies the new paths, family delta, withdrawals and line anchors. Raw copies stay under ignored `research/archive/`.

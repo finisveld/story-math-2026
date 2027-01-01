@@ -26,12 +26,12 @@ test('the two rewrites keep the date and the curve off the opening plate',()=>{
     const at=cut.findIndex(s=>s.id==='shtuka')
     assert.equal(cut[at+1].title,'万物理论？')
     assert.equal(cut[at+1].duration,2500)
-    assert.equal(cut.find(s=>s.id==='cohomology').duration-nameLanding,cut===all?21500:19600)
+    assert.equal(cut.find(s=>s.id==='cohomology').duration-nameLanding,cut===all?18200:12300)
   }
 })
 
 test('the annual index, the last week and every shared scene are accounted for',()=>{
-  assert.equal(scenes.length,56)
+  assert.equal(scenes.length,53)
   assert.equal(all.length,112)
   assert.equal(all.length,scenes.length+inserts.length)
   assert.equal(new Set(all.map(row=>row.id)).size,all.length)

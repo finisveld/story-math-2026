@@ -80,7 +80,8 @@ export function lessonText(id, title, body, en) {
     const last = parts.pop()
     parts.push(...last.split(/(?=35 \/ 42)/u))
   }
-  const times = sentences[id][en ? 0 : 1]
+  // The short reader stops on the first line of three, as the narrated cut does.
+  const times = id === 'cap' && parts.length === 1 ? [5300] : sentences[id][en ? 0 : 1]
   if (parts.length !== times.length || heading.length !== (id === 'words' && en ? 1 : prompts[id].length)) {
     throw new Error('Review the sentence cues for ' + id)
   }

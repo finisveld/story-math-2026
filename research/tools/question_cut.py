@@ -100,7 +100,7 @@ def contents(fetch):
     assert set(labels) == set(end['headings'])
     longlist = read(NOTES / '2026-longlist.md')
     draft = read(NOTES / '2026-questions.md')
-    sources = dict(re.findall(r'^\[([\w-]+)\]: (https://\S+)', longlist+'\n'+draft, re.M))
+    sources = dict(re.findall(r'^\[([\w.-]+)\]: (https://\S+)', longlist+'\n'+draft, re.M))
     late = []
     for k, date, author, title, link in table(read(NOTES / '2026-last-week.md'), '[a-j]'):
         url = re.search(r'\((https://\S+)\)', link)[1]
@@ -117,7 +117,10 @@ def contents(fetch):
                 links.append([key, day['url']+str(day['headings'][key])])
             else:
                 url = sources[key]
-                links.append([url.split('/')[2].removeprefix('www.'), url])
+                label = url.split('/')[2].removeprefix('www.')
+                if key.startswith('lmfdb-'):
+                    label = 'LMFDB · ' + key.removeprefix('lmfdb-')
+                links.append([label, url])
         assert question and (links or sid in ['answer-line','last-line','year-2026','year-2027','everything'])
         nums = [int(v) for v in annual.split()]
         covered += nums

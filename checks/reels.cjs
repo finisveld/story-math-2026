@@ -21,7 +21,7 @@ function sweep({short,reels}){
     if(from==='answer-line')return 'six'
     if(from==='shelves')return 'margin'
     if(/^last-[d-h]$/.test(from))return 'intertitle'
-    if(to==='gold')return 'medal'
+    if(to==='gold')return from==='spheres'?'medal':'margin'
     if(from==='gold')return 'archive'
     if(to==='mail'||to==='riemann')return 'phrase'
     if(to==='year-2026'||to==='year-2027')return 'year'
@@ -59,7 +59,7 @@ function sweep({short,reels}){
   // Each landing now starts fresh, even on repeat visits. Keep the actual
   // glyph spans and every camera rule. arrival.cjs checks the live masks.
   document.documentElement.classList.remove('typeset')
-  check(n===(short?55:111),`expected ${short?55:111} edges, found ${n}: ${rows.map(r=>r.id).join(' ')}`)
+  check(n===(short?52:111),`expected ${short?52:111} edges, found ${n}: ${rows.map(r=>r.id).join(' ')}`)
   const edges=rows.slice(0,-1).map((a,i)=>{
     const b=rows[i+1],fits=Math.max(a.article,b.article)<=innerHeight+2
     let kind=fits?expected(a.id,b.id):'margin'

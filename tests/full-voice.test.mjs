@@ -7,12 +7,12 @@ const copy = readFileSync(new URL('../narration/zh-full.txt',import.meta.url),'u
 const paragraphs = copy.trim().split(/\r?\n\r?\n/u)
 
 test('the Mandarin feature retains the full prologue and ends before the letters', () => {
-  assert.equal(paragraphs.length,160)
+  assert.equal(paragraphs.length,141)
   assert.match(paragraphs[0],/二〇二〇年/)
-  assert.match(paragraphs[19],/第五百九十四个/)
-  assert.match(paragraphs[27],/一月四日/)
-  assert.match(paragraphs[153],/什图卡/)
-  assert.match(paragraphs[37],/保罗·纳尔逊负责评第二题/)
+  assert.match(paragraphs[17],/五百九十三个球.*再也塞不进一个/)
+  assert.match(paragraphs[25],/一月四日/)
+  assert.match(paragraphs[134],/什图卡/)
+  assert.match(paragraphs[33],/保罗·纳尔逊负责评第二题/)
   assert.match(paragraphs.at(-2),/二月.*万能钥匙.*保罗·纳尔逊给机器改卷/)
   assert.match(paragraphs.at(-1),/十二月.*机器给他出题/)
   const short=readFileSync(new URL('../narration/zh-short.txt',import.meta.url),'utf8')
@@ -22,15 +22,15 @@ test('the Mandarin feature retains the full prologue and ends before the letters
 test('the English feature introduces Nelson before the callback and keeps the reveals separate', () => {
   const script = readFileSync(new URL('../narration/en-full.txt',import.meta.url),'utf8')
   const takes = script.trim().split(/\r?\n\r?\n/u)
-  assert.equal(takes.length,126)
+  assert.equal(takes.length,123)
   assert.match(takes[0],/In 2020.*GPT-3/)
   assert.match(takes[1],/How many did you start with\? Nobody told you to add\./)
   assert.match(takes[16],/special case.*2016/)
-  assert.match(takes[26],/February.*Paul Nelson marked the second one/)
-  assert.match(takes[27],/master key/)
-  assert.match(takes[57],/a little light reading/)
-  assert.equal(takes[58],'Seven hundred and twenty-two papers.')
-  assert.match(takes[118],/Shtuka\.$/)
+  assert.match(takes[25],/February.*Paul Nelson marked the second one/)
+  assert.match(takes[26],/master key/)
+  assert.match(takes[55],/a little light reading/)
+  assert.equal(takes[56],'Seven hundred and twenty-two papers.')
+  assert.match(takes[115],/Shtuka\.$/)
   assert.match(takes.at(-2),/master key.*February.*Paul Nelson/)
   assert.equal(takes.at(-1),'In December, the machine gave him homework.')
   assert.doesNotMatch(script,/-->|^\d\d:\d\d/m)
@@ -48,8 +48,8 @@ function drawing(seconds) {
   return {dots,lines,labels}
 }
 
-test('the 85th take counts five sides, five diagonals and two distances', () => {
-  assert.match(paragraphs[84],/五条边.*五条对角线.*十条线.*两个刻度/)
+test('the pentagon take counts five sides, five diagonals and two distances', () => {
+  assert.match(paragraphs[77],/五条边.*五条对角线.*十条线.*两个刻度/)
   const sides = drawing(1.8)
   assert.equal(sides.dots.length,5)
   assert.equal(sides.lines.length,5)
