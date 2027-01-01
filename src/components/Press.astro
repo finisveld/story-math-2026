@@ -1,0 +1,111 @@
+---
+import * as english from '../lib/press.en'
+import {dispatches as zhDispatches} from '../lib/dispatches'
+import {doubts as zhDoubts} from '../lib/doubts'
+interface Props { mode:'archive'|'reprise'|'response' }
+const {mode}=Astro.props
+const en=Astro.url.pathname.includes('/en/')
+const dispatches=en?english.dispatches:zhDispatches
+const doubts=en?english.doubts:zhDoubts
+const lang=(s:string)=>/[一-鿿]/.test(s)?'zh-Hans':'en'
+const read=(s:string)=>s.replaceAll('|',lang(s)==='en'?' ':'')
+const interview={
+  href:'https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s',
+  original:'…some combination of humans and AIs in 2050 or something…',
+  translation:en?['Maybe by','2050',',','humans and AI together ','could take another step.']:['也许到','2050','年左右，','人类和 AI 携手，','能再往前走一步。']
+}
+const timingPost='https://x.com/LinkofSunshine/status/2123800866738024731'
+const reply=en?['No. ','Today.']:['不，','就在今天。']
+const claim=dispatches[0][2].split('|')
+const reactions=dispatches.filter(d=>d[4]).sort((a,b)=>(a[4]??0)-(b[4]??0))
+const waves=[reactions.slice(0,4),reactions.slice(4)]
+---
+{mode==='archive' && <>
+  <div class="press-index" id="old-doubts" tabindex="-1">
+    {en?<Fragment>
+      <h2>Riemann <span>Before the announcement</span></h2>
+      <div class="exchange-note">
+        <p>15 Oct · <a href={interview.href} target="_blank" rel="noopener noreferrer">Numberphile, from 18:26 ↗</a>. Tao speculated about further progress through human and AI collaboration around 2050. He left the timing open.</p>
+        <i>{interview.original}</i>
+        <p>20 Nov · <a href={dispatches[0][3]} target="_blank" rel="noopener noreferrer">Alpöge’s announcement ↗</a>. We wrote “No. Today.” for the film. His actual words appear below.</p>
+        <p>“35 days later” echoes <a href={timingPost} target="_blank" rel="noopener noreferrer">@LinkofSunshine ↗</a>, quoted in <a href="https://tbpn.substack.com/p/ai-capability-progresses-as-market" target="_blank" rel="noopener noreferrer">TBPN ↗</a>. The two publication dates are 36 calendar days apart.</p>
+      </div>
+      <p>These paraphrases and translated titles refer to different models and claims. Dates follow the original threads. Berger sought interesting mistakes. MacIver was discussing the models of his day, and made a distinction for checkable proofs. <a href="#inbox-return">Replay ↑</a></p>
+    </Fragment>:<Fragment>
+    <h2>黎曼猜想　<span>公布之前</span></h2>
+    <div class="exchange-note">
+      <p><time>10.15</time>　<a href={interview.href} target="_blank" rel="noopener noreferrer">Numberphile 访谈 · 18:26 起 ↗</a>　陶哲轩谈到黎曼猜想时说「{interview.translation.join('')}」他随后又说，谁知道呢。</p>
+      <i lang="en">{interview.original}</i>
+      <p><time>11.20</time>　Levent Alpöge <a href={dispatches[0][3]} target="_blank" rel="noopener noreferrer">公布声明 ↗</a>。「{reply.join('')}」是本片为他拟写的对白。英文声明原句见下方。</p>
+      <p>「35 天后」取自 <a href={timingPost} target="_blank" rel="noopener noreferrer">@LinkofSunshine 当天的帖子 ↗</a>。<a href="https://tbpn.substack.com/p/ai-capability-progresses-as-market" target="_blank" rel="noopener noreferrer">TBPN 同日收录 ↗</a> 的原话是 <span lang="en">It took 35 days</span>。按两次发布的日历日期算，相隔 36 天。</p>
+    </div>
+    <p>这些人谈的是不同年份的模型、稿件和玩笑。论坛按主帖年份标注。Berger 想知道错误证明里有没有好点子。MacIver 说的是当时的能力，也在跟帖里把可供机器核验的证明单独列了出来。漫士的题名里，那句「我证明了」带着引号。<a href="#inbox-return">回看旧帖 ↑</a></p>
+    </Fragment>}
+    <div class="press-list">
+      {doubts.map(([year,by,line,href])=><a href={href} target="_blank" rel="noopener noreferrer">
+        <span>{year}　{by} ↗</span>
+        <b lang={lang(line)}>{read(line)}</b>
+      </a>)}
+    </div>
+    <a href="#inbox-return">{en?'Back to the inbox ↑':'回看投稿那一幕 ↑'}</a>
+  </div>
+  <div class="press-index" id="riemann-press" tabindex="-1">
+    {en?<Fragment>
+      <h2>Riemann <span>20–23 November</span></h2>
+      <p>Excerpts and translated headlines, ordered by date. Comments use the thread date. Aaronson’s title is ironic. The 98% figure is Maynard’s own estimate. <a href="#riemann">Replay ↑</a></p>
+    </Fragment>:<Fragment>
+    <h2>黎曼猜想　<span>11 月 20 日到 23 日</span></h2>
+    <p>以下摘录按日期编排，留言标注原帖日期。动画按话题编排。Aaronson 的标题是反讽，98% 是梅纳德个人的判断。点标题查看原文，或<a href="#riemann">回看动画 ↑</a>。</p>
+    </Fragment>}
+    <div class="press-list">
+      {dispatches.map(([day,by,excerpt,href])=><a href={href} target="_blank" rel="noopener noreferrer">
+        <span>11.{day}　{by} ↗</span>
+        <b lang={lang(excerpt)}>{read(excerpt)}</b>
+      </a>)}
+    </div>
+    <a href="#riemann">{en?'Back to Riemann ↑':'回看黎曼猜想 ↑'}</a>
+  </div>
+</>}
+{mode==='reprise' &&
+  <div class="dispatches" aria-hidden="true">
+    <div class="past-sheet">
+      {doubts.map(([year,by,line,,stock,[x,y,font,angle],[px,py,small]])=>
+        <div class={'dispatch '+stock}
+          style={`--x:${x}%;--y:${y}%;--size:${font}cqw;--tilt:${angle}deg;--px:${px}%;--py:${py}%;--compact:${small}cqw`}>
+          <div class="mast"><span>{by}</span><time>{year}</time></div>
+          <div class="cutline" lang={lang(line)}>{line.split('|').join('\n')}</div>
+        </div>
+      )}
+      <div class="interview exchange">
+        <div class="dateline"><time>2026.10.15</time><i></i>Numberphile</div>
+        <div class="speaker">{en?'Terence Tao on the Riemann hypothesis':'谈到黎曼猜想，陶哲轩说'}</div>
+        <div class="estimate">
+          <div>{interview.translation[0]} <b>{interview.translation[1]}</b>{en?'':' '}{interview.translation[2]}</div>
+          <div>{interview.translation[3]}<span>{interview.translation[4]}</span></div>
+        </div>
+        <div class="original" lang="en">{interview.original}</div>
+      </div>
+    </div>
+    <div class="reply-sheet exchange">
+      <div class="elapsed">
+        <div><b>35</b>{en?' days later':' 天后'}</div>
+        <cite lang="en">“It took 35 days”　·　@LinkofSunshine</cite>
+      </div>
+      <div class="dateline"><time>2026.11.20</time><i></i>{en?'Riemann hypothesis':'黎曼猜想'}</div>
+      <div class="speaker"><em lang="en">Levent Alpöge</em>{en?' says':' 说'}</div>
+      <div class="today"><span>{reply[0]}</span><strong>{reply[1]}</strong></div>
+    </div>
+    <div class="held-title" hidden>{en?'Riemann hypothesis':'黎曼猜想'}</div>
+  </div>}
+{mode==='response' &&
+  <div class="bulletin" aria-hidden="true">
+    <div class="declaration" lang="en">
+      <div class="byline">Levent Alpöge　·　2026.11.20</div>
+      {claim[0]}<strong>{claim[1]}</strong>{claim[2]}
+    </div>
+    {waves.map(wave=><div class="replies">
+      {wave.map(([day,by,line,,cue])=><div class="echo" data-screening={cue===5?'first':cue===6?'second':undefined}>
+        <div class="byline">11.{day}　{by}</div><b lang={lang(line)}>{lang(line)==='en'?read(line):line.split('|').map(part=><span>{part}</span>)}</b>
+      </div>)}
+    </div>)}
+  </div>}

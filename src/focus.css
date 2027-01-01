@@ -1,0 +1,215 @@
+html:lang(zh) .words :is(p,small,blockquote,h2,.entry,.foot){line-break:strict;text-wrap:balance}
+.words .kept{white-space:nowrap}
+.words .next-date:before{content:" · "}
+.words .phrase{display:block}
+.words .short-lines .phrase{white-space:nowrap}
+@media(max-width:760px){
+  .words .next-date{display:block;margin-inline-start:2.72em}
+  .words .next-date:before{content:none}
+  :lang(zh) main :is(#rank,#lattice,#gold,#jacobian,#cohomology) .words h2{font-size:min(7.45vw,6.7svh,40px)}
+}
+@media(min-width:761px){
+  .has-insert .words small{font-size:1.05em;letter-spacing:.08em}
+}
+@media(max-height:480px) and (min-width:610px){
+ .words .next-date{display:inline;margin-left:0}
+ .words .next-date:before{content:" · "}
+}
+.screening #riemann .replies .echo:not([data-screening]){display:none}
+.screening #riemann .echo[data-screening]{grid-area:1/1;align-self:center}
+.screening #riemann .echo[data-screening] b{color:#daff70}
+.screening #unit-distance .words{opacity:calc(1 - .87 * var(--fifth,0))}
+.screening #unit-distance .visual{scale:calc(1 + .14 * var(--fifth,0))}
+.screening #unit-distance .extra{stroke-width:calc(3.4px + 3px * var(--fifth,0))}
+@media(min-width:900px) and (orientation:landscape){
+ .screening #unit-distance .visual{translate:calc(-19vw * var(--fifth,0)) 0;scale:calc(1 + .45 * var(--fifth,0))}
+}
+.screening #titles li:has(em){background:#1647c00a}
+.screening #titles li:has(em):not(.focus-paper) em{visibility:hidden}
+/* Move only the printed content. The camera always measures the same sheet. */
+.has-insert .words{position:relative}
+.insert{display:block;position:absolute;inset:0;container-type:inline-size;pointer-events:none;visibility:hidden}
+.in-focus .words>:not(.insert),.in-focus figcaption{visibility:hidden}
+.in-focus .exposed{visibility:visible}
+.typeset .in-focus .words .lead .entry{visibility:hidden}
+.typeset .in-focus .words .lead .answer{visibility:hidden}
+.exposure{position:absolute;left:0;top:50%;width:100%;display:grid;justify-items:start;align-content:center;gap:min(3.1cqw,2.8svh);transform:translateY(-50%);--cue:var(--rust);--arrival:1;line-height:1.2}
+:is(.blue,.gold) .exposure{--cue:#c2dbff}
+.gold .exposure[data-form=number]{color:#ffda80}
+.close-year{font:500 min(5.5cqw,5.1svh)/1.18 var(--roman),var(--song);color:var(--cue);letter-spacing:.012em;white-space:pre;text-wrap:balance;max-width:100%}
+:is(.illustrated,.board) .close-year{font-size:min(6.8cqw,5.7svh)}
+.exposure .subject,.exposure .foot{display:block;max-width:100%;white-space:pre-line;text-wrap:balance;opacity:calc(.68 + .32 * var(--arrival));translate:0 calc((1 - var(--arrival)) * .12em)}
+.exposure .subject{font:600 min(12cqw,14svh,var(--fit))/1.24 var(--song);letter-spacing:-.045em}
+.exposure[data-form] .foot{font:500 min(4.3cqw,4.25svh)/1.55 var(--song);color:var(--cue);line-break:strict}
+.illustrated .exposure[data-form] .foot{font-size:min(5.5cqw,3.95svh)}
+:is([data-form=number],[data-form=year],[data-form=model],[data-form=compare],[data-form=series],[data-form=team],[data-form=drafts]) .subject{font:normal min(19cqw,21svh,var(--fit))/1.03 var(--roman),var(--song);letter-spacing:-.036em}
+[data-form=model] .close-year{font-size:min(8cqw,7.8svh)}
+:is([data-form=number],[data-form=year]) .subject,#arithmetic [data-form=model] .subject{font-size:min(31cqw,27svh,var(--fit))}
+[data-form=year] .subject{color:var(--cue);border-bottom:.022em solid currentColor;padding-bottom:.08em;font-size:min(45cqw,42svh);letter-spacing:-.06em}
+[data-form=year]:only-child,.has-insert:not(.illustrated) [data-form=year]{justify-items:center;text-align:center}
+#arithmetic .exposure[data-form=number] .subject{color:var(--cue)}
+#arithmetic circle.unfilled{opacity:.18}
+:is(#silver,#gold,#perfect) figure path.unfilled{opacity:0}
+#arithmetic figcaption.comparison{visibility:visible}
+#arithmetic:not(.in-focus) figcaption.comparison{visibility:inherit}
+#arithmetic .close-year{font-size:min(7cqw,6.25svh)}
+#arithmetic [data-form=model] .close-year{font-size:min(13cqw,10.5svh);transform:var(--opening-year,none)}
+#arithmetic [data-form=model] :is(.subject,.foot){opacity:var(--opening-details,1)}
+.draft-stack{display:grid;width:min(66cqw,60svh);grid-template-columns:repeat(25,1fr);gap:.55cqw}
+.draft-stack span{background:#afc3e7;aspect-ratio:3/4}
+.draft-stack .fault{background:#b21f42}
+[data-form=blank]:after{content:"";border-bottom:2px solid var(--cue);width:64%;margin-top:3cqw}
+[data-form=folio]{border-left:.5cqw solid var(--cue);padding-left:5cqw}
+[data-form=folio] .subject{font:normal min(15cqw,18svh)/1.08 var(--roman),var(--song);background:linear-gradient(to top,#e6b44366 35%,transparent 35%);white-space:nowrap}
+[data-form=folio]:before,[data-form=folio]:after{content:"";height:min(4cqw,4svh);width:85%;background:repeating-linear-gradient(to bottom,currentColor 0 .15cqw,transparent .15cqw 1.5cqw);opacity:.24}
+[data-form=axis]{overflow:visible;border-right:.16em solid var(--cue);width:78%;padding:5svh 3cqw 5svh 0}
+[data-form=axis]:after{content:"";height:.8em;width:.8em;border-radius:50%;background:var(--cue);position:absolute;right:0;translate:55% 0;top:45%;box-shadow:0 9svh var(--cue),0 -13svh var(--cue)}
+.trace{display:block;position:relative;width:63%;height:min(5svh,7cqw);border-bottom:.16em solid var(--cue);background:repeating-linear-gradient(90deg,var(--cue) 0 .12em,transparent .12em 5%) left bottom/100% 43% no-repeat}
+.trace:before,.trace:after{content:"";position:absolute;width:.65em;height:.65em;bottom:-.4em;border-radius:50%;left:0;background:var(--cue)}
+.trace:after{left:auto;right:0;background:#b32047}
+[data-form=force] .trace{background:none}
+[data-form=force] .trace:after{border:.15em solid var(--cue);border-width:.15em .15em 0 0;transform:rotate(45deg);border-radius:0;background:transparent;bottom:-.48em}
+[data-form=collision] .trace{background:none;border:0}
+[data-form=collision] .trace:after{right:8%}
+[data-form=collision] .trace:before{box-shadow:0 -4svh var(--cue)}
+.prime-tables,.desk,.dependencies{display:flex;gap:2.6cqw;align-items:center}
+.prime-tables span,.book,.dependencies span{display:block;position:relative;width:min(20cqw,17svh);aspect-ratio:.79;border:1px solid currentColor;text-align:center;padding-top:1.4cqw;font:normal min(5.2cqw,4.5svh)/1.1 var(--roman),var(--song)}
+.prime-tables span:after,.dependencies span:after{content:"";position:absolute;inset:39% 13% 10%;background:repeating-linear-gradient(to bottom,currentColor 0 .15em,transparent .15em .67em);opacity:.6}
+.dependencies span:first-child{color:#ba254a;rotate:-5deg}
+.dependencies span:first-child:before{content:"×";font-size:1.3em}
+.dependencies span:nth-child(2){rotate:3deg}
+[data-form=single] .dependencies span:not(:first-child){visibility:hidden}
+.desk{height:31svh;gap:4cqw}
+.desk .book{display:grid;place-items:center;padding:0 0 0 .3em;font-size:min(4.5cqw,3.7svh);width:min(30cqw,21svh);background:#123ba3;color:#f5f9ff;box-shadow:inset .32em 0 #ffffff36,.11em .12em 0 #b5c3de,.12em .17em #112040;rotate:-5deg}
+.desk .book+.book{background:#132344;color:#e4f1ff;rotate:5deg}
+[data-form=glimpse]{padding-left:5cqw;border-left:2px solid var(--cue)}
+/* A readable transcript remains in the page for print and reduced motion. */
+.closing canvas,.closing h2::after{display:none!important}
+/* A scrolling section must not paint over the pinned paper or its iris. */
+main:not(.tracking) #last-line{background:#f6f5ee}
+main:not(.tracking) #year-2027{background:#071b40}
+.closing .transcript{width:min(76vw,105svh);margin:auto;text-align:left}
+.closing .transcript h2{font:normal min(19vw,14svh)/1 var(--roman)!important;letter-spacing:0!important;margin:0 0 .5em!important}
+.closing .transcript p{font:500 min(8vw,10svh)/1.45 var(--roman),var(--song);letter-spacing:0}
+.closing p.response{color:var(--rust);font-size:min(12vw,14svh)}
+.year.closing p.response{color:#e0ff76}
+.closing .sum{margin-top:1.2em;font:normal min(10vw,9svh)/1 var(--roman)}
+.desk-recall{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .tracking #unity .words{position:relative}
+  .tracking #unity .plain>*,.tracking #unity .desk-recall{opacity:var(--desk-ink,1)}
+  .tracking #unity.grading .plain{visibility:hidden}
+  .tracking #unity.grading .desk-recall{display:block;position:absolute;inset-inline:0;top:50%;translate:0 -50%}
+  .tracking #last-line{min-height:260svh}
+  .tracking #year-2027{min-height:360svh}
+  .tracking .closing article{padding:0}
+  main.tracking + #sources > svg:first-child{display:none}
+  .tracking .closing .words{position:absolute;inset:0}
+  .tracking .closing .transcript{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+  .tracking .closing canvas{display:block!important;width:100%;height:100%}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .close-year{font-size:min(6.1cqw,4.9svh)}
+  .exposure .foot{font-size:min(5.15cqw,4svh)}
+  .exposure{gap:4cqw}
+}
+@media print{
+  .insert{display:none}
+  .in-focus .words>:not(.insert),.in-focus figcaption{visibility:visible}
+  .closing .transcript p{color:black;font-size:18pt}
+}
+
+/* One composition for scrubbing, playback and offline frames. */
+main section.engraved article{grid-template-columns:minmax(0, .91fr) minmax(0,1.09fr);column-gap:3.5vw;padding:6svh 4.7vw}
+main section.engraved .words{min-width:0;width:100%}
+main section.engraved .scene-art{width:100%;aspect-ratio:16 / 9;opacity:0;pointer-events:none}
+main section.engraved h2{font-size:clamp(34px,min(4.15vw,7.4svh),86px);line-height:1.24}
+main section.engraved p{font-size:clamp(16px,min(1.6vw,3.1svh),27px);line-height:1.75}
+@media(max-width:790px),(max-aspect-ratio:1/1){
+  main section.engraved article{grid-template-columns:100%;grid-template-rows:auto auto;gap:3svh;align-content:center;padding:6svh 6vw}
+  main section.engraved h2{font-size:clamp(26px,min(7.6vw,5.4svh),53px)}
+  main section.engraved p{font-size:clamp(15px,min(4.3vw,2.6svh),22px);line-height:1.65}
+  main section.engraved .scene-art{max-width:66svh}
+}
+
+/* The numbers and the copy occupy stable lines throughout the lesson.
+   Only the ink changes when the playhead crosses a sentence. */
+@media screen{
+  .screening [data-lesson] .phrase-cue{opacity:var(--ink-in,1)}
+  .screening :is(#arithmetic,#silver,#gold).has-insert .words{display:grid;grid-template-columns:100%}
+  .screening :is(#arithmetic,#silver,#gold) .plain{display:contents}
+  .screening :is(#arithmetic,#silver,#gold) .plain small{grid-area:1/1;align-self:end}
+  .screening :is(#arithmetic,#silver,#gold) .plain h2{grid-area:2/1;align-self:start}
+  .screening :is(#arithmetic,#silver,#gold) .plain .answer{grid-area:3/1;visibility:visible;margin-top:1.2em}
+  .screening :is(#arithmetic,#silver,#gold) .insert{grid-area:1/1/3/2;position:relative;display:grid;align-items:center}
+  .screening :is(#arithmetic,#silver,#gold) .exposure{position:relative;top:auto;grid-area:1/1;transform:none}
+  .screening #cap-limit .prompt{
+    background:linear-gradient(#b52d42 0 0) left bottom / calc(var(--stroke,0)*100%) .028em no-repeat;
+    padding-bottom:.045em
+  }
+}
+#words .study-score strong{font:600 1.2em/1 var(--roman);color:var(--rust);font-variant-numeric:lining-nums}
+#words .study-score{display:inline-block;white-space:nowrap}
+:lang(en) #words .study-score+.study-score{margin-inline-start:.28em}
+#words .operation{display:block}
+#words .study{display:block;margin-top:.45em;white-space:normal}
+:lang(zh) main :is(#words,#steps) .words .prompt{display:block;text-wrap:balance}
+:lang(zh) main #words .prompt .phrase-cue,main #steps .prompt .phrase-cue{display:block}
+@media(max-width:790px) and (min-height:540px){
+  :lang(zh) main #steps .prompt .phrase-cue{display:inline}
+}
+
+#cohomology figure{position:relative}
+#cohomology figure :is(svg,figcaption){opacity:calc(1 - var(--tables,0))}
+#cohomology .scene-art{position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:16/9;opacity:0}
+@media(max-width:790px){#cohomology .scene-art{width:min(88vw,52svh);left:50%;translate:-50% 0;margin-block:auto}}
+
+/* The two paper studies share a frame. On the blue plate, the same
+   headline has the full width of the page until it reaches the curve. */
+main :is(#tensor,#powers) article{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;padding:5svh 6vw;max-width:1840px;margin:auto}
+main :is(#tensor,#powers) .words{width:100%;min-width:0}
+main :is(#tensor,#powers) h2{font-size:clamp(28px,min(4.08vw,7.4svh),79px)}
+main :is(#tensor,#powers) .display,.product-study .common-sum,.product-study .odd-values{color:var(--rust)}
+main :is(#tensor,#powers) p{font-size:clamp(16px,min(1.54vw,3.05svh),27px);line-height:1.77}
+.product-study{max-width:98svh}
+.product-study svg{height:auto;max-height:none;overflow:visible}
+.product-study .digits{translate:0 calc(-54px * var(--apart,0))}
+.product-study .matrix{translate:0 calc(54px * var(--apart,0))}
+.product-study .other-product path{display:none}
+.product-study .other-product{opacity:calc(1 - .54 * var(--sum,1))}
+.product-study .contribution{color:color-mix(in srgb,var(--rust) calc(100% * var(--sum,1)),var(--ink));fill:currentColor}
+.product-study :is(.common-sum,.contribution path){opacity:var(--sum,1)}
+.product-study .common-sum{fill:currentColor}
+#powers .products{transform-origin:center;transform:scaleY(calc(1 - .99 * var(--fold,1)));opacity:calc(1 - var(--fold,1))}
+#powers .products text{opacity:calc(1 - 3 * var(--fold,1))}
+.product-study .odd-values path:first-child{transform-origin:center;scale:var(--fold,1) 1}
+main .name-take{font:600 min(9.3vw,14.8svh)/1.25 var(--song);letter-spacing:-.015em;pointer-events:none}
+main :is(#tensor,#powers,#cohomology) .display{letter-spacing:-.015em;white-space:nowrap}
+:root:lang(zh) main #cohomology .display{font-size:min(1.28em,111px)}
+.name-take span{position:absolute;top:0;left:0;width:max-content;white-space:pre;transform-origin:left center}
+.screening .naming .name-take{visibility:visible}
+.screening :is(#tensor,#powers).naming .name-take{color:var(--rust)}
+.screening .naming .words .display{visibility:hidden}
+.screening .naming :is(small,.prompt,.answer),.screening #cohomology.naming figure{opacity:var(--read-in,0)}
+.screening #cohomology.naming figure{pointer-events:none}
+main #everything .words{width:100%;text-align:center}
+main #everything .words h2{font:500 min(6.3vw,10.8svh)/1.18 var(--song);letter-spacing:.025em;white-space:nowrap;margin:0;color:#fff}
+:lang(zh) main #everything .words h2{padding-inline-start:.46em}
+/* Keep the window edge blue through the move into the point counts. */
+.screening.title-view,.screening:has(#cohomology[data-camera-track]){--paper-stock:#123ba3}
+.screening.title-view aside:not(:hover,:has(:focus-visible,[aria-expanded=true])){opacity:0}
+.screening.title-view #sound-start:not(:focus-visible){visibility:hidden}
+:root:lang(en) main .name-take{font:600 min(5vw,10svh)/1.14 var(--song);letter-spacing:-.035em}
+:root:lang(en) main :is(#tensor,#powers,#cohomology) .words .display{font-size:min(3.28vw,6.6svh,59px);letter-spacing:-.035em;line-height:1.14;white-space:nowrap}
+:root:lang(en) main #everything .words h2{font-size:min(4.6vw,9svh);letter-spacing:-.025em}
+@media(max-width:800px) and (orientation:portrait){
+  main :is(#tensor,#powers) article{grid-template-columns:minmax(0,1fr);gap:3svh;align-content:center;padding:4svh 6.8vw}
+  main :is(#tensor,#powers) .words h2{font-size:min(7.75vw,5.8svh)}
+  main :is(#tensor,#powers) p{font-size:clamp(15px,min(4.3vw,2.65svh),23px);line-height:1.65}
+  main .name-take{font-size:10.5vw}
+  main #everything .words h2{font-size:12.5vw}
+  :root:lang(en) main .name-take{font-size:5.25vw}
+  :root:lang(en) main :is(#tensor,#powers,#cohomology) .words .display{font-size:6.25vw}
+  :root:lang(en) main #everything .words h2{font-size:7.45vw}
+}
+@media print{.name-take{display:none}.naming :is(.display,.prompt,.answer,small,figure){visibility:visible!important;opacity:1!important}.product-study svg{transform:none!important}}

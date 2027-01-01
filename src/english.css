@@ -1,0 +1,83 @@
+/* English uses the same paper, marks and camera. The display face has taller ascenders. */
+:root:lang(en){--song:"Times New Roman",Times,serif;--size:clamp(18px,1.62vw,29px)}
+:root:lang(en) .words small{font:600 clamp(12px,1.05vw,20px)/1.35 system-ui,sans-serif;letter-spacing:.045em}
+:root:lang(en) .words :is(p,blockquote){letter-spacing:0;line-height:1.44;text-wrap:pretty}
+:root:lang(en) section:where(:not(.year,#answer-line,#last-line)) .words h2{font-size:clamp(32px,min(5vw,10svh),96px);letter-spacing:-.044em;line-height:1.04}
+:root:lang(en) section:is(.illustrated,.wall,.board) .words h2{font-size:clamp(28px,min(4vw,8svh),76px)}
+:root:lang(en) section .words .display{font-size:1.08em;line-height:1.01;margin-bottom:.36em}
+:root:lang(en) section .words .prompt{line-height:1.1}
+:root:lang(en) section .words .display+.prompt{font-size:.68em;font-weight:400;line-height:1.12}
+:root:lang(en) #unit-distance .display{font-size:min(6.5vw,12svh)}
+:root:lang(en) #unit-reveal .words h2{font-size:min(11.8vw,19svh);line-height:.85;margin:.16em 0 .24em}
+:root:lang(en) #unit-reveal .prompt{font-size:.76em;letter-spacing:-.036em}
+:root:lang(en) #unit-reveal strong{letter-spacing:-.036em;line-height:.83}
+:root:lang(en) #riemann small .topic{letter-spacing:inherit}
+:root:lang(en) #riemann .words .display{font-size:min(6.55vw,10.2svh);letter-spacing:-.032em;white-space:nowrap}
+:root:lang(en) #current .words .display{font-size:min(8.4vw,13svh);letter-spacing:-.032em}
+:root:lang(en) main :is(#current,#riemann) .words .prompt{font-size:clamp(17px,min(2.42vw,4.4svh),54px);line-height:1.12}
+:root:lang(en) #papers .words h2{font-size:min(5vw,10svh)}
+:root:lang(en) :is(.dateline,.voices-label){letter-spacing:.04em}
+:root:lang(en) .dispatch{font-size:calc(var(--size)*.93)}
+:root:lang(en) .cutline{font-size:.94em;line-height:1.02}
+:root:lang(en) .dispatch:last-child .cutline{font-size:1.1em}
+:root:lang(en) .estimate{line-height:1.09}
+:root:lang(en) .estimate>div+div{max-width:23ch;margin-top:.2em}
+:root:lang(en) .elapsed{font-size:1.64em}
+:root:lang(en) .today{font-size:2.68em;letter-spacing:-.032em}
+:root:lang(en) .today span{margin-right:.19em}
+:root:lang(en) .reply-sheet .speaker{letter-spacing:-.045em}
+:root:lang(en) .echo b{font-size:min(3.15cqw,5.55cqh)}
+:root:lang(en) .replies:last-child .echo:last-child b{font-size:min(4.1cqw,7.4cqh)}
+:root:lang(en) .impact{font-size:min(12vw,24svh)}
+:root:lang(en) #riemann .impact{font-size:min(12vw,22svh)}
+:root:lang(en) #unforced .words h2{font-size:min(8.7vw,16svh)}
+:root:lang(en) .force-ledger{letter-spacing:0}
+:root:lang(en) #edition-options{min-width:119px}
+:root:lang(en) #toc{font-family:system-ui,sans-serif}
+:root:lang(en) .year small{font:italic clamp(28px,3vw,56px)/1.25 var(--roman)}
+:root:lang(en) #title-roll .words h2{font-size:min(5.9vw,6svh)}
+:root:lang(en) #unit-distance .keys{font-size:.89em;gap:.75em}
+:root:lang(en) :is(.press-index,footer) p{line-height:1.5}
+@container (aspect-ratio < 1){
+  :root:lang(en) .dispatch{font-size:calc(var(--compact)*.86)}
+  :root:lang(en) .elapsed{font-size:1.72em}
+  :root:lang(en) .today{font-size:2.84em}
+  :root:lang(en) .echo b{font-size:min(5.86cqw,4.5cqh)}
+  :root:lang(en) .replies:last-child .echo:last-child b{font-size:min(7cqw,6cqh)}
+  :root:lang(en) .estimate{font-size:1.08em}
+}
+@media(max-width:760px) and (min-height:481px){
+  :root:lang(en) section:where(:not(.year,#answer-line,#last-line)) .words h2{font-size:clamp(30px,min(9.4vw,6.4svh),58px)}
+  :root:lang(en) .words{font-size:clamp(16px,min(5vw,2.6svh),23px)}
+  :root:lang(en) #unit-distance .display{font-size:min(13vw,8.5svh)}
+  :root:lang(en) #riemann .words .display{font-size:8.7vw}
+  :root:lang(en) #current .words .display{font-size:11.5vw}
+  :root:lang(en) #unit-reveal .words h2{font-size:min(20vw,10.3svh)}
+  :root:lang(en) #unit-reveal .prompt{display:flex;align-items:baseline;gap:.18em;line-height:.85}
+  :root:lang(en) #unit-reveal strong{font-size:1.3em}
+  :root:lang(en) #papers .words h2{font-size:min(10vw,7.6svh)}
+  :root:lang(en) #unit-reveal .voice{padding-block:.52em;gap:.1em}
+  :root:lang(en) .voices{font-size:clamp(14px,min(4.5vw,2.48svh),19px);line-height:1.19}
+  :root:lang(en) .voices-label{letter-spacing:0;gap:.42em;font-size:11px}
+  :root:lang(en) .voice cite{font-size:max(11px,.7em)}
+  :root:lang(en) .needle-plate svg{max-height:25svh}
+  :root:lang(en) .force-ledger{font-size:min(4.25vw,2.5svh)}
+  :root:lang(en) .keys{gap:1em}
+  :root:lang(en) .words .display+.prompt{font-size:.66em}
+  :root:lang(en) [data-beat=wave] .lead{max-width:100%}
+  :root:lang(en) [data-beat=wave] .lead .answer{font-size:clamp(15px,2.49svh,21px);line-height:1.25}
+}
+@media(max-height:500px){
+  :root:lang(en) .words,:root:lang(en) .voices{font-size:clamp(14px,3.7svh,18px);line-height:1.13}
+  :root:lang(en) .words p{line-height:1.23}
+  :root:lang(en) #unit-reveal .words h2{font-size:min(10.5vw,16.5svh)}
+  :root:lang(en) #unit-reveal .voice{padding-block:.4em;gap:.2em}
+  :root:lang(en) [data-beat=wave] .lead .answer{font-size:14px;line-height:1.2}
+  :root:lang(en) .voice cite{font-size:10px}
+  :root:lang(en) [data-beat=wave] .voice{padding-block:.28em}
+  :root:lang(en) [data-beat=wave] .words{padding-block:4svh}
+  :root:lang(en) #current .words .display,:root:lang(en) #riemann .words .display{font-size:min(5.7vw,9svh)}
+  :root:lang(en) #current .words h2,:root:lang(en) #riemann .words h2{font-size:6svh}
+  :root:lang(en) #title-roll .words h2{font-size:5.6svh}
+  :root:lang(en) #year-2027 h2{font-size:58svh}
+}

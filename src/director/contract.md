@@ -1,0 +1,7 @@
+# Scroll and playback cursor
+
+Use a standalone browser ES module, with deterministic pure functions so recording and natural reading can use the same shot. No runtime dependencies. Records in DOM order are {id, top, hold, travel}, an id string, a non-negative CSS document offset and integer milliseconds. Each record holds its own top, then travels to the next top in travel milliseconds. The last record has no travel. It can hold at the end. Repeated top coordinates (including positions clamped by the end of a document) and zero times must work.
+
+In src/director/clock.mjs export timeline(rows) returning {duration, at(ms), seek(scrollY, hintMs), remap(previous)}, with each method returning {id, ms, y, phase, fraction}. phase is hold, travel, or end. Use smoothstep motion during travel and a matching inverse. Clamp the endpoints. When resuming a pause from the same scroll position within 0.55 CSS pixels prefer the exact hint cursor, so the viewer won't miss a hold or jump back to the start. Without a hint, entering a hold by its top should start at its beginning. Remap a paused or active cursor after a resize or edition change by id and phase progress, falling back to nearest scroll position if the scene no longer exists. No state stored globally.
+
+Provide adjacent Node built-in tests. Include empty and malformed timelines, multiple coincident stops, arbitrary motion and seek sequences, fractional layout offsets, active hold resize and manual takeover. Explain tie breaking for instantaneous transitions.

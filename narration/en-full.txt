@@ -1,0 +1,233 @@
+In 2020, you could give GPT-3 two thousand sums like this one. It wouldn’t miss a single one. Give it four digits on either side and it would miss nearly three out of four.
+
+Suppose you’re clearing up after a party. The guests have eaten twenty-six slices of pie. You count fourteen more on the plates. How many did you start with? Nobody told you to add.
+
+Now start with forty slices. Fourteen are left. How many did the guests eat?
+
+Twenty-six. Full marks. But what exactly had the machine worked out?
+
+The researchers read its answer. The guests, it said, ate fourteen slices. Twenty-six were left.
+
+Here’s a problem a machine can mark for itself. Put down as many dots as you can, but never three in a line. Every time the machine changes its strategy, it can check the result on the spot.
+
+“It follows immediately.”
+
+Allow an afternoon.
+
+At the International Mathematical Olympiad, you have to prove your answer. In July 2024 two systems at Google earned enough points for silver. They had one advantage over the contestants. One problem took them three days.
+
+By September, on a different exam, OpenAI had gone from fewer than two right answers to more than eleven out of fifteen. And if you wanted to see a proof? Well, where would you put it?
+
+Change a few numbers in a familiar word problem and the scores fell. Had the models seen those questions before? Hard to tell.
+
+For more than a hundred and sixty years, mathematicians had been waiting for a proof of the Riemann hypothesis.
+
+One would have done.
+
+In May a machine produced something you could check, sphere by sphere. Five hundred and ninety-three, all touching the one in the middle. That little “at least” has to stay until somebody can rule out one more.
+
+Last year, three days for one problem. This year, the same clock as the students. Five perfect proofs out of six. Enough for gold.
+
+Two teams reported gold-medal scores that week. Only Google’s paper went to the Olympiad’s own graders.
+
+In December a machine proved a special case of an open problem of Paul Erdős. The proof checked out. So did the one somebody eventually dug up from 2016.
+
+On an exam, at least somebody in the room has an answer key.
+
+What happens when nobody does?
+
+January the fourth. Another Erdős problem. One model helped find the proof. A second system checked each step. And this time, when people went looking for an earlier paper, they couldn’t find one.
+
+Three mathematicians made a small edit on page forty-six. They already knew how to prove this step. They just preferred the way Gemini did it.
+
+Thirteen solutions came back. Eight were already in print. The researchers left a little room for the next trip to the library. Five were “potentially new.”
+
+A few days later Tony Feng had a different editing job. Aletheia had worked out a method for calculating a sequence of numbers. Feng rewrote the argument for his colleagues.
+
+You’ve got a drawer full of three-cent and five-cent stamps. Six cents? Two stamps. Eight cents? Two stamps.
+
+Seven?
+
+It can take much longer to find the hole in a proof than it took to write it.
+
+In February a group of mathematicians set ten research problems and sealed away their solutions. Paul Nelson marked the second one.
+
+Think of it as a request for a master key. Every door opened. The trouble was, you had to change keys at every door.
+
+This time everyone gets to choose. Nine runners on a track. All each runner wants is a moment with a ninth of a lap clear in either direction.
+
+In March the Abel Prize went to Gerd Faltings. On a certain kind of curve, he proved, the points with rational coordinates form a finite list.
+
+Suppose you’ve found ten. Do you come back to work tomorrow?
+
+Six dinner guests. Red for friends, blue for strangers. You’ll always get a triangle in a single colour.
+
+Keep the napkin. We’ll need those dots.
+
+Four dots in a square. Join any two that are one unit apart.
+
+Now keep adding dots. How fast can the count grow? In nineteen forty-six, Paul Erdős made a prediction.
+
+Eighty years later, on May twentieth, OpenAI announced a counterexample. More lines than Erdős had allowed for.
+
+That little square shows you what counts as a line. To beat the prediction took a whole family of bigger and bigger diagrams. We still don’t know the true limit.
+
+Nine proofs make a respectable pile. You don’t get to see the other three hundred and forty-four problems.
+
+News of the dots reached Thomas Bloom and his colleagues. They took another look at a problem they’d put aside. A week later they had a counterexample of their own. By their account, almost all the ideas came from people.
+
+Another exam in June. On question four, a clean sweep for the examiners. On five, one of the examiners learnt a new trick.
+
+You can retrace any small step. Now imagine two paths meeting at the same destination. Which starting point do you go back to?
+
+Thirty-five points were good for gold last year. This year, forty-two. That’s as far as this particular scale goes.
+
+Hong Wang was in high school when she read in a magazine that Terence Tao had won a Fields Medal.
+
+July the twenty-third. Philadelphia. Time to read out four more names.
+
+Jacob Tsimerman had tried to beat the prediction about the dots. He hadn’t managed it. In May he was one of nine mathematicians who checked the argument that did.
+
+There were four more awards that day, for work ranging from algorithms to the way we talk about mathematics in public.
+
+The needle can move house as often as it likes. All that matters is that it fits somewhere in every direction. Hong Wang and Joshua Zahl proved that in three dimensions, even the tightest arrangement still needs all three.
+
+In May we counted how many neighbours could touch one sphere. Now pack a whole box. How much space do you have to waste?
+
+Draw a shape on graph paper. One lattice point inside, right at the centre of mass. How big can you make it before another point sneaks in?
+
+Back to the napkin. Six guests were enough with two pens. Add a third colour and you need more chairs.
+
+Remember the blogger’s inbox? Every one of those proofs was trying to put all these dots on one line. In August, Levent Alpöge and Furman reported they could account for at least two thirds.
+
+Fermat’s Last Theorem was back in the news. Thirty years on, somebody had finally had to spell out every “it follows immediately.”
+
+One word kept turning up in papers on fluid flow that September. Forced. Think of a spoon in a glass of water. Is somebody still stirring?
+
+September the eighth. OpenAI released a solution to the three-dimensional Navier–Stokes equations. The fluid starts at rest. A smooth force keeps pushing. In a finite time the speed grows beyond all bounds.
+
+Does that count? The Clay Institute’s wording allows it.
+
+Slide a tiled floor over by one square and it looks the same. These pieces will fill all of space, but no shift ever lines the pattern up again.
+
+Imagine asking for directions from every corner in town to every other corner. How long would it take to work out the lot?
+
+On October the sixth, OpenAI put out a little light reading.
+
+Seven hundred and twenty-two papers.
+
+Turn to group one fifty-eight. In May, if the ruler’s ends landed on two dots, we drew a line. Now they have to land on different colours. Can you colour the whole page with five pencils?
+
+Group three. The quasi-Riemann hypothesis. That little word “quasi” is easy to miss. On the page it takes up this much room.
+
+Twenty-two sevenths gets you close to pi. Three hundred and fifty-five over a hundred and thirteen gets you much closer. Notice what happened to the denominator.
+
+Give the needle one extra dimension to move in. Can it get by on three now?
+
+Five equal sides. Five equal diagonals. Ten lines, and you’ve only used two marks on the ruler.
+
+One player makes a snake. The other blocks it. Group one eighty-seven puts a deadline on the snake. Twenty-one moves.
+
+You can follow two balls through a collision. Try a roomful of gas. Yu Deng and his collaborators worked from individual collisions to an equation for the gas as a whole.
+
+It’s a short trip from seven eighths to a half on paper. You have to take the entire line with you, and leave no zeros behind.
+
+The next day two terms that were meant to cancel turned out to add up. A sign was wrong. Two other papers used the same argument. All three came down.
+
+Over at the Erdős Problems website, Thomas Bloom closed the comments. If everybody was racing to announce a solution, who was going to sit down and explain it?
+
+By the third exam in October there was a price for guessing. Leave a blank, score zero. Give a wrong answer, lose points. The best paper got nine right.
+
+From six it takes eight steps. We know a lot about numbers that get there quickly. Is there even one that never arrives?
+
+On October the twenty-sixth the needle turned up again, tucked inside a paper on waves. According to the authors, however many dimensions you give it, it needs every one.
+
+To check one proof, the computer needs the results cited in the footnotes. Follow enough footnotes and you find yourself translating a whole bookshelf.
+
+Occasionally the pile gets smaller. By November the fifth, Barreto could explain October’s argument about Landau–Siegel zeros in three pages.
+
+A sample of two hundred. Six in ten had an answer. How many had a correct answer? Grading was still under way.
+
+November the twentieth. Remember the spoon? Take it out. Start with water that’s already moving. Nobody pushes again. The speed still grows beyond all bounds in a finite time.
+
+That same day, Levent Alpöge made a second announcement. He believed that he and Claude had found a proof of the Riemann hypothesis.
+
+A hundred and sixty-seven years.
+
+James Maynard put the odds at ninety-eight per cent. Yu Deng was reserving judgment. He wanted to see a shorter proof. This one ran to a quarter of a million pages.
+
+Twenty-five primes up to a hundred. You can count them. For a hundred million you might want an estimate first. The zeros tell you how far off that estimate can be. One out of place could spoil the guarantee.
+
+Sort the primes by their remainders and try counting each pile. There’s the boundary we saw in October, in group three.
+
+Two familiar-looking names appeared in these papers. It’s worth taking a second to pronounce the V in each of them.
+
+Even a shortcut can be very long if you have to stick to the edges. To find the best corner, do you have to walk there?
+
+December the first. First Proof was in the market for questions again.
+
+Stretch the page sideways. The points on the horizontal axis move, but none leaves the line. On December the second, Anthropic reported an example in infinite dimensions where there’s no such refuge.
+
+A perfect match as far as continuity goes. No smooth way to make the match. Two teams reported examples on the four-dimensional sphere, three days apart.
+
+Where the curve comes to a point, you’d like a smooth picture to work with. You also need a way back to the original.
+
+One plus eight makes nine. Multiply all three and you get seventy-two. Cross out the repeated prime factors. One two and one three survive.
+
+How much can those survivors tell you about the size of the original sum?
+
+Richard Stanley wrote two volumes on how to count. Axiom reported that the main text of both volumes could now be checked by a machine.
+
+Put three into the function, then five, then seven. The numbers look unrelated. How independent are they?
+
+Five days later, an entirely different route led back to that little sum.
+
+Still an addition problem. This time all three numbers must be powers, with exponents greater than two. On December the fourteenth an OpenAI manuscript reported that the three bases must have a prime factor in common.
+
+Every prime factor of eight or nine turns up at least twice. That gives you two neighbours. Can you find three in a row?
+
+You can add points on an elliptic curve. How many independent points do you need to get going? That number has a name, the rank.
+
+A paper on December the nineteenth says you can read it off an exponent in a function. Hold on to the number in front of that power.
+
+Every local test can come back clean and the pieces can still refuse to fit. There’s a whole branch of the subject devoted to what slips through.
+
+Imagine teaching the proof tomorrow. Halfway through, a hand goes up. “How did you know to try that?”
+
+Suppose you know every note a surface can sing. Could you pick it out with your eyes shut?
+
+Remember the square in May? None of the rods stretched and it still moved. Now build the frame in three dimensions.
+
+Four ways to start. Three ways to take the next step. Pretty soon you’re getting in your own way.
+
+One curve. Draw it first with remainders after division by three. Then use five, then seven.
+
+The last two pictures both have seven dots. They don’t look alike.
+
+We’d like to read all these counts as information about a single object.
+
+Remember the number we left in front of the power? Six days after the exponent, a formula for the coefficient arrived.
+
+Eighty-eight ticks. Eleven statements, eight checks on each. Nine statements needed patches from the authors.
+
+One notebook is about equations. The other is about symmetries. Open both at the same prime. The numbers agree. Turn the page. They agree again.
+
+Langlands predicted that the match would go all the way down the list.
+
+Back in January we went straight to page forty-six. Turn back to the cover. There’s a word in the title. Shtuka.
+
+On a curve you can mark particular points. In the world of integers, could you give that job to the primes?
+
+Two boxes empty. The files were too large. The checker never got far enough to say yes or no.
+
+Read one line past the title. That’s often where the conditions begin.
+
+December the thirtieth. A paper on Pythagorean triples came with a question on the submission form.
+
+How much of the proof had people understood?
+
+The contributor ticked “none.”
+
+Remember the master key? In February, Paul Nelson graded the machine’s work.
+
+In December, the machine gave him homework.

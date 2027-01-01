@@ -1,0 +1,56 @@
+---
+// Partial products for 23 × 14 and the row-by-column products of two matrices.
+// The highlighted sum is the coefficient of ten before carrying.
+const {en,zeta}=Astro.props
+const rows=[[2,3],[1,4]],cols=[[4,1],[1,2]]
+const digits=[1,4]
+const partial=rows[0].map(a=>digits.map(b=>a*b))
+const matrix=rows.map(row=>cols.map(col=>row[0]*col[0]+row[1]*col[1]))
+const caption=zeta?'ζ(3), ζ(5), ζ(7), …':en
+  ?'Before carrying, the tens in 23 × 14 give 2 × 4 + 3 × 1. The same sum gives the top left entry of the matrix product.'
+  :'23 × 14 进位前的十位，和矩阵乘积的左上角，都要算 2 × 4 加 3 × 1。'
+---
+<figure class="product-study" aria-label={caption}>
+  <svg viewBox="0 0 960 490" aria-hidden="true">
+    <g class="products" text-anchor="middle" fill="currentColor">
+      {[partial,matrix].map((cells,i)=>
+        <g transform={`translate(${i?720:240} 0)`}>
+          <g class={i?'matrix':'digits'}>
+            <text y="53" font-size="48" font-style={i?'italic':'normal'}>{i?'A × B':'23 × 14'}</text>
+            <path d="M-187 181H187M-57 78V372" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="-122" y="144" font-size="42">×</text>
+            {[0,1].map(j=><>
+              {i ? <>
+                <g transform={`translate(${j*116+8} 125)`}>
+                  <path d="M-21 -40h-8v80h8M21 -40h8v80h-8" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <text y="-6" font-size="37">{cols[j][0]}</text>
+                  <text y="31" font-size="37">{cols[j][1]}</text>
+                </g>
+                <g transform={`translate(-122 ${j*95+232})`}>
+                  <path d="M-43 -24h-7v48h7M43 -24h7v48h-7" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <text y="12" font-size="37">{rows[j].join('　')}</text>
+                </g>
+              </> : <>
+                <text x={j*116+8} y="144" font-size="47">{digits[j]}</text>
+                <text x="-122" y={j*95+248} font-size="47">{rows[0][j]}</text>
+              </>}
+              {cells[j].map((n,k)=>
+                <g transform={`translate(${k*116+8} ${j*95+232})`} class={(i?j+k===0:j+k===1)?'contribution':'other-product'}>
+                  <text y="16" font-size="51">{n}</text>
+                  <path d="M-32 29H32" stroke="currentColor" stroke-width="3"/>
+                </g>)}
+            </>)}
+            <text class="common-sum" y="451" font-size="60">8 + 3</text>
+          </g>
+        </g>)}
+    </g>
+    {zeta && <g class="odd-values" text-anchor="middle" fill="currentColor">
+      <path d="M50 247H910" stroke="currentColor" stroke-width="2"/>
+      {[3,5,7].map((n,i)=><g transform={`translate(${i*310+170} 247)`}>
+        <path d="M0 -15V15" stroke="currentColor" stroke-width="3"/>
+        <text y="-52" font-size="91">ζ({n})</text>
+        <text y="87" font-size="51">{n}</text>
+      </g>)}
+    </g>}
+  </svg>
+</figure>

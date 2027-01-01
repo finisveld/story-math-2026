@@ -1,0 +1,34 @@
+---
+import {voices} from '../lib/voices'
+interface Props { id:string }
+const {id}=Astro.props
+const returning=id==='kakeya'
+const fan=returning||id==='kinetic'
+const en=Astro.url.pathname.includes('/en/')
+const readings:Record<string,string[]>={
+  'unit-reveal':['Before reading it, I wondered if enough tries could get lucky.','That sentence could be the title of my thesis.','I tried too and got nowhere. As a referee, I’d accept it without hesitation.'],
+  current:['Five years ago, science fiction. Now it’s Tuesday.','This could be one of the biggest advances in twenty years.','If cheap models can do this in four years, who will study math?'],
+  riemann:['Wait, the generalized one too?!','First Riemann, now Navier–Stokes. Who can stop them?','There’s only Lean code. This will take time to digest.']
+}
+const data=en?voices[id]?.map(([name,,url],i)=>[name.replace('核读稿','review').replace('陶哲轩','Terence Tao'),readings[id][i],url]):voices[id]
+---
+{data && <div class="voices" role="group" aria-label={en?'Reactions in paraphrase':'当时的讨论，中文转述'}>
+  <div class="voices-label">{en?'Reactions · Paraphrased':'当时的讨论　/　中文转述'}{id==='riemann' && <a href="#riemann-press">{en?'Sources ↗':'报道与原帖 ↗'}</a>}</div>
+  {data.map(([name,text,url])=><a class="voice" href={url} rel="noopener noreferrer" target="_blank">
+    <span>{text}</span>
+    <cite>{name} <i aria-hidden="true">↗</i></cite>
+  </a>)}
+</div>}
+{fan && <div class="needle-plate" aria-hidden="true">
+  <svg viewBox="-160 -160 320 320" fill="none" stroke="currentColor">
+    <circle r="148" stroke-width=".7"/>
+    <circle r="135" stroke-width=".5" stroke-dasharray="1 6.069"/>
+    {Array.from({length:72},(_,i)=><path d={i%6===0?"M0 -148v10":"M0 -148v4"} transform={'rotate('+i*5+')'} />)}
+    <g class="fan">
+      {Array.from({length:50},(_,i)=><line x1="-119" x2="119" y1={-38*Math.sin(i*Math.PI*3/50)} y2={-38*Math.sin(i*Math.PI*3/50)} transform={'rotate('+i*3.6+')'} opacity=".55" stroke-width=".9" />)}
+    </g>
+    <g class="blade"><path stroke="none" d="M-132 0 0-4 132 0 0 4Z" fill="currentColor"/><circle r="6" fill="#fff"/></g>
+    <circle r="2" fill="currentColor"/>
+  </svg>
+  <div class="dimensions"><i>3</i>{returning && <><b>→</b><i>4</i><b>→</b><i>n</i></>}</div>
+</div>}

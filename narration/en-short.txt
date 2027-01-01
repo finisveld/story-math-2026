@@ -1,0 +1,97 @@
+Two-digit sums were easy. Four digits?
+
+How many slices of pie did we start with?
+
+Now how many did they eat?
+
+Right. But the machine said twenty-six were left.
+
+One Olympiad problem took three days.
+
+Five perfect proofs this time. Enough for gold.
+
+In December, a machine proved a special case.
+
+The discovery was nine years old.
+
+What if nobody had solved it?
+
+January the fourth. One model helped find a proof. A second system checked it. This time nobody could find an earlier one.
+
+On page forty-six, three mathematicians cut their own paragraph. They liked the machine’s version better.
+
+In February the mathematician Paul Nelson was grading a machine’s work. Picture a request for a master key. Every door opened. You just had to change keys at every door.
+
+You know there are only finitely many points. You’ve found ten. Do you go looking for eleven?
+
+Four dots in a square. Join any two that are one unit apart.
+
+Now keep adding dots. How fast can the count grow? In nineteen forty-six, Paul Erdős made a prediction.
+
+Eighty years later, on May twentieth, OpenAI announced a counterexample. More lines than Erdős had allowed for.
+
+Four dots show how the counting works. The counterexample took a whole family of larger and larger diagrams.
+
+The dots reminded Thomas Bloom and his colleagues of a problem they’d put aside. A week later they had a counterexample too.
+
+In high school Hong Wang read that Terence Tao had won a Fields Medal.
+
+July the twenty-third. Philadelphia.
+
+A needle has to fit in every direction. Wang and Zahl proved that in three dimensions, it needs all three.
+
+Remember all that mail? Riemann’s prediction puts every one of these dots on a single line. In August came word of at least two thirds.
+
+September the eighth. Start with still water. Keep pushing. The speed grows beyond any limit in a finite time. The rules of the Millennium Problem allow that push.
+
+On October the sixth, OpenAI put out a little light reading.
+
+Seven hundred and twenty-two papers.
+
+In May we drew a line between the ends of a ruler. In October we had to give those same two dots different colours.
+
+The quasi-Riemann hypothesis. Look how much room the word “quasi” leaves.
+
+One wrong sign. Two terms failed to cancel. Two other papers depended on that step. All three came down.
+
+Thomas Bloom shut the comments. Who would take the time to explain a solution in a race to announce it?
+
+October the twenty-sixth. The needle was back. A new paper said it needs every dimension you give it.
+
+November the twentieth. Take away September’s push. Start with the water already moving. Its speed still grows without bound in a finite time.
+
+That same day Levent Alpöge said he believed he and Claude had proved the Riemann hypothesis.
+
+A hundred and sixty-seven years.
+
+James Maynard put the odds at ninety-eight per cent. Yu Deng wanted to wait for a shorter proof. This one ran to a quarter of a million pages.
+
+Estimate the number of primes up to a hundred million. How far off could you be? That depends on where the zeros lie.
+
+Stretch the paper sideways. The points on the horizontal axis stay on the line. Can you always find a place like that in infinite dimensions?
+
+Three days apart, two teams reported counterexamples to the smooth Poincaré conjecture in dimension four.
+
+One plus eight makes nine. Multiply all three numbers and cross out the repeated prime factors. You’re left with a two and a three.
+
+Now make all three numbers powers. Must the bases have a prime factor in common?
+
+You can add points on an elliptic curve. How many independent points do you need to start with? That’s the rank. A paper on December the nineteenth says to look at this exponent.
+
+And if a student asks how you ever thought of that step?
+
+One curve, three grids. Seven dots on each of the last two. Look how differently they’re arranged.
+
+Six days after the exponent, a formula for the number in front of it.
+
+One notebook about equations. Another about symmetry. Open at the same prime and the numbers match.
+
+In January we opened the paper at page forty-six. This time, look at the cover. A shtuka on a curve. What would one look like over the integers?
+
+On the submission form, one question stood out. How much of the proof had people understood?
+
+The contributor ticked “none.”
+
+Remember the master key? In February, Paul Nelson graded the machine’s work.
+
+In December, the machine gave him homework.

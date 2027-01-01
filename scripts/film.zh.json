@@ -1,0 +1,42 @@
+{
+  "title": "2026 年的数学 · 合成算术上同调与 Shtuka",
+  "edition": {"full": "中文完整版", "short": "中文短版"},
+  "chapters": {
+    "answer-line": "一千九百四十六，加上八十",
+    "gold": "国际数学奥林匹克",
+    "first-pages": "一月 · 旧书里有答案吗",
+    "unit-distance": "五月 · 第五条线",
+    "philadelphia": "七月 · 费城",
+    "current": "九月 · 纳维–斯托克斯方程",
+    "papers": "十月 · 论文目录",
+    "withdrawn": "三篇撤稿",
+    "unforced": "十一月 · 拿掉外力呢",
+    "inbox-return": "三十五天后",
+    "riemann": "黎曼猜想",
+    "december": "十二月 · 新一批问题",
+    "rank": "椭圆曲线的秩",
+    "avalanche": "证明检查完了，问题就结束了吗",
+    "cohomology": "合成算术上同调",
+    "reciprocity": "互反律与 Shtuka",
+    "letter": "十七页的信",
+    "credits": "资料与制作"
+  },
+  "detail": {"phrase": "看，第五条线。", "ms": 1590, "offset": 930, "resume": 5040},
+  "breaks": {
+    "inbox-return.end": {
+      "chars": [
+        6,
+        15
+      ],
+      "ms": [
+        1430,
+        3230
+      ]
+    },
+    "answer-line": {
+      "chars": [
+        6
+      ]
+    }
+  }
+}

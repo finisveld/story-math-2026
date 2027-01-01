@@ -1,0 +1,29 @@
+{
+  "name": "finisveld-math-2026",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.18.0",
+  "scripts": {
+    "build": "astro build && node scripts/portable.mjs",
+    "build:web": "node scripts/web.mjs",
+    "build:offline": "yarn build && python scripts/package_reader.py",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "test": "node --test src/*/*.test.mjs tests/*.test.mjs",
+    "check:reader": "node checks/qa.cjs && node checks/director.cjs && node checks/reader.cjs && node checks/editions.cjs && node checks/studio.cjs && node checks/blueprint.cjs",
+    "check:dev": "node checks/motion.cjs && node checks/director.cjs --dev && node checks/qa.cjs --dev",
+    "check:arrival": "node checks/arrival.cjs",
+    "check:beats": "node checks/beats.cjs",
+    "check:projection": "node checks/projection.cjs",
+    "check:typesetting": "node checks/typesetting.cjs",
+    "check:studio": "node checks/studio.cjs",
+    "check:english": "node checks/english.cjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
