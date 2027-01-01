@@ -8,18 +8,26 @@ export function connectMenu(root, { pause, isPlaying }) {
   const actions = root.querySelector('[data-actions]');
   const book = root.querySelector('[data-book]');
   const chapters = root.querySelector('[data-chapters]');
-  const editions = root.querySelector('[data-editions]');
-  const choices = root.querySelector('[data-options]');
-  const cut = root.querySelector('[data-edition]');
+  const branches = [
+    ['[data-languages]', '[data-languages-options]', '[data-language]'],
+    ['[data-editions]', '[data-options]', '[data-edition]'],
+  ].map(([button, panel, option]) => ({
+    button: root.querySelector(button),
+    panel: root.querySelector(panel),
+    option: root.querySelector(option),
+  }));
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
-  let state, leaveTimer, editionTimer, editionMode;
+  let state, leaveTimer, branchTimer, active, branchMode;
 
-  function setEdition(mode) {
-    win.clearTimeout(editionTimer);
-    editionMode = mode;
-    editions.setAttribute('aria-expanded', String(Boolean(mode)));
-    choices.hidden = !mode;
+  function select(branch = null, mode = null) {
+    win.clearTimeout(branchTimer);
+    active = branch;
+    branchMode = mode;
+    for (const item of branches) {
+      item.button.setAttribute('aria-expanded', String(item === active));
+      item.panel.hidden = item !== active;
+    }
   }
 
   function cancelLeave() {
@@ -34,7 +42,7 @@ export function connectMenu(root, { pause, isPlaying }) {
     book.setAttribute('aria-expanded', String(next === 'chapters'));
     // Hiding the focused control first can fire focusout with no relatedTarget.
     restoreFocus?.focus({ preventScroll: true });
-    setEdition(null);
+    select();
     chapters.hidden = next !== 'chapters';
     actions.hidden = next === 'closed';
   }
@@ -53,20 +61,23 @@ export function connectMenu(root, { pause, isPlaying }) {
   close();
 
   // Crossing from the icon to the panel on the left counts as one visit.
-  for (const part of [editions, choices]) {
-    part.addEventListener('pointerenter', ({ pointerType }) => {
-      if (pointerType !== 'mouse' || actions.hidden || state === 'chapters') return;
-      cancelLeave();
-      if (editionMode !== 'pinned') setEdition('preview');
-    }, options);
-    part.addEventListener('pointerleave', ({ pointerType, relatedTarget }) => {
-      if (pointerType !== 'mouse' || editionMode !== 'preview' ||
-          editions.contains(relatedTarget) || choices.contains(relatedTarget)) return;
-      win.clearTimeout(editionTimer);
-      editionTimer = win.setTimeout(() => {
-        if (!choices.contains(doc.activeElement)) setEdition(null);
-      }, 200);
-    }, options);
+  for (const branch of branches) {
+    const {button, panel} = branch;
+    for (const part of [button, panel]) {
+      part.addEventListener('pointerenter', ({ pointerType }) => {
+        if (pointerType !== 'mouse' || actions.hidden || state === 'chapters') return;
+        cancelLeave();
+        if (branchMode !== 'pinned') select(branch, 'preview');
+      }, options);
+      part.addEventListener('pointerleave', ({ pointerType, relatedTarget }) => {
+        if (pointerType !== 'mouse' || active !== branch || branchMode !== 'preview' ||
+            button.contains(relatedTarget) || panel.contains(relatedTarget)) return;
+        win.clearTimeout(branchTimer);
+        branchTimer = win.setTimeout(() => {
+          if (!panel.contains(doc.activeElement)) select();
+        }, 200);
+      }, options);
+    }
   }
 
   root.addEventListener('pointerenter', ({ pointerType }) => {
@@ -90,17 +101,18 @@ export function connectMenu(root, { pause, isPlaying }) {
   // Native click covers mouse, tap, Enter, Space and assistive activation.
   // In particular, the focusin preceding a click must not pin a preview.
   root.addEventListener('click', ({ target, detail }) => {
+    const branch = branches.find(item => item.button.contains(target));
     if (toggle.contains(target)) {
       if (isPlaying()) return pause();
       if (state === 'pinned' || state === 'chapters') return close();
       show('pinned');
       if (detail === 0) root.querySelector('[data-play]').focus();
-    } else if (editions.contains(target)) {
-      const open = editionMode !== 'pinned';
+    } else if (branch) {
+      const open = active !== branch || branchMode !== 'pinned';
       show('pinned');
       if (open) {
-        setEdition('pinned');
-        if (detail === 0) cut.focus({ preventScroll: true });
+        select(branch, 'pinned');
+        if (detail === 0) branch.option.focus({ preventScroll: true });
       }
     } else if (book.contains(target)) {
       if (state === 'chapters') return show('pinned');
@@ -109,31 +121,32 @@ export function connectMenu(root, { pause, isPlaying }) {
     } else if (chapters.contains(target)) {
       if (target.closest('button[data-jump]')) show('closed', toggle);
       else if (target.closest('a[href]')) close(); // Leave navigation to the link.
-    } else if (state === 'preview' && actions.contains(target) && !choices.contains(target)) {
+    } else if (state === 'preview' && actions.contains(target) && !active?.panel.contains(target)) {
       show('pinned');
     }
   }, options);
 
   root.addEventListener('keydown', event => {
     if (event.defaultPrevented || state === 'closed') return;
-    if (event.key === 'ArrowLeft' && editions.contains(event.target)) {
+    const branch = branches.find(item => item.button.contains(event.target));
+    if (event.key === 'ArrowLeft' && branch) {
       event.preventDefault();
       show('pinned');
-      setEdition('pinned');
-      cut.focus({ preventScroll: true });
+      select(branch, 'pinned');
+      branch.option.focus({ preventScroll: true });
       return;
     }
-    if (event.key !== 'Escape' && !(event.key === 'ArrowRight' && editionMode)) return;
+    if (event.key !== 'Escape' && !(event.key === 'ArrowRight' && active)) return;
     event.preventDefault();
     event.stopPropagation();
-    if (editionMode) show('pinned', editions);
+    if (active) show('pinned', active.button);
     else if (state === 'chapters') show('pinned', book);
     else show('closed', toggle);
   }, options);
 
   root.addEventListener('focusout', event => {
     if (!root.contains(event.relatedTarget)) close();
-    else if (editionMode && !choices.contains(event.relatedTarget) && !editions.contains(event.relatedTarget)) setEdition(null);
+    else if (active && !active.panel.contains(event.relatedTarget) && !active.button.contains(event.relatedTarget)) select();
   }, options);
 
   doc.addEventListener('pointerdown', event => {

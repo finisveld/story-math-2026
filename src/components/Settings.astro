@@ -16,8 +16,21 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
     <button id="play" data-play aria-label={en?'Play from here':'从这里放映'} aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></svg></button>
     <button id="book" data-book aria-label={en?'Contents and bookmarks':'目录与书签'} aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg></button>
     <div class="branch">
+      <button id="languages" type="button" data-languages aria-expanded="false" aria-label={en?'Language':'语言'} aria-controls="languages-options">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      </button>
+      <div id="languages-options" class="choices-row" data-languages-options role="group" aria-label={en?'Language':'语言'} hidden>
+        {(['zh-Hans','en'] as const).map(code=>{
+          const label=code==='en'?'English':'中文'
+          return en===(code==='en')
+            ? <span lang={code} aria-current="true">{label}</span>
+            : <a id="switch-language" data-language href={language} lang={code} hreflang={code}>{label}</a>
+        })}
+      </div>
+    </div>
+    <div class="branch">
       <button id="editions" data-editions aria-label={en?'Edition':'篇幅'} aria-expanded="false" aria-controls="edition-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 10h18M3 15h13M3 20h8"/></svg></button>
-      <div id="edition-options" data-options role="group" aria-label={en?'Edition':'篇幅'} hidden>
+      <div id="edition-options" class="choices-row" data-options role="group" aria-label={en?'Edition':'篇幅'} hidden>
         {(en?['Short','Full']:['短版','完整版']).map((label,i)=>long===Boolean(i)
           ? <span aria-current="true">{label}</span>
           : <button id="cut" data-edition aria-label={en?'Switch to '+label:'切到'+label}>{label}</button>)}
@@ -25,7 +38,6 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
     </div>
     <button id="music" type="button" role="switch" aria-checked="true" aria-label={en?'Music':'背景音乐'} aria-describedby="music-state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17V5l12-2.5V15M8.5 9l12-2.5"/><ellipse cx="5.5" cy="18.5" rx="3.1" ry="2.6"/><ellipse cx="17.5" cy="16.5" rx="3.1" ry="2.6"/><path class="mute" d="M2 2l20 20"/></svg></button>
     <span id="music-state" role="status"></span>
-    <a id="switch-language" href={language} lang={en?'zh-Hans':'en'} hreflang={en?'zh-Hans':'en'}>{en?'中文':'English'}</a>
   </div>
   <nav id="toc" data-chapters aria-label={en?'Contents':'目录'} hidden>
     <button id="remember" data-save>{en?'+ Bookmark':'＋ 加书签'}</button>

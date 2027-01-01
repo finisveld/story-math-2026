@@ -101,6 +101,9 @@ function fixture(bookmarks = true) {
   const actions = new Element(root, 'div', '[data-actions]');
   const play = new Element(actions, 'button', '[data-play]');
   const book = new Element(actions, 'button', '[data-book]');
+  const languages = new Element(actions, 'button', '[data-languages]');
+  const languageOptions = new Element(actions, 'div', '[data-languages-options]');
+  const language = new Element(languageOptions, 'a', '[data-language]');
   const editions = new Element(actions, 'button', '[data-editions]');
   const options = new Element(actions, 'div', '[data-options]');
   const edition = new Element(options, 'button', '[data-edition]');
@@ -124,9 +127,32 @@ function fixture(bookmarks = true) {
   }
   const enter = (pointerType = 'mouse') => send(root, 'pointerenter', { pointerType });
   const leave = (pointerType = 'mouse') => send(root, 'pointerleave', { pointerType });
-  return { doc, Element, root, toggle, play, editions, options, edition, book, save, list, jump, remove,
+  return { doc, Element, root, toggle, play, languages, languageOptions, language, editions, options, edition, book, save, list, jump, remove,
     link, last, outside, host, menu, check, enter, leave, timers, flush };
 }
+
+test('the globe and edition picker share one panel slot and restore keyboard focus', () => {
+  const {doc,toggle,languages,languageOptions,language,editions,options,flush} = fixture();
+  keyboard(toggle);
+  send(languages, 'pointerenter', {pointerType:'mouse'});
+  assert.equal(languageOptions.hidden, false);
+  send(languages, 'pointerleave', {pointerType:'mouse',relatedTarget:editions});
+  send(editions, 'pointerenter', {pointerType:'mouse'});
+  flush();
+  assert.equal(languageOptions.hidden, true);
+  assert.equal(options.hidden, false);
+  keyboard(languages);
+  assert.equal(options.hidden, true);
+  assert.equal(doc.activeElement, language);
+  send(language,'keydown',{key:'Escape'});
+  assert.equal(doc.activeElement, languages);
+  assert.equal(languageOptions.hidden, true);
+  pointer(languages,'touch');
+  assert.equal(languages['aria-expanded'], 'true');
+  pointer(editions,'touch');
+  assert.equal(languageOptions.hidden, true);
+  assert.equal(options.hidden, false);
+});
 
 test('keyboard opens each level; Tab stays native and Escape restores one level at a time', () => {
   const { doc, toggle, play, book, save, last, check } = fixture();
