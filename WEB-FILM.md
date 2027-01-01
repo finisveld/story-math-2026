@@ -16,7 +16,7 @@ A verification mismatch exits nonzero and leaves the dense reference at the requ
 
 ## Work on a shot
 
-Run these commands from the story root. Repeat `film:prepare` after reader changes. It builds isolated pages under `.web-film/editions/`. Keep the regular readers and their reviewed movies in place.
+Run these commands from the story root. Repeat `film:prepare` after reader changes. It builds isolated pages under `.web-film/editions/` and checks both languages before refreshing the projection sheets in `.checks/`. Keep the regular readers and their reviewed movies in place.
 
 ```powershell
 yarn film:prepare
@@ -42,10 +42,10 @@ Use `yarn film:dev rank --variant zh-full` for a simple local playback view. For
 
 ## Screen a narrated film
 
-Use the existing [narration workflow](README.md#film-masters) and the matching reader, projection sheet and approved takes. The new picture provider checks the measured cues and duration against `.checks/projection-<cut>.json`. Resolve a mismatch by rebuilding the matching reader and projection sheet. Keep the paid recording switch separate.
+Use the existing [narration workflow](README.md#film-masters) and the matching reader, projection sheet and approved takes. Web Film checks the measured cues and duration against `.checks/projection-<cut>.json`. Resolve a mismatch by rebuilding the matching reader and projection sheet. Keep the paid recording switch separate.
 
 ```powershell
-node scripts/narrate.mjs zh short --picture web-film --candidate --encoder nvenc --workers 2
+yarn film zh short --candidate --encoder nvenc --workers 2
 ```
 
-This produces a local 4K screening in `.web-film/screenings/zh-short/`, including the opening, captions, chapter sheet and receipts. Use `en` or `full` as needed. Choose `--encoder x264` for software encoding. The story still owns the sound mix, text, subtitle checks, chapter marks and delivery checks. Omit `--picture` for the existing recorder. Keep `--candidate` on review jobs to protect the destinations of the ordinary narration workflow.
+This produces a local 4K screening in `.web-film/screenings/zh-short/`, including the opening, captions, chapter sheet and receipts. Use `en` or `full` as needed. Choose `--encoder x264` for software encoding. The story still owns the sound mix, text, subtitle checks, chapter marks and delivery checks. Use `yarn film <lang> <cut>` or `yarn film:master <lang> <cut>` for the standard destination. Earlier scripts may still pass `--picture web-film`. The removed JPEG recorder cannot be selected. Keep `--candidate` on review jobs to protect the destinations of the ordinary narration workflow.

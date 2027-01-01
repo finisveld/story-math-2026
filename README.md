@@ -36,23 +36,25 @@ Start at the pie problem in the [full cut](http://127.0.0.1:4398/math-2026/?play
 
 Run `node --test tests/lesson.test.mjs` for cue order and copy continuity. After `yarn build`, run `node checks/lesson.cjs` for both languages, reverse seeks and static reading. Run `node checks/projection.cjs` to refresh the reader clocks before recording.
 
-With Chrome, FFmpeg, Python and NumPy installed, run `python scripts/lesson_preview.py --cut full` and `python scripts/lesson_preview.py --cut short`. The private V3 rehearsal needs `math-2026-opening-zh-voice.wav` and `subtitles/math-2026-opening-zh.srt` under `.renders/moss-opening-v3/` or `--source`. Both samples use the shared Mandarin takes without speeding them up. The full rehearsal includes the proof interlude. The short rehearsal ends on the grid. The reader itself keeps its optional score.
+With Chrome, FFmpeg, Python and NumPy installed, prepare the film with `yarn film:prepare` and run `python scripts/lesson_preview.py --cut full` and `python scripts/lesson_preview.py --cut short`. The private V3 rehearsal needs `math-2026-opening-zh-voice.wav` and `subtitles/math-2026-opening-zh.srt` under `.renders/moss-opening-v3/` or `--source`. The rehearsal checks each V3 take against the current cut before rendering. An overlong take stops the export to preserve the recorded speech and the reading pause. The full rehearsal includes the proof interlude. The short rehearsal ends on the grid. The reader itself keeps its optional score.
 
 ## Film masters
 
 Follow the [Story film settings](https://github.com/finisveld/story-principles/blob/main/production.md#film-masters). The default for both languages and both cuts is **3840 × 2160 at 30 fps**. Chrome draws the same 1920 × 1080 composition at twice the pixel density. The [capture settings](scripts/film-profile.json) also govern canvas detail, frame caches and the [export checks](scripts/film_profile.py). Check the pixel dimensions of an actual frame, then verify the encoded picture, sound, subtitles, chapter stops and ending in the local player.
 
-After a reader or timing change run `yarn build` and `node checks/projection.cjs` once. The narration commands use these offline pages and their clocks. Run them from the feature root with Chrome, FFmpeg, ffprobe and the workstation Python environment (Python 3.11 or newer, NumPy, SciPy, SoundFile and pyloudnorm).
+After a reader or timing change run `yarn film:prepare` once. This builds the [Web Film](WEB-FILM.md) editions and checks their projection sheets. The narration commands use these offline pages and their clocks. Run them from the feature root with Chrome, FFmpeg, ffprobe and the workstation Python environment (Python 3.11 or newer, NumPy, SciPy, SoundFile and pyloudnorm).
 
 ```powershell
-node scripts/narrate.mjs zh short
-node scripts/narrate.mjs en full
+yarn film zh short --candidate
+yarn film en full
 ```
 
 Choose one language (`zh` or `en`) and one cut (`short` or `full`). The [Story command](scripts/narrate.mjs) checks the recordings and their spacing, mixes the score, captures the picture if needed and finishes a local 4K film. The short command also finishes the 48-second opening. The [shared workflow](scripts/narrated_film.py) checks the picture, audio, chapter marks and embedded captions before replacing the files in `.renders/`. If only the voice changes, it verifies the previous movie and copies its video stream without re-encoding. A change to the reader, edit or capture profile invalidates that shortcut.
 
 | Option | Behavior |
 | --- | --- |
+| `--candidate` | Finish a separate 4K review under `.web-film/screenings/<lang>-<cut>/`. |
+| `--workers 2` | Use two Web Film capture workers, the default. |
 | `--prepare` | Write the recording inputs and list missing takes offline. Stop there. |
 | `--submit` | Submit only missing takes through MOSS. This costs credits. Continue to the film automatically after the last take. |
 | `--listen-only` | Stop after making the audition, captions and mix under the edition's private `audio/` cache. Can be combined with `--submit`. |
@@ -61,7 +63,7 @@ Choose one language (`zh` or `en`) and one cut (`short` or `full`). The [Story c
 
 Without `--submit`, missing takes stop the run before any paid request. If a request fails, check provider usage and the matching `.request` marker before retrying. Preserve original recordings and resolve any text mismatch before replacing a take. Keep recordings, credentials and intermediate files private. Check the pronunciation of names and numbers separately from their printed spelling.
 
-The command uses the Python environment under `.cache/tts/` when present. Select another with `--python PATH`. The existing `scripts/short_voice.py` and `scripts/full_voice.py` commands still work directly. They accept `--record` for paid synthesis, `--audio-only` for an audition and `--film` to reuse a checked mix when the recordings and timing match.
+The command uses the Python environment under `.cache/tts/` when present. Select another with `--python PATH`. The existing `scripts/short_voice.py` and `scripts/full_voice.py` commands still work directly. They accept `--record` for paid synthesis and `--audio-only` for a listening copy. Checked mixes are reused automatically when recordings and timing match.
 
 Run `node --test tests/narrate.test.mjs` and `.cache/tts/Scripts/python.exe -X utf8 tests/test_narrated_film.py` to test the workflow offline. Run `node scripts/short-review.cjs 4418` to start the local player and Ctrl+C to stop it. The standalone `node scripts/epilogue.mjs --preview` clips and the lesson rehearsals also stay under `.cache/`.
 
@@ -114,7 +116,7 @@ Unit tests cover shot order, citations, contents, playback, geometry, bookmarks 
 
 Open [2026](http://127.0.0.1:4398/math-2026/?play=year-2026) to see the uninterrupted cut to the first pages. [Play the ending](http://127.0.0.1:4398/math-2026/?play=last-line) to see the series signature. Each 25-second epilogue fades to black before the silent 1.6-second drawing at 23.400. It replaces the former text signature. Static reading keeps the settled mark above the sources. See [series direction](https://github.com/finisveld/story-principles/blob/main/direction.md#series-signature).
 
-After building, run `yarn check:studio` and `yarn check:projection` for the reader clocks. For a silent proof of the year transition run `node scripts/year-proof.mjs`. To refresh the two ending clips use the command below. The [picture](scripts/film_picture.py), [sound](scripts/film_sound.py), [subtitles and chapters](scripts/film_export.py) follow the same scene positions without adding frames. Credits start after the final reader frame. Use a matching Mandarin recording manifest before mastering `math-2026-zh-<cut>-shared.mp4`. The earlier recordings use a different clock.
+Run `yarn film:prepare` to check the studio clocks. The year proof, epilogue, rehearsal and archival film use the same Web Film reader. The archival command renders the three original credit cards separately, then joins the verified streams. For a silent proof of the year transition run `node scripts/year-proof.mjs`. To refresh the two ending clips use the command below. The [picture](scripts/film_picture.py), [sound](scripts/film_sound.py), [subtitles and chapters](scripts/film_export.py) follow the same scene positions without adding frames. Credits start after the final reader frame. Use a matching Mandarin recording manifest before mastering `math-2026-zh-<cut>-shared.mp4`. The earlier recordings use a different clock.
 
 ## Epilogue
 

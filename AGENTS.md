@@ -1,6 +1,6 @@
 # Mathematics in 2026
 
-Use [Web Film](WEB-FILM.md) for incremental picture work. After installation, follow the agent workflow at `node_modules/@finisveld/web-film/skills/web-film/SKILL.md`. Use the local candidate switch for screenings.
+Use [Web Film](WEB-FILM.md) for all film exports and incremental picture work. After installation, follow the agent workflow at `node_modules/@finisveld/web-film/skills/web-film/SKILL.md`. Use the local candidate switch for screenings.
 
 Own this independent feature. Work within the requested phase and make reversible research, design and implementation decisions locally. Follow a discrepancy to its source. Continue unaffected work and ask the maintainer only about consequential choices or missing authority.
 

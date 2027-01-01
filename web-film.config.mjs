@@ -34,6 +34,8 @@ async function measure(entry, viewport) {
           !s.querySelector('canvas,video'))
       return {
         clock: window.mathTiming(),
+        lessonHolds: Object.fromEntries(Array.from(document.querySelectorAll('main section'), s =>
+          [s.id,Number(s.dataset.hold)])),
         layout: Array.from(document.querySelectorAll('main section')).filter(s=>!s.hidden).map(s=>
           [s.id,s.offsetTop,s.offsetHeight,s.firstElementChild.offsetHeight]),
         dwell: Object.fromEntries(sections.map(s => [s.id,Number(s.dataset.hold)]))
@@ -44,11 +46,11 @@ async function measure(entry, viewport) {
   } finally { await browser.close() }
 }
 
-export default async function film({variant = 'zh-full', quality = 'master'} = {}) {
+export default async function film({variant = 'zh-full', quality = 'master', onMeasure} = {}) {
   const editions = [...storyEditions,'zh-narrated-short','en-narrated-short']
   const {lang,cut} = storyEdition(variant,editions)
   const filename = 'math-2026-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '') + '.html'
-  const entry = resolve(root,process.env.MATH_READERS || '.renders',filename)
+  const entry = resolve(root,process.env.MATH_READERS || '.web-film/editions',filename)
   const {width,height,pageOptions,filmStyle} = profile(quality === 'preview')
   const {viewport} = pageOptions
   // A parallel rehearsal may already have written a new projection. Bind the
@@ -66,7 +68,8 @@ export default async function film({variant = 'zh-full', quality = 'master'} = {
       renameSync(temp,sheet)
     } finally { rmSync(temp,{force:true}) }
   }
-  const {clock,dwell,layout} = JSON.parse(readFileSync(sheet,'utf8'))
+  const {clock,dwell,layout,lessonHolds} = JSON.parse(readFileSync(sheet,'utf8'))
+  onMeasure?.({lessonHolds})
   const {intro,...timeline} = pictureTimeline(clock,dwell,cut === 'narrated')
   const html = readFileSync(entry,'utf8')
   const regions = []

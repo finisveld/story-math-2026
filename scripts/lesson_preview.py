@@ -1,14 +1,13 @@
 """Conform the existing Mandarin rehearsal takes to the shared reader frames."""
 from argparse import ArgumentParser
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
 import wave
 
 import numpy as np
-from film_profile import FilmProfile, JPEG_TO_VIDEO
+from film_profile import FilmProfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = FilmProfile(preview=True)
@@ -40,27 +39,6 @@ def source_lines(base):
         yield start, end, caption
 
 
-def frames(work, cut):
-    timing = json.loads((ROOT/f'.checks/projection-{cut}.json').read_bytes())
-    reader = 'reader' if cut == 'full' else 'short'
-    digest = PROFILE.revision(ROOT/f'.renders/math-2026-{reader}.html', 'film-frames.cjs')
-    images, clocks = [], {}
-    for cue in timing['cues']:
-        name, start = cue['id'], cue['ms']
-        if name == 'silver':
-            break
-        folder = work/name
-        index = PROFILE.check_index(folder, digest)
-        if index['id'] != name or index['a'] != len(images) or len(images)*1000 != start*FPS:
-            raise ValueError('Recapture the current opening at ' + name)
-        for a, b in zip(index['frames'], index['frames'][1:] + [index['b']]):
-            if a != len(images) or b <= a:
-                raise ValueError('Discontinuous frames at ' + name)
-            images.extend([folder/f'{a}.jpg'] * (b-a))
-        clocks[name] = (start, len(images)*1000//FPS)
-    return images, clocks
-
-
 def decode(file, channels, ms):
     pcm = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(file), '-t', str(ms/1000),
                                    '-ac', str(channels), '-ar', str(RATE), '-f', 'f32le', '-'])
@@ -86,7 +64,8 @@ def conform(base, work, clocks, subs):
                  if old <= a < next((s for s in SOURCE_MS.values() if s > old), 104200)]
         # Retain the complete recorded speech. Only remove silence between shots.
         if clips[-1][1] + 1300 > end:
-            raise ValueError(f'No reading pause after {name}')
+            raise ValueError(f'V3 take for {name} needs {clips[-1][1]+1300-start} ms with the reading pause, '
+                             f'but the current lesson allows {end-start} ms. Check the recording and cut.')
         length = (clips[-1][1]-start)*48
         speech[start*48:start*48+length] = source[old*48:old*48+length]
         captions.extend(clips)
@@ -113,24 +92,18 @@ def conform(base, work, clocks, subs):
         audio.writeframes(np.rint(bed * 32767).astype('<i2').tobytes())
 
 
-def encode(work, images, out, subs):
+def encode(work, count, out, subs):
     style = ('FontName=Microsoft YaHei,FontSize=14,PrimaryColour=&H00361D11,'
              'OutlineColour=&H00FDF7F4,Outline=0.7,Shadow=0,MarginV=18,Alignment=2')
-    video = f"{JPEG_TO_VIDEO},subtitles={subs.name}:force_style='{style}'"
-    args = ['ffmpeg','-v','error','-y','-threads','4','-f','image2pipe','-framerate',str(FPS),
-            '-vcodec','mjpeg','-i','pipe:0','-i','mix.wav','-filter_threads','4','-vf',video,
+    video = f"subtitles={subs.name}:force_style='{style}'"
+    args = ['ffmpeg','-v','error','-y','-threads','4','-i','lesson.mp4','-i','mix.wav','-filter_threads','4','-vf',video,
             '-c:v','libx264','-crf','15','-preset','fast','-threads','10','-g','60',
             '-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
             '-c:a','aac','-b:a','224k','-movflags','+faststart','review.mp4']
-    with subprocess.Popen(args, cwd=work, stdin=subprocess.PIPE) as process:
-        for frame in images:
-            process.stdin.write(PROFILE.frame(frame))
-        process.stdin.close()
-        if process.wait():
-            raise RuntimeError('Opening encode failed')
-    PROFILE.check_movie(work/'review.mp4', len(images), FPS)
+    subprocess.run(args, cwd=work, check=True, stdin=subprocess.DEVNULL)
+    PROFILE.check_movie(work/'review.mp4', count, FPS)
     (work/'review.mp4').replace(out)
-    print(out, len(images), 'frames')
+    print(out, count, 'frames')
 
 
 def main():
@@ -141,13 +114,19 @@ def main():
     if not (args.source/f'{SOURCE}-voice.wav').exists():
         parser.error('The private V3 recording and subtitles are required')
     work = ROOT/f'.cache/lesson-{args.cut}'
-    subprocess.run(['node', 'scripts/film-frames.cjs', '--lesson'], check=True, cwd=ROOT,
-                   env={**os.environ, 'FILM_CUT': args.cut})
-    images, clocks = frames(work, args.cut)
+    work.mkdir(parents=True, exist_ok=True)
+    command = ['node', 'scripts/reader-extras.mjs', 'lesson', args.cut, work]
+    subprocess.run([*command, '--plan'], check=True, cwd=ROOT)
+    sheet = json.loads((work/'lesson.json').read_bytes())
+    clocks, count = sheet['clocks'], sheet['count']
     out = work/f'math-2026-lesson-zh-{args.cut}.mp4'
     subs = work/'captions.srt'
     conform(args.source, work, clocks, subs)
-    encode(work, images, out, subs)
+    subprocess.run(command, check=True, cwd=ROOT)
+    if json.loads((work/'lesson.json').read_bytes()) != sheet:
+        raise ValueError('Lesson clock changed during capture')
+    PROFILE.check_movie(work/'lesson.mp4', count, FPS)
+    encode(work, count, out, subs)
     out.with_suffix('.srt').write_bytes(subs.read_bytes())
 
 

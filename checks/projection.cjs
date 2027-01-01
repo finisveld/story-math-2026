@@ -7,7 +7,7 @@ const chrome=process.env.BROWSER_PATH
 const live=process.argv.includes('--dev')
 const joins=['arithmetic','silver','spheres','gold','party','unit-distance','perfect','papers','why','rank','cohomology']
 async function check(browser,cut,en){
-  const file='.renders/math-2026-'+(cut==='full'?'reader':'short')+(en?'-en':'')+'.html'
+  const file=(process.env.MATH_READERS||'.renders')+'/math-2026-'+(cut==='full'?'reader':'short')+(en?'-en':'')+'.html'
   const page=await browser.newPage({offline:!live,viewport:{width:1920,height:1080}})
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))

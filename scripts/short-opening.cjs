@@ -1,12 +1,6 @@
 // The voice cut samples the reader's existing animation clock at editorial marks.
 // Each row starts with an output millisecond and a reader scene. The pairs that
 // follow are [output offset, local reader time]. A new row is a cut.
-const fs = require('node:fs')
-const path = require('node:path')
-const assert = require('node:assert/strict')
-const {pathToFileURL} = require('node:url')
-const {chromium} = require('playwright-core')
-
 const edit = [
   [0, 'answer-line', [0,0], [1500,1500], [3000,4700]],
   [3000, 'arithmetic', [0,0], [380,680], [1000,4550], [1940,6920], [2800,9280], [4400,10950]],
@@ -22,7 +16,6 @@ const edit = [
   [45500, 'year-2026', [0,0], [1490,4800], [2500,5500]],
 ]
 const length = 48000
-const fps = 30
 const auditAt = 14400
 const questionEnd = {zh:2,en:3}
 function sourceTime(at, t) {
@@ -47,60 +40,4 @@ const treatment = `
   .recording #library h2 { text-wrap:balance }
 `
 
-async function record(lang, inspect) {
-  assert.ok(['zh','en'].includes(lang))
-  const {width,height,pageOptions,scaleArg,cache,revision,checkFrame}=require('./film-profile.cjs')(inspect||process.argv.includes('--preview'))
-  const file=path.resolve('.renders/math-2026-short'+(lang==='en'?'-en':'')+'.html')
-  const out=path.resolve('.cache/moss-short-48',lang,inspect?'inspection':cache('intro'))
-  const rev=revision(file,__filename)
-  fs.mkdirSync(out,{recursive:true})
-  const manifest=path.join(out,'index.json')
-  if(!inspect&&fs.existsSync(manifest)) fs.unlinkSync(manifest)
-  const browser=await chromium.launch({channel:process.env.BROWSER_PATH?undefined:'chrome',
-    executablePath:process.env.BROWSER_PATH, headless:true, args:[scaleArg,'--disable-gpu','--disable-threaded-scrolling',
-      '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',
-      '--disable-smooth-scrolling','--hide-scrollbars','--mute-audio']})
-  try {
-    let index=0
-    const errors=[]
-    const samples=[0,2250,3350,4540,6350,7690,8980,9910,11000,12120,13200,14800,17900,
-      21050,23600,24680,26400,27500,30400,32800,35600,38100,40250,43200,46200,47800]
-    const times=inspect?samples:Array.from({length:length*fps/1000},(_,n)=>n*1000/fps)
-    async function worker(){
-      const p=await browser.newPage(pageOptions)
-      p.on('pageerror',e=>errors.push(e.message))
-      await p.goto(pathToFileURL(file).href+'?studio&film')
-      await p.waitForFunction(()=>!!window.mathTiming)
-      await p.addStyleTag({content:treatment})
-      const at=await p.evaluate(async end=>{
-        await window.mathDirectorFrame(0)
-        const phrases=Array.from(document.querySelectorAll('#steps .answer .phrase-cue'))
-        document.querySelector('#steps .prompt').dataset.ask=phrases.slice(1,end).map(p=>p.textContent).join('').trim()
-        return Object.fromEntries(window.mathTiming().cues.map(row=>[row.id,row.ms]))
-      },questionEnd[lang])
-      assert.equal(sourceTime(at,length),at['first-pages'])
-      const cdp=await p.context().newCDPSession(p)
-      while (index<times.length) {
-        const n=index++, t=times[n], ms=sourceTime(at,t)
-        await p.evaluate(async ([ms,audited])=>{
-          document.getElementById('steps').classList.toggle('audited',audited)
-          await window.mathDirectorFrame(ms,true)
-        },[ms,t>=auditAt])
-        const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:96,fromSurface:true,optimizeForSpeed:true})
-        fs.writeFileSync(path.join(out,(inspect?t:n)+'.jpg'),checkFrame(Buffer.from(data,'base64')))
-      }
-      await p.close()
-    }
-    const slots=Number(process.env.FILM_WORKERS||(inspect?2:4))
-    assert.ok(Number.isInteger(slots)&&slots>0)
-    await Promise.all(Array.from({length:slots},worker))
-    assert.deepEqual(errors,[])
-    if(!inspect)fs.writeFileSync(manifest,JSON.stringify({rev,width,height,frames:times.length}))
-    console.log(lang, times.length, 'opening frames')
-  } finally {await browser.close()}
-}
 module.exports={edit,sourceTime,length,treatment,auditAt,questionEnd}
-if(require.main===module) {
-  process.chdir(path.resolve(__dirname,'..'))
-  record(process.argv[2],process.argv.includes('--inspect')).catch(err=>{console.error(err);process.exitCode=1})
-}

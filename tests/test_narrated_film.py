@@ -207,15 +207,13 @@ class NarratedFilm(unittest.TestCase):
         self.run_command.assert_not_called()
         self.assertFalse(list(self.out.iterdir()))
 
-    def test_capture_routes_both_short_parts_and_the_feature(self):
-        inputs = dict(cut='short', lang='en', intro='missing')
-        film.capture(self.folder, film.FilmProfile(True), inputs, True, opening=True, body=True)
-        inputs.update(cut='full', lang='zh')
-        film.capture(self.folder, film.FilmProfile(), inputs, False, opening=False, body=True)
+    def test_both_cuts_request_one_web_film_picture(self):
+        movie = self.folder/'screening.mp4'
+        film.capture('en', 'short', True, True, movie, 55000)
+        film.capture('zh', 'full', False, False, movie, 220000)
         self.assertEqual([call.args[0] for call in self.run_command.call_args_list], [
-            ['node', 'scripts/short-opening.cjs', 'en', '--preview'],
-            ['node', 'scripts/film-frames.cjs', '--narrated', 'en', '--preview'],
-            ['node', 'scripts/full-frames.cjs', 'zh']])
+            ['node', 'scripts/web-film-picture.mjs', 'en', 'short', 'preview', 'x264', movie, '55000'],
+            ['node', 'scripts/web-film-picture.mjs', 'zh', 'full', 'master', 'nvenc', movie, '220000']])
 
     def test_short_voice_publishes_local_files_only_after_both_movies_pass(self):
         self.wav.write_bytes(b'take')
@@ -230,7 +228,8 @@ class NarratedFilm(unittest.TestCase):
         def mix(audio, *rest, **options):
             events.append('mix')
             (audio/'mix.wav').write_bytes(b'mix')
-        def encode(folder, lang, clock, opening, software, *, staging, **options):
+        def encode(folder, lang, clock, opening, *, staging, picture, **options):
+            self.assertEqual(picture, staging/'web-film.mp4')
             events.append('opening' if opening else 'movie')
             result = staging/(stem + ('-opening' if opening else '')+'.mp4')
             (staging/'chapters.txt').write_text('chapters')

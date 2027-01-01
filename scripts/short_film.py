@@ -1,13 +1,11 @@
 """Mix the existing score and private speech for the narrated reader cuts."""
-from argparse import ArgumentParser
-import math
 import json
 import subprocess
 
 import numpy as np
 import soundfile as sf
-from short_voice import ROOT, OUT, WORK, INTRO, RATE, read_clip, schedule
-from film_profile import FilmProfile, JPEG_TO_VIDEO, optional_subtitles
+from short_voice import ROOT, OUT, INTRO, RATE, read_clip
+from film_profile import FilmProfile, optional_subtitles
 
 FPS = 30
 ASSETS = ROOT / 'src/assets'
@@ -93,38 +91,6 @@ def mixdown(folder, lang, clock, full=False):
     print(lang, 'mix', total, 'ms, peak',round(min(.87,peak),3),flush=True)
 
 
-def frames(folder, lang, clock, full=False, preview=False):
-    profile = FilmProfile(preview)
-    cut = 'full' if full else 'short'
-    schedule_json = json.loads((ROOT/f'.checks/projection-{cut}.json').read_bytes())
-    edition = 'reader' if full else 'short'
-    reader = OUT/('math-2026-'+edition+('-en' if lang=='en' else '')+'.html')
-    rev = profile.revision(reader, 'full-frames.cjs')
-    start = 0 if full else next(c['ms'] for c in schedule_json['cues'] if c['id']=='first-pages')
-    first = math.ceil(start*FPS/1000)
-    intro = 0 if full else INTRO*FPS//1000
-    if intro:
-        opening = folder/profile.cache('intro')
-        index = profile.check_index(opening, profile.revision(reader, 'short-opening.cjs'))
-        if index['frames'] != intro:
-            raise ValueError('Incomplete opening capture')
-        for n in range(intro):
-            yield opening/f'{n}.jpg', 1
-    current = first
-    for row in schedule_json['cues']:
-        if row['ms'] < start:
-            continue
-        path = folder/profile.cache('frames')/row['id']
-        data = profile.check_index(path, rev)
-        assert data['id']==row['id'], path
-        assert data['a']==current==math.ceil(row['ms']*FPS/1000)
-        for n, end in zip(data['frames'], data['frames'][1:]+[data['b']]):
-            assert n==current and end>n
-            yield path/f'{n}.jpg', end-n
-            current=end
-    assert current-first+intro==math.ceil(clock['duration']*FPS/1000)
-
-
 def chapter_file(folder, clock, lang, full=False):
     ids = ['first-pages','exam','unit-distance','philadelphia','critical','current','papers',
            'kakeya','inbox-return','riemann','tensor','december','cohomology','seven','tensor-curve','shtuka','triple','unity','last-line']
@@ -146,8 +112,8 @@ def chapter_file(folder, clock, lang, full=False):
     return output
 
 
-def encode(folder, lang, clock, intro_only, software, full=False, preview=False, *,
-           staging=None, picture=None, audio=None, captions=None):
+def encode(folder, lang, clock, intro_only, full=False, preview=False, *,
+           picture, staging=None, audio=None, captions=None):
     profile = FilmProfile(preview)
     cut = 'full' if full else 'short'
     # A staged replacement keeps the new captions beside the new film until review.
@@ -159,65 +125,21 @@ def encode(folder, lang, clock, intro_only, software, full=False, preview=False,
     end = INTRO if intro_only else clock['duration']
     iso = 'zho' if lang=='zh' else 'eng'
     args = ['ffmpeg','-hide_banner','-loglevel','error','-y','-threads','4']
-    if picture:
-        args.extend(['-i',str(picture)])
-    else:
-        args.extend(['-f','image2pipe','-framerate',str(FPS),'-vcodec','mjpeg','-i','pipe:0'])
+    args.extend(['-i',str(picture)])
     args.extend(['-i',str((audio or folder)/'mix.wav'),'-i',str(captions)])
     if not intro_only:
         chapters = chapter_file(staging if staging and audio else folder, clock, lang, full)
         args.extend(['-i',str(chapters),'-map_metadata','3','-map_chapters','3'])
     args.extend(['-map','0:v:0','-map','1:a:0','-map','2:s:0','-t',str(end/1000)])
-    if picture:
-        args.extend(['-c:v','copy'])
-    else:
-        args.extend(['-filter_threads','4','-vf',JPEG_TO_VIDEO,'-g','60',
-                     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709'])
-        if software:
-            args.extend(['-c:v','libx264','-preset','fast','-threads','9','-crf','15'])
-        else:
-            args.extend(['-c:v','h264_nvenc','-preset','p6','-tune','hq','-rc','vbr','-cq','16',
-                         '-b:v','0','-spatial-aq','1','-aq-strength','7','-temporal-aq','1'])
+    args.extend(['-c:v','copy'])
     temp = (staging or folder)/(profile.cache('recap' if intro_only else 'review')+'.mp4')
     args.extend(['-c:a','aac','-b:a','224k','-c:s','mov_text','-disposition:s:0','0',
                  '-metadata:s:a:0','language='+iso,'-metadata:s:s:0','language='+iso,
                  '-movie_timescale','1000','-movflags','+faststart',str(temp)])
-    if picture:
-        print('Reusing verified video from', picture, flush=True)
-        subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
-    else:
-        count = 0
-        with subprocess.Popen(args,stdin=subprocess.PIPE) as p:
-            for file,repeats in frames(folder,lang,clock,full,preview):
-                encoded=profile.frame(file)
-                for _ in range(repeats):
-                    p.stdin.write(encoded)
-                count+=repeats
-                if count%3000 < repeats:
-                    print(count,'frames',flush=True)
-                if intro_only and count==INTRO*FPS//1000:
-                    break
-            p.stdin.close()
-            if p.wait()!=0 or count!=math.ceil(end*FPS/1000):
-                raise ValueError('Check encoded duration')
+    print('Copying verified video from', picture, flush=True)
+    subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
     optional_subtitles(temp)
     profile.check_movie(temp, round(end*FPS/1000), FPS, language=iso)
     temp.replace(output)
     print(output, round(end*FPS/1000), 'frames', flush=True)
     return output
-
-
-if __name__=='__main__':
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument('lang',choices=['zh','en'])
-    parser.add_argument('--intro',action='store_true')
-    parser.add_argument('--software',action='store_true')
-    parser.add_argument('--reuse-mix',action='store_true')
-    parser.add_argument('--preview',action='store_true',help='Use 1080p rehearsal frames and keep the result in the cache')
-    args = parser.parse_args()
-    folder = WORK/args.lang
-    clock = json.loads((folder/'timing.json').read_bytes())
-    assert schedule()==(clock['at'],clock['duration'])
-    if not args.reuse_mix:
-        mixdown(folder,args.lang,clock)
-    encode(folder,args.lang,clock,args.intro,args.software,preview=args.preview)
