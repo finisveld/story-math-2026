@@ -35,7 +35,7 @@ export function closeup(section){
   // Keep each new year's entrance with its scene in both cuts. Other
   // close-ups are selected individually to leave room for the illustrations.
   const year=frames[0][3]==='year'&&/^~\d{4}$/.test(frames[0][1])
-  if(!year&&!['triple','decline','arithmetic','gold','perfect','library'].includes(section.id))return
+  if(!year&&!['triple','decline','arithmetic','gold','perfect','library','cap-limit'].includes(section.id))return
   const en=document.documentElement.lang==='en'
   const words=section.querySelector('.words')
   const insert=part(words,'insert')

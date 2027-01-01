@@ -144,9 +144,9 @@ For a listening session, run `node checks/projection.cjs --dev` against the loca
 
 Recording filenames in the speech marks stay with their original words when the edit moves a paragraph. New pickups use descriptive filenames. Display numbers in the [screenplay](SCREENPLAY.md#voice-cues) follow the current scripts.
 
-[December 31](research/notes/december-31.md) enters at 18:24.710 in [full Play](http://127.0.0.1:4398/math-2026/?play=seven), 08:08.840 in [short Play](http://127.0.0.1:4398/math-2026/short/?play=seven) and 06:53.940 in the narrated short. From the ruler to the two notebooks, allow 100.620 seconds in the full cut and 68.600 in the short cut. Both languages share an edit. Scene holds and short overrides live in [the reading book](narration/scenes.json). [Joins and detail shots](src/director/projection.mjs) are independent of display height and sentence length.
+[December 31](research/notes/december-31.md) enters at 18:26.470 in [full Play](http://127.0.0.1:4398/math-2026/?play=seven), 08:08.840 in [short Play](http://127.0.0.1:4398/math-2026/short/?play=seven) and 06:53.940 in the narrated short. From the ruler to the two notebooks, allow 106.620 seconds in the full cut and 68.600 in the short cut. Both languages share an edit. Scene holds and short overrides live in [the reading book](narration/scenes.json). [Joins and detail shots](src/director/projection.mjs) are independent of display height and sentence length.
 
-The planned picture lengths for narration are 22:13.000 in the feature and 09:45.200 in the short. The short has a different opening from the web reader. The first line of the February callback is scheduled at 21:07.370 and 08:48.380 respectively. The final 25 seconds are shared.
+The planned picture lengths for narration are 22:22.800 in the feature and 09:45.200 in the short. The short has a different opening from the web reader. The first line of the February callback is scheduled at 21:17.170 and 08:48.380 respectively. The final 25 seconds are shared.
 
 The [page camera](src/reader.mjs) uses the same composition for reading, playback and recording. [The clock](src/director/clock.mjs) maps pinned holds and eased travel to reversible page positions. [Article illustrations](src/film/theatre.mjs) remain in the page during a handoff. The apple-pie example uses an editorial addition problem followed by a documented reversal of the quantities in a subtraction problem. Read [the source note](research/notes/2026-questions.md) and compare the label under 26 before and after the reveal. In the [year-end questions](http://127.0.0.1:4398/math-2026/?play=last-a) and [strong cosmic censorship](http://127.0.0.1:4398/math-2026/?play=censorship), follow the underlined dates to scope notes and sources. The [short version](http://127.0.0.1:4398/math-2026/short/?play=censorship) shares the opening thought experiment and closing question with the feature. Let the star trails collapse into one instant before comparing the two tidal readings. The manuscript explains the scope of the claim. The [paragraph entrances](src/reader/passages.mjs) use elapsed time on the illustration clock. Static and reduced-motion reading show the passage in order. Run `node checks/passages.cjs` for the four offline editions, or add `--dev` for the local site.
 
@@ -155,16 +155,16 @@ The [page camera](src/reader.mjs) uses the same composition for reading, playbac
 | Full film | Subject and cut |
 | --- | --- |
 | 00:00.000 | [Opening ledger](src/film/ledger.mjs). Start with the unfinished sum. |
-| 04:51.230 | [Unit distance](src/film/distance.mjs). Keep all four sides fixed in length. Follow the fifth edge as the grid grows around it. |
-| 08:36.480 | [Manuscripts](src/film/archive.mjs). Hold the positions of all 722 sheets, enter group 032 and come back out with three red stamps. The positions and the sign example are illustrative. |
-| 13:29.030 | [December](src/film/december.mjs). Interrupt the falling manuscripts with the institute statement, then hold the question. |
-| 16:08.430 | [The sound of a surface](src/film/year-end.mjs). Follow with a frame and a hundred-step walk. |
-| 17:41.630 | [The four-sphere](http://127.0.0.1:4398/math-2026/?play=last-f). First measure a meridian, then change the metric under a fixed Ricci condition. |
-| 18:24.710 | [The last release](src/film/returns.mjs). Bring back the ruler, flow and critical line. Follow a citation to the first volume. |
-| 18:48.710 | [Strong cosmic censorship](src/film/censorship.mjs). Keep the same observer and reference axis across both solutions. |
-| 20:05.330 | [Two notebooks](src/film/notebooks.mjs). Count the points, include the point at infinity and match the trace to the coefficient of q⁵. |
-| 21:07.010 | [Workbooks](src/film/desk.mjs). Start with Nelson grading the second problem in February. Turn the desk to reveal the two December workbooks. |
-| 21:48.000 | [Epilogue](src/film/epilogue.mjs). Let the blue iris fill the frame before 2027 moves into place. |
+| 04:52.230 | [Unit distance](src/film/distance.mjs). Keep all four sides fixed in length. Follow the fifth edge as the grid grows around it. |
+| 08:37.480 | [Manuscripts](src/film/archive.mjs). Hold the positions of all 722 sheets, enter group 032 and come back out with three red stamps. The positions and the sign example are illustrative. |
+| 13:30.790 | [December](src/film/december.mjs). Interrupt the falling manuscripts with the institute statement, then hold the question. |
+| 16:10.190 | [The sound of a surface](src/film/year-end.mjs). Follow with a frame and a hundred-step walk. |
+| 17:43.390 | [The four-sphere](http://127.0.0.1:4398/math-2026/?play=last-f). First measure a meridian, then change the metric under a fixed Ricci condition. |
+| 18:26.470 | [The last release](src/film/returns.mjs). Bring back the ruler, flow and critical line. Follow a citation to the first volume. |
+| 18:50.470 | [Strong cosmic censorship](src/film/censorship.mjs). Keep the same observer and reference axis across both solutions. |
+| 20:13.090 | [Two notebooks](src/film/notebooks.mjs). Count the points, include the point at infinity and match the trace to the coefficient of q⁵. |
+| 21:16.810 | [Workbooks](src/film/desk.mjs). Start with Nelson grading the second problem in February. Turn the desk to reveal the two December workbooks. |
+| 21:57.800 | [Epilogue](src/film/epilogue.mjs). Let the blue iris fill the frame before 2027 moves into place. |
 
 ## Frame review
 

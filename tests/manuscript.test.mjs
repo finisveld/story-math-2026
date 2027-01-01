@@ -60,6 +60,16 @@ for (const full of [true, false]) {
       assert.match(october.title, english ? /Kakeya conjecture in all dimensions/ : /^全维度挂谷猜想$/)
       assert.equal(chapters.kakeya[english ? 0 : 1], october.title)
       assert.match(october.voice.join(' '), english ? /Hong Wang/ : /王虹/)
+      if (full) {
+        const sample = pages.find(p => p.id === 'denominator')
+        assert.equal(sample.duration, 6000)
+        assert.match(sample.voice.join(' '), english ? /two hundred.*proposed solutions.*review/ : /两百条猜想.*候选解.*核验/)
+        const gravity = pages.find(p => p.id === 'escape')
+        assert.match(gravity.voice.join(' '), english ? /Newton.*six bodies/ : /牛顿引力.*六个天体/)
+        const afterTitle = pages[pages.findIndex(p => p.id === 'everything') + 1]
+        assert.equal(afterTitle.id, 'last-j')
+        assert.match(afterTitle.voice[0], english ? /consecutive integers/ : /相邻整数/)
+      }
       if (full && !english) {
         const proof = pages.find(p => p.id === 'cap-limit')
         assert.match(proof.lines.at(-1), /显然可得/)

@@ -76,8 +76,8 @@ async function check(browser,cut,en){
     })
     assert.deepEqual(visible,[expected],file+' reaction at '+offset)
   }
-  assert.equal(at.reciprocity-at.seven,cut==='full'?100620:68600)
-  assert.equal(timing.duration,cut==='full'?1333000:660100)
+  assert.equal(at.reciprocity-at.seven,cut==='full'?106620:68600)
+  assert.equal(timing.duration,cut==='full'?1342800:660100)
   // Long holds need a change on screen. Keep the complete reading with its evidence.
   const stills=await page.locator('main section').evaluateAll(sections=>sections
     .filter(s=>Number(s.dataset.hold)>=8000&&!s.matches(

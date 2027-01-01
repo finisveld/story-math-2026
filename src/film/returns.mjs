@@ -84,7 +84,7 @@ function stability(v,t,short){
 }
 function escape(v,t){
   v.start(paper)
-  const p=ease(t,.48,1.56),q=ease(t,1.46,3.99)
+  const p=ease(t,2.1,3.7),q=ease(t,4.5,9.1)
   v.text(v.word('initialStates'),-643,-326,61,navy,953,'left')
   v.text(p===1?'n ≥ 6':'n = 5',641,-326,77,cobalt,345,'right')
   // The expanding scale illustrates unbounded distance, not a computed orbit.

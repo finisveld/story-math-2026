@@ -3,7 +3,7 @@ export const copy={
   added:['+57 manuscripts','新增 57 篇稿件'],unitPair:['One unit apart. Same colour?','相距 1，能同色吗？'],
   sevenFit:['Seven colours suffice','七色，已经够了。'],
   schematic:['Schematic','示意图'],light:['A light ray','一束光'],
-  initialStates:['Starting states','初始状态'],phaseVolume:['Positive phase volume','相空间体积大于零'],
+  initialStates:['Newtonian gravity','牛顿引力'],phaseVolume:['Positive phase volume','相空间体积大于零'],
   curveGuide:['The arithmetic tensor curve  /  Guide','算术张量曲线   /   导读'],
   degree:['Degrees','次数公式'],lineZeros:['Zeros','零点'],reciprocity:['Reciprocity','互反'],
   firstVolume:['Synthetic Arithmetic Cohomology I','《合成算术上同调》第一卷'],

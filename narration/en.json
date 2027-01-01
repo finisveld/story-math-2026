@@ -381,11 +381,11 @@
     "display": "",
     "title": "Nine proofs out of how many?",
     "body": "A separate search produced proofs for nine of 353 Erdős problems and 44 of 492 conjectures about sequences. On a shelf of finished proofs there’s no trace of the blank pages.",
-    "caption": "A search found nine proofs in 353 Erdős problems. Show just the proofs and 344 attempts disappear.",
+    "caption": "The search found proofs for nine of 353 Erdős problems. Show just the proofs and 344 problems disappear.",
     "readingTitle": "Out of how many?",
     "readingText": "A separate search found proofs for nine of 353 Erdős problems and 44 of 492 conjectures about sequences. Gather only the proofs and the blank sheets disappear.",
     "voice": [
-      "Nine proofs on the table. Three hundred and forty-four other attempts out of sight."
+      "The machine tried three hundred and fifty-three problems. It proved nine."
     ]
   },
   "product": {
@@ -484,10 +484,10 @@
     "readingText": "Fit a needle of length one into a set in three-dimensional space. It must fit in every direction, though you can move it each time. Wang and Zahl proved the set itself must have dimension three. Deng and his collaborators derived an equation for a gas from collisions between its particles.",
     "shortReadingText": "A needle one unit long must fit in every direction. You can move it each time. Hong Wang and Joshua Zahl proved that in three dimensions, the set of all those needles still needs all three.",
     "voice": [
-      "The needle can move house as often as it likes. All that matters is that it fits somewhere in every direction. Hong Wang and Joshua Zahl proved that in three dimensions, even the tightest arrangement still needs all three."
+      "In three dimensions, lay down a needle of length one in every direction. Put each one wherever you like. Hong Wang and Joshua Zahl proved that the set of all those needles must have dimension three."
     ],
     "shortVoice": [
-      "A needle has to fit in every direction. Wang and Zahl proved that in three dimensions, it needs all three."
+      "One needle in every direction. Wang and Zahl proved that together, the needles form a set of dimension three."
     ]
   },
   "volume": {
@@ -812,13 +812,13 @@
   "denominator": {
     "label": "Back to 29 Oct · OpenConjecture",
     "display": "",
-    "title": "Sixty per cent had an answer",
+    "title": "About six in ten had a proposed solution",
     "body": "Jenne and colleagues sampled 200 conjectures on OpenConjecture. About six in ten had attracted a proposed solution. How many were right? The experts were still reading.",
-    "caption": "Of 200 conjectures drawn at random, about 60% got a proposed solution. How many are right? Review is still under way.",
+    "caption": "How many of the 200 conjectures were solved? Experts were still checking.",
     "readingTitle": "Six in ten had a proposed solution",
-    "readingText": "Jenne and colleagues took a random sample of 200 conjectures on OpenConjecture. About 60% had attracted a proposed solution. How many held up? The specialists were still reading.",
+    "readingText": "Researchers randomly sampled 200 conjectures on OpenConjecture. About six in ten had at least one proposed solution. How many had been solved? Experts were still checking.",
     "voice": [
-      "Six in ten got an answer. How many were right? The jury’s still out."
+      "Of two hundred conjectures, about six in ten had proposed solutions, still under review."
     ]
   },
   "unforced": {
@@ -888,13 +888,13 @@
   "tensor": {
     "label": "24 Nov · OpenAI group 379",
     "display": "Euclidean tensor geometry",
-    "title": "Two products, one pattern",
+    "title": "What do integer and matrix multiplication share?",
     "body": "Before carrying, two terms contribute to the tens in 23 × 14. The top left entry of a matrix product can use exactly the same two terms.\nThe November papers used tensor geometry to study both kinds of multiplication. Their separation claim concerns VP and VNP in algebraic computation. P versus NP remains open.",
     "readingTitle": "Two ways to multiply, one skeleton",
     "readingText": "Before you carry, the tens column of 23 × 14 gets 8 + 3. The top left entry of a matrix product can use the very same pair of products.\nNovember’s papers used tensor geometry to study both kinds of multiplication. The authors claim that VP and VNP are distinct in algebraic computation. P versus NP remains open.",
     "shortReadingText": "Before carrying, the tens column of 23 × 14 gets 8 + 3. The same two products can turn up in the top left entry of a matrix product.\nGroup 379 claims that VP and VNP are distinct in algebraic computation. P versus NP remains open.",
     "voice": [
-      "Two familiar-looking names appeared in these papers. It’s worth taking a second to pronounce the V in each of them."
+      "The papers concern VP and VNP in algebraic computation. P versus NP remains open."
     ],
     "shortVoice": []
   },
@@ -998,7 +998,7 @@
     "readingTitle": "Multiplication’s geometry enters arithmetic",
     "readingText": "In November that geometry bridged two kinds of multiplication. Now group 382 carries it into number theory.\nEvaluate the zeta function at 3, 5, 7 and the odd integers beyond. Could those numbers hide algebraic relations?",
     "voice": [
-      "Put three into the function, then five, then seven. The numbers look unrelated. How independent are they?"
+      "Put three, five and seven into the zeta function. Could the answers be linked by an algebraic equation?"
     ],
     "shortVoice": []
   },
@@ -1022,10 +1022,10 @@
     "readingTitle": "Add two powers, get a third",
     "readingText": "Add two powers of positive integers and suppose you land on a third, with all three exponents above 2. Must one prime divide every base? Group 385 claims a proof.",
     "voice": [
-      "All three exponents exceed two. The authors say a single prime must divide all three bases."
+      "Two powers add up to a third. If all three exponents exceed two, the authors say one prime must divide all three bases."
     ],
     "shortVoice": [
-      "Now make all three numbers powers. Must the bases have a prime factor in common?"
+      "Two powers sum to a third. With exponents above two, must the bases share a prime factor?"
     ]
   },
   "powers-two": {
@@ -1047,13 +1047,13 @@
     "caption": "Set aside points of finite order. How many independent rational points do we need to generate the others by addition and subtraction? That number is the rank. A paper connects it to the first exponent. Keep an eye on the coefficient.",
     "readingTitle": "Points on a curve that you can add",
     "readingText": "On an elliptic curve, set aside the points that cycle back to zero under repeated addition. How many independent rational points do you need to build the rest by addition and subtraction? That’s the rank. A preprint identifies it with the exponent of the first nonzero term of the L-function expanded near 1. Keep an eye on the number in front.",
-    "shortReadingText": "Set aside the points that cycle back to zero. How many independent rational points generate the rest? That’s the rank. A manuscript links it to the leading exponent of the L-function near 1. Watch the number in front.",
+    "shortReadingText": "On an elliptic curve, group rational points together if they differ by a point of finite order. How many independent points generate all those classes? That’s the rank. A preprint links it to the exponent of the first nonzero term of the L-function near one.",
     "voice": [
-      "You can add points on an elliptic curve. How many independent points do you need to get going? That number has a name, the rank.",
-      "The paper finds the rank in this exponent. Save the number in front."
+      "You can add points on an elliptic curve. How many independent points do you need? That number is called the rank.",
+      "The paper finds the rank in the L-function’s leading exponent."
     ],
     "shortVoice": [
-      "On a curve you can add points. How many independent points do you need? That’s the rank. Look at the exponent."
+      "You can add points on an elliptic curve. How many independent points do you need? The paper finds this rank in the curve’s L-function."
     ]
   },
   "tate": {
@@ -1276,12 +1276,12 @@
   "escape": {
     "label": "31 Dec · 391 · Newtonian gravity",
     "display": "",
-    "title": "Infinity in finite time?",
-    "body": "Six or more bodies move under Newtonian gravity. The authors report a positive volume of initial states in phase space that lead to escape in finite time. The masses are positive, in two or three dimensions.",
-    "readingTitle": "Out to infinity in finite time",
-    "readingText": "Take six or more bodies of positive mass, moving under Newtonian gravity in two or three dimensions. Group 391 reports that the initial conditions leading to escape in finite time occupy a positive volume in phase space.",
+    "title": "How far apart can six bodies get?",
+    "body": "A separate preprint considers six or more bodies under Newtonian gravity. Even as they attract each other, their greatest separation can grow without bound in finite time.",
+    "readingTitle": "Back to Newton’s law of gravity",
+    "readingText": "The previous paper studied spacetime itself. Group 391 asks a different question about bodies moving under Newton’s law of gravity. At each instant, measure the distance between the two bodies farthest apart.\nWith six or more bodies, the authors report that this distance can grow without bound in finite time. The initial states that produce this outcome occupy a positive volume in phase space. All masses are positive, and the result covers motion in two or three dimensions.",
     "voice": [
-      "Can six bodies escape to infinity in finite time?"
+      "Another preprint returns to Newton’s law of gravity. For six bodies attracting one another, the greatest separation can grow without bound in finite time."
     ]
   },
   "tensor-curve": {
@@ -1330,7 +1330,7 @@
     "readingTitle": "Six passed. Two were too big to finish.",
     "readingText": "Sutherland recorded six passes for the anonymous GLₙ project. Two files were too large to check to the end. These eight checks are separate from the 88 for group 387.",
     "voice": [
-      "Two files were too large. The checks never finished."
+      "Six checks passed. Two never finished."
     ]
   },
   "shtuka": {
@@ -1359,13 +1359,13 @@
   "last-j": {
     "label": "29–30 Dec · Read the abstract",
     "display": "",
-    "title": "One line past the title",
+    "title": "Three papers. What does each assume?",
     "body": "A proof about consecutive integers depends on two other preprints. A random-cluster result assumes 1 ≤ q < 4. The Yang–Mills paper deals with 2+1 dimensions and finite volume. The crucial qualification is often one line further down.",
     "caption": "The argument on consecutive integers relies on two preprints. The random-cluster result assumes 1 ≤ q < 4. The Yang–Mills mass gap result concerns 2+1 dimensions and finite volume.",
-    "readingTitle": "One line beneath the title",
+    "readingTitle": "A proof that rests on two preprints",
     "readingText": "The argument about consecutive integers leans on two other preprints. The random-cluster result assumes 1 ≤ q < 4. The Yang–Mills paper concerns the mass gap in 2+1 dimensions, in finite volume.",
     "voice": [
-      "The very first line narrows the claim."
+      "The proof about consecutive integers relies on two other preprints."
     ]
   },
   "triple": {
