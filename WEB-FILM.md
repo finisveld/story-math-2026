@@ -4,7 +4,7 @@ Keep the reader as the source of poses, typography and timing. [The project conf
 
 ## Local framework
 
-Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) package under `vendor/` and locks its dependencies, including seek2mp4. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
+Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) release from npm and locks its dependencies, including seek2mp4. Dependabot checks the framework weekly. Review the adapter checks and run the local film checks before merging an upgrade. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
 
 For an agent, start with the installed `node_modules/@finisveld/web-film/skills/web-film/SKILL.md` and `yarn film:picture schema --json`. Use `status --json` for compact planning. Adjust `--limit` for a larger list. Use `cache explain <shot> --json` for individual block decisions. Frames are zero-based. With a shot, `--from`, `--to` and `--frames` use offsets within that shot. Ranges exclude the end. Receipts report absolute positions.
 
