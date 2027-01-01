@@ -89,7 +89,8 @@ ENGLISH_CUES = {
     'coefficient': [(120, 'cut-coefficient')],
     'seven': [(160, 'dec31-seven-1')],
     'stability': [(240, 'dec31-stability-1')],
-    'censorship': CENSORSHIP,
+    # The English reflection runs 9.68 seconds. Let it enter on the night fade.
+    'censorship': CENSORSHIP[:3] + [(24100, 'censorship-4'), (34200, 'censorship-5')],
     'tensor-curve': [(300, 'dec31-tensor-curve-1-line'), (6650, 'dec31-tensor-curve-2-volume')],
     'reciprocity': [(200, 'cut-reciprocity-short')],
     'shtuka': [(500, '45-shtuka')],

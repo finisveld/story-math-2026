@@ -90,7 +90,13 @@ class VoicePlan(unittest.TestCase):
                 takes, at, duration = voice.prepare(lang)
                 self.assertEqual(count, len(takes))
                 self.assertEqual(len({t['file'] for t in takes}), count)
-                self.assertEqual([t['start']-at['censorship'] for t in takes if t['scene']=='censorship'], offsets)
+                expected = offsets
+                if lang == 'en':
+                    expected = offsets[:3] + ([24100, 34200] if cut == 'short' else [30600, 42400])
+                    if cut == 'full':
+                        review = next(t for t in takes if t['scene'] == 'denominator')
+                        self.assertEqual(review['start']-at['denominator'], -360)
+                self.assertEqual([t['start']-at['censorship'] for t in takes if t['scene']=='censorship'], expected)
                 self.assertEqual([t['start']-at['unity'] for t in takes if t['scene']=='unity'], [360, 6690, 11400])
                 self.assertEqual(takes[-1]['scene'], 'unity')
                 if cut == 'short':

@@ -184,7 +184,8 @@ ENGLISH = {
     'kakeya': [(810, 'cut-kakeya')],
     'october': [(220, 'cut-october')],
     'shorter': [(220, 'cut-shorter')],
-    'denominator': [(120, 'cut-denominator')],
+    # Begin over the page turn so the six-second card keeps its original length.
+    'denominator': [(-360, 'cut-denominator')],
     'unforced': [(850, 'cut-unforced')],
     'riemann': [(-1910, '077-reading-name'), (7570, '078'), (12200, '079')],
     'why': [(750, 'cut-why')],
@@ -213,7 +214,8 @@ ENGLISH = {
     **DECEMBER_QUESTIONS,
     'seven': [(180, 'dec31-seven-1'), (5420, 'dec31-seven-2')],
     'stability': [(830, 'dec31-stability-1')],
-    'censorship': CENSORSHIP,
+    # Leave the spoken question clear of the longer English reflection.
+    'censorship': CENSORSHIP[:3] + [(30600, 'censorship-4'), (42400, 'censorship-5')],
     'escape': [(270, 'dec31-escape-1')],
     'tensor-curve': [(380, 'dec31-tensor-curve-1'), (7580, 'dec31-tensor-curve-2-line'), (14120, 'dec31-tensor-curve-3-volume'), (19940, 'dec31-tensor-curve-4')],
     'reciprocity': [(270, 'cut-reciprocity')],
