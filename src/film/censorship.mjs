@@ -15,10 +15,6 @@ const captions={
   compare:['Same observer in extensions A and B','在两种延拓中比较同一位观测者'],
   match:['All derivatives agree at the crossing','越过视界时，连各阶导数也相同'],
   differ:['Different readings beyond the horizon','越过视界后，读数有了差别'],
-  robust:['Nearby data still allow many extensions','初值稍有变化，延拓仍不唯一'],
-  open:['An open set of initial data','这样的初值占据一片开集'],
-  weak:['Weak censorship · a distant view','弱宇宙监督 · 从远处看'],
-  light:['Light from arbitrarily high curvature','来自任意高曲率区域的光'],
   time:['Time','时间']
 }
 const sky='#76ddff'
@@ -94,8 +90,7 @@ function axes(v,label){
 // a tidal component in the observer's frame, not paths through space.
 function comparison(v,t){
   const end=ease(t,25,36)-1+.82*ease(t,39.5,44.3)
-  const change=ease(t,46.5,49.8)
-  const trace=(s,i)=>[width*s,-tidalReadings(s,change)[i]]
+  const trace=(s,i)=>[width*s,-tidalReadings(s)[i]]
   const separate=ease(end,.1,.19)
   const common=curve(-1,Math.min(0,end),s=>trace(s,0))
   v.path(common,paper,10)
@@ -112,50 +107,27 @@ function comparison(v,t){
   v.fade(1-separate,()=>marker(v,...trace(end,0),lemon))
 }
 
-function visibility(v,t){
-  // The ray starts at a regular event inside a high-curvature region.
-  // The far edge represents null infinity. Neither end is a singularity.
-  const glow=v.g.createRadialGradient(-366,115,0,-366,115,345)
-  glow.addColorStop(0,'#2554ca')
-  glow.addColorStop(1,'#2554ca00')
-  v.box(-800,-450,1600,900,glow)
-  for(let j=-8;j<=8;j++){
-    const path=curve(-1,1,s=>{
-      const y=28*j
-      const x=mix(-686,524,(s+1)/2)
-      return [x,y+115*Math.exp(-.000012*(x+366)**2-.000045*y*y)]
-    })
-    v.path(path,'#538cc6',3)
+// Both cuts pass through the same poses at the snapshot, horizon and split.
+const fullPoses=[[15,0],[24,10],[28,19],[31,25],[33,31],[35.5,39.5],[39,45]]
+const shortPoses=[[8.2,0],[15,10],[17,19],[18.6,25],[19.8,31],[21,39.5],[22.6,45]]
+function diagramTime(local,short){
+  const poses=short?shortPoses:fullPoses
+  if(local<=poses[0][0])return 0
+  for(let i=1;i<poses.length;i++){
+    const [end,b]=poses[i]
+    if(local<=end){
+      const [start,a]=poses[i-1]
+      return mix(a,b,(local-start)/(end-start))
+    }
   }
-  const p=ease(t,52.2,55.1)
-  v.line(524,-257,524,247,pale,4)
-  v.text('∞',637,0,126,pale)
-  const ray=curve(0,p,u=>[mix(-366,524,u),115-241*u-94*Math.sin(Math.PI*u)])
-  v.dot(...ray[0],41,gold,5)
-  v.dot(...ray[0],16,gold)
-  v.path(ray,lemon,9)
-  marker(v,...ray.at(-1),lemon)
-}
-
-// Keep the same poses in both cuts. The short leaves the diagram at the comparison.
-function shortTime(t){
-  if(t<5)return t*1.6
-  if(t<10)return 8+(t-5)*2.2
-  if(t<13)return 19+(t-10)*4
-  return Math.min(45,31+(t-13)*2.9)
+  return 45
 }
 function diagram(v,local,short){
-  const t=short?shortTime(local):local
+  const t=diagramTime(local,short)
   const label=id=>captions[id][v.en?0:1]
   const title=id=>v.text(label(id),-690,-340,76,paper,1120,'left')
   const line=(id,ink=lemon)=>v.text(label(id),0,350,74,ink,1400)
   v.text(v.word('schematic'),696,-340,50,pale,213,'right')
-  if(t>=52){
-    title('weak')
-    visibility(v,t)
-    line('light')
-    return
-  }
   const chart=ease(t,30.5,31.5)
   v.fade(1-chart,()=>spacetime(v,t))
   v.fade(chart,()=>axes(v,label))
@@ -182,9 +154,7 @@ function diagram(v,local,short){
     title('tidal')
     if(t<36)line('compare',pale)
     else if(t<40.9)line('match',gold)
-    else if(t<46)line('differ')
-    else if(t<48.7)line('open',pale)
-    else line('robust')
+    else line('differ')
   }
 }
 
@@ -195,7 +165,6 @@ function grain(i){
   return n-Math.floor(n)
 }
 const stars=Array.from({length:164},(_,i)=>{
-  // Keep the last point of the light ray in the sky across the dissolve.
   const x=i?2040*grain(4*i)-1020:524
   const y=i?710*grain(4*i+1)-540:-126
   const size=i?1.3+4.6*grain(4*i+2)**4:7
@@ -249,15 +218,16 @@ function landscape(v,light){
 }
 
 function night(v,local,short){
-  const stroke=short?ease(local,21,27.8):ease(local,63,72)
-  const reveal=short?ease(local,25,29):ease(local,69,74)
-  const widen=short?ease(local,27.8,32):ease(local,76,87)
-  const present=short?ease(local,32,39.8):ease(local,93,104.5)
+  const elapsed=local-(short?24.8:42.2)
+  const stroke=ease(elapsed,0,short?2.8:5.6)
+  const reveal=ease(elapsed,short?1:3,short?3:6)
+  const widen=ease(elapsed,short?2.8:5.6,short?7:12)
+  const present=ease(elapsed,short?7:12,short?10.8:17)
   const exposure=widen*(1-present)
   starlight(v,exposure)
   landscape(v,reveal*(.35+.65*present))
 
-  const erase=short?ease(local,28,31):ease(local,74,79)
+  const erase=ease(elapsed,short?3:6,short?5:8)
   v.fade(1-erase,()=>{
     const ink=curve(erase-1,stroke-1,s=>[820*s,-.72*reading(s)])
     v.path(ink,gold,4)
@@ -278,8 +248,14 @@ function night(v,local,short){
 
 export function censorship(v,local,short){
   v.start(midnight)
-  const dissolve=short?ease(local,20.04,21.8):ease(local,61.3,63)
-  if(!dissolve)return diagram(v,local,short)
-  v.fade(1-dissolve,()=>diagram(v,local,short))
-  v.fade(dissolve,()=>night(v,local,short))
+  // Let the trails of all the stars settle into one frozen instant.
+  const snapshot=short?8.2:15
+  const enter=ease(local,snapshot-1,snapshot)
+  v.fade(1-enter,()=>{
+    starlight(v,1-ease(local,0,snapshot-1.7))
+    landscape(v,0)
+  })
+  const leave=short?ease(local,23.6,24.8):ease(local,40.7,42.2)
+  v.fade(enter*(1-leave),()=>diagram(v,local,short))
+  v.fade(leave,()=>night(v,local,short))
 }

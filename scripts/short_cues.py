@@ -15,8 +15,11 @@ OPEN = [('arithmetic', 3180), ('words', 7860), ('steps', 11950), ('steps', 14640
 # Local milliseconds and recording stems. Paragraph numbers can change
 # without invalidating the existing readings of names or the shared pickups.
 CENSORSHIP = [
-    (200, 'censorship-1'), (5000, 'censorship-2'), (10000, 'censorship-3'),
-    (20200, 'censorship-4'), (32000, 'censorship-5'),
+    (200, 'censorship-1'),
+    (8200, 'censorship-2'),
+    (15000, 'censorship-3'),
+    (24800, 'censorship-4'),
+    (33400, 'censorship-5'),
 ]
 MANDARIN = {
     'first-pages': [(100, 'cut-first-pages')],

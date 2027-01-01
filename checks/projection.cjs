@@ -76,8 +76,8 @@ async function check(browser,cut,en){
     })
     assert.deepEqual(visible,[expected],file+' reaction at '+offset)
   }
-  assert.equal(at.reciprocity-at.seven,cut==='full'?162620:72600)
-  assert.equal(timing.duration,cut==='full'?1395000:664100)
+  assert.equal(at.reciprocity-at.seven,cut==='full'?118620:68600)
+  assert.equal(timing.duration,cut==='full'?1351000:660100)
   // Long holds need a change on screen. Keep the complete reading with its evidence.
   const stills=await page.locator('main section').evaluateAll(sections=>sections
     .filter(s=>Number(s.dataset.hold)>=8000&&!s.matches(
@@ -165,7 +165,7 @@ async function check(browser,cut,en){
       await seek(at['title-roll']+7150)
       assert.equal(await page.locator('#titles .focus-paper').count(),3)
     }
-    for(const [id,offset] of [['censorship',cut==='full'?42500:14600],['reciprocity',6200],['seven',7800],['tensor-curve',8500],['answer-line',3350],['gold',2170],['unit-distance-detail',1400],
+    for(const [id,offset] of [['censorship',cut==='full'?38100:22900],['reciprocity',6200],['seven',7800],['tensor-curve',8500],['answer-line',3350],['gold',2170],['unit-distance-detail',1400],
       ['powers',1820],['cohomology',1500],['cohomology',3000],['cohomology',6380],['everything',1250],['year-2027',5400]]){
       await seek(at[id]+offset)
       const frame=await page.screenshot()

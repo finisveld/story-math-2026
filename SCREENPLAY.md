@@ -205,15 +205,11 @@ Finisveld Story 02　／　网页导演稿　／　2026 年 12 月 30 日确认�
 
 > 同样的过去，只有一种未来吗？
 
-刚才改了一点初速度。这次，把最初的条件全部定下来。爱因斯坦方程能唯一确定一片时空。强宇宙监督猜想的光滑版本说，对一般的初始条件，这片时空到了尽头就无法再光滑地延伸。
+星轨渐渐缩回一个个光点。两百多年前，拉普拉斯设想过一种智慧。只要看清宇宙的一瞬，它就能算出宇宙的一生。
 
-第 390 组的第一篇稿件给出了另一种可能。那片时空仍然唯一。可越过一道叫作柯西视界的边界，它有无穷多种接法，每一种都光滑，都满足同一套真空方程。
+把这一秒的宇宙存下来。同一份存档，同一套爱因斯坦方程，推演两次。第 390 组的预印本称，在一类真空时空里，越过柯西视界，同一段过去能接出无穷多种未来。画面选取两种，比较同一位自由落体观测者沿同一方向量得的潮汐力。越过视界时仍重合的曲线分开。
 
-选两种。跟着同一个人自由下落，沿一个方向量潮汐力。两笔描着同一条线走，直到越过视界的一刻，连各阶导数都吻合。往后，哪怕只多看极短的一段时间，也能分出两种读数。短版由这里转到星空。要是一生早已写定，连此刻那句「我不同意」，也在其中吗？
-
-长版再把初始条件稍稍改动一下。仍有许多种接法。再问弱宇宙监督关心的问题，远方能看见什么？在同一批例子里，光能从曲率任意高的区域传到无穷远。
-
-让星光落在水面上。念陈子昂《登幽州台歌》。读到「后不见来者」，等一等。再把这五个字交给一千多年以后听见它的人。
+回到水面上的星光。人低下头，写几行算式。宇宙中有了意识的一小部分，正回望整个宇宙。最后只留下一个问题。拉普拉斯妖到底存不存在？
 
 换回牛顿引力。六个天体在有限的时间里能走到无穷远吗？
 
@@ -281,7 +277,7 @@ Finisveld Story 02　／　网页导演稿　／　2026 年 12 月 30 日确认�
 
 The [exported recording texts](narration/README.md) contain only spoken words. Start the clock on the first frame of the unfinished sum. Planned starts mark the first entrance in each group. Recorded windows span the earliest start to the latest end across both languages. Both use tenths of a second. The numbers after it identify the Mandarin / English paragraphs. The short films include the 48-second opening edit. Use each film’s subtitle track for the timing of individual lines.
 
-Keep the opening equation, the original mail headline and the return of 2026 silent. Hold the added diagonal before explaining the 1946 prediction. Leave the names in Philadelphia and the October title roll in silence. Give each of the eight year-end illustrations a spoken question. Keep the same observer through both tidal readings. Let the short cut move from the chart to a question under the stars. In the feature, distinguish the distant light, pause for Chen Zi’ang and the listener, then return to Newtonian gravity. Recall the February grading desk and its keys before the turn. Say December as the workbooks appear, then let the letter, calendar and both closing exchanges play without narration.
+Keep the opening equation, the original mail headline and the return of 2026 silent. Hold the added diagonal before explaining the 1946 prediction. Leave the names in Philadelphia and the October title roll in silence. Give each of the eight year-end illustrations a spoken question. Keep the same observer through both tidal readings. Freeze one star field, compare two extensions, then return to the stars for the question about Laplace’s demon. Leave the answer open before returning to Newtonian gravity. Recall the February grading desk and its keys before the turn. Say December as the workbooks appear, then let the letter, calendar and both closing exchanges play without narration.
 
 The February letters are editorial reconstructions. The closing dialogue is fictional and separate from the Langlands letter. Keep the two speakers’ opinions about the Riemann announcement distinct. The percentage expresses personal judgment. Read BSD as initials. In Mandarin the script uses 什图卡 for Shtuka.
 
@@ -390,26 +386,24 @@ The February letters are editorial reconstructions. The closing dialogue is fict
 | `seven` | 18:24.9 · 130–131 / 112–113 | 06:54.1 · 47 / 43 |
 | `stability` | 18:40.5 · 132 / 114 | 07:04.2 · 48 / 44 |
 | `censorship` | 18:49.0 · 133 / 115 | 07:10.1 · 49 / 45 |
-| `censorship` | 18:56.7 · 134 / 116 | 07:14.9 · 50 / 46 |
-| `censorship` | 19:07.7 · 135 / 117 | — |
-| `censorship` | 19:19.7 · 136 / 118 | 07:19.9 · 51 / 47 |
-| `censorship` | 19:34.7 · 137 / 119 | — |
-| `censorship` | 19:40.7 · 138 / 120 | — |
-| `censorship` | 19:45.0 · 139 / 121 | — |
-| `censorship` | 19:51.7 · 140 / 122 | 07:30.1 · 52 / 48 |
-| `censorship` | 20:07.7 · 141 / 123 | — |
-| `censorship` | 20:21.7 · 142 / 124 | 07:41.9 · 53 / 49 |
-| `escape` | 20:37.6 · 143 / 125 | — |
-| `tensor-curve` | 20:43.7 · 144–145 / 126–127 | 07:52.8 · 54 / 50 |
-| `tensor-curve` | 20:57.5 · 146 / 128 | 07:59.2 · 55 / 51 |
-| `tensor-curve` | 21:03.3 · 147 / 129 | — |
-| `reciprocity` | 21:07.6 · 148 / 130 | 08:06.7 · 56 / 52 |
-| `check-gln` | 21:21.6 · 149 / 131 | — |
-| `shtuka` | 21:26.8 · 150–151 / 132–133 | 08:18.9 · 57–58 / 53 |
-| `last-j` | 21:49.0 · 152 / 134 | — |
-| `triple` | 21:54.1 · 153 / 135 | 08:38.9 · 59 / 54 |
-| `triple` | 22:00.8 · 154 / 136 | — |
-| `triple` | 22:05.3 · 155 / 137 | 08:48.5 · 60 / 55 |
-| `unity` | 22:09.4 · 156 / 138 | 08:52.4 · 61 / 56 |
-| `unity` | 22:15.7 · 157 / 139 | 08:58.7 · 62 / 57 |
-| `unity` | 22:23.5 · 158 / 140 | 09:06.5 · 63 / 58 |
+| `censorship` | 18:59.2 · 134 / 116 | — |
+| `censorship` | 19:03.7 · 135 / 117 | 07:18.1 · 50 / 46 |
+| `censorship` | 19:12.7 · 136 / 118 | 07:24.9 · 51 / 47 |
+| `censorship` | 19:24.2 · 137 / 119 | — |
+| `censorship` | 19:30.9 · 138 / 120 | — |
+| `censorship` | 19:37.9 · 139 / 121 | 07:34.7 · 52 / 48 |
+| `censorship` | 19:47.4 · 140 / 122 | 07:43.3 · 53 / 49 |
+| `escape` | 19:53.6 · 141 / 123 | — |
+| `tensor-curve` | 19:59.7 · 142–143 / 124–125 | 07:48.8 · 54 / 50 |
+| `tensor-curve` | 20:13.5 · 144 / 126 | 07:55.2 · 55 / 51 |
+| `tensor-curve` | 20:19.3 · 145 / 127 | — |
+| `reciprocity` | 20:23.6 · 146 / 128 | 08:02.7 · 56 / 52 |
+| `check-gln` | 20:37.6 · 147 / 129 | — |
+| `shtuka` | 20:42.8 · 148–149 / 130–131 | 08:14.9 · 57–58 / 53 |
+| `last-j` | 21:05.0 · 150 / 132 | — |
+| `triple` | 21:10.1 · 151 / 133 | 08:34.9 · 59 / 54 |
+| `triple` | 21:16.8 · 152 / 134 | — |
+| `triple` | 21:21.3 · 153 / 135 | 08:44.5 · 60 / 55 |
+| `unity` | 21:25.4 · 154 / 136 | 08:48.4 · 61 / 56 |
+| `unity` | 21:31.7 · 155 / 137 | 08:54.7 · 62 / 57 |
+| `unity` | 21:39.5 · 156 / 138 | 09:02.5 · 63 / 58 |

@@ -106,7 +106,7 @@ export function theatre(en,pages){
       if(end>y-innerHeight&&row.top<y+2*innerHeight){
         if(!active.has(row.id)){
           // Choose the tidal plot before the closing sky, even if the reflection runs longer.
-          const still = row.id==='censorship' ? .88*(short?20040:56060)/row.hold : .88
+          const still = row.id==='censorship' ? (short?22600:39000)/row.hold : .88
           paint(row,still,1)
           active.get(row.id).stock.clear()
         }

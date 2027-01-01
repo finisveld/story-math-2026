@@ -12,10 +12,14 @@ DECEMBER_QUESTIONS = {
     'last-h': [(220, 'cut-last-h')],
 }
 CENSORSHIP = [
-    (300, 'censorship-1'), (8000, 'censorship-2'), (19000, 'censorship-3'),
-    (31000, 'censorship-4'), (46000, 'censorship-5'), (52000, 'censorship-6'),
-    (56300, 'censorship-7'), (63000, 'censorship-8'), (79000, 'censorship-9'),
-    (93000, 'censorship-10'),
+    (300, 'censorship-1'),
+    (10500, 'censorship-2'),
+    (15000, 'censorship-3'),
+    (24000, 'censorship-4'),
+    (35500, 'censorship-5'),
+    (42200, 'censorship-6'),
+    (49200, 'censorship-7'),
+    (58700, 'censorship-8'),
 ]
 
 # Each pair gives milliseconds from the shot and a stable recording stem.

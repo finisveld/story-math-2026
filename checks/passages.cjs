@@ -10,7 +10,7 @@ const live=process.argv.includes('--dev')
 const output=path.join(root,'.checks','passages')
 const origin=process.env.STORY_PREVIEW||'http://127.0.0.1:4398'
 const desktop={width:1280,height:720},phone={width:390,height:844}
-const poses={censorship:[0,8000,19000,31000,46000,52000,56300,63000,79000,93000],'last-f':[0,6300,11500]}
+const poses={censorship:[0,10500,15000,24000,35500,42200,49200,58700],'last-f':[0,6300,11500]}
 
 async function check(browser,en,short){
   const variant=(en?'en':'zh')+'-'+(short?'short':'full')
@@ -30,7 +30,7 @@ async function check(browser,en,short){
     const starts=await section.locator('p[data-entrance]').evaluateAll(list=>list.map(l=>Number(l.dataset.entrance)))
     assert.ok(starts.length>=2)
     assert.equal(await section.locator('a.to-note').getAttribute('href'),'#ref-'+id)
-    if(id in poses)assert.deepEqual(starts,short?[0,5000,10000,20200,32000]:poses[id])
+    if(id in poses)assert.deepEqual(starts,short?[0,8200,15000,24800,33400]:poses[id])
     assert.ok((await page.locator('#ref-'+id+' .reading-note').innerText()).length>20)
     for(const ms of [...starts,...starts.toReversed()]){
       await seek(at[id]+ms+5)
@@ -46,7 +46,7 @@ async function check(browser,en,short){
   }
   for(const viewport of [desktop,phone]){
     await page.setViewportSize(viewport)
-    for(const [id,offset] of [...(short?[]:[['last-f',4450],['last-f',16500]]),['censorship',short?17500:43600],['censorship',short?36000:85000]]){
+    for(const [id,offset] of [...(short?[]:[['last-f',4450],['last-f',16500]]),['censorship',4000],['censorship',short?35500:61000],['censorship',short?22100:38500],['censorship',short?30600:52000]]){
       await seek(at[id]+offset)
       const frame=await page.screenshot({path:path.join(output,variant+'-'+id+'-'+offset+'-'+viewport.width+'.png')})
       await seek(at['tensor-curve']+1200)
@@ -70,7 +70,7 @@ async function check(browser,en,short){
   await page.waitForFunction(()=>document.querySelector('#play').getAttribute('aria-pressed')==='true')
   await page.keyboard.press('Escape')
   assert.equal(await page.locator('#play').getAttribute('aria-pressed'),'false')
-  for(const [fraction,ms] of [[.78,short?32000:79000],[.04,0],[.78,short?32000:79000]]){
+  for(const [fraction,ms] of [[.78,short?24800:49200],[.04,0],[.78,short?24800:49200]]){
     await move(fraction)
     await scene.locator('.passage p.present[data-entrance="'+ms+'"]').waitFor({state:'visible'})
     assert.equal(await active.count(),1)
@@ -78,7 +78,7 @@ async function check(browser,en,short){
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.reload()
   await page.evaluate(()=>document.fonts.ready)
-  assert.equal(await scene.locator('.passage p').evaluateAll(ps=>ps.filter(p=>getComputedStyle(p).opacity==='1').length),short?5:10)
+  assert.equal(await scene.locator('.passage p').evaluateAll(ps=>ps.filter(p=>getComputedStyle(p).opacity==='1').length),short?5:8)
   assert.equal(await page.locator('nav a[href="#censorship"]').count(),1)
   assert.equal(await page.locator('nav a[href="#last-f"]').count(),short?0:1)
   assert.deepEqual(errors,[])
