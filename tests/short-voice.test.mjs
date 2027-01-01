@@ -9,10 +9,10 @@ import opening from '../scripts/short-opening.cjs'
 const {edit, length, sourceTime} = opening
 const at = Object.fromEntries(scenes.map(({id},i) => [id,i*30000]))
 
-test('the voice edit covers all 1,680 opening frames and keeps the reader in order', () => {
-  assert.equal(length,56000)
+test('the voice edit covers all 1,620 opening frames and keeps the reader in order', () => {
+  assert.equal(length,54000)
   assert.equal(sourceTime(at,1500),1500)
-  assert.equal(sourceTime(at,length)-at['year-2026'],6000)
+  assert.equal(sourceTime(at,length)-at['year-2026'],2400)
   for (const [i,row] of edit.entries()) {
     const [start,scene,...marks] = row
     assert.ok(Object.hasOwn(at,scene))

@@ -47,11 +47,11 @@ async function measure(entry, viewport) {
   } finally { await browser.close() }
 }
 
-export default async function film({variant = 'zh-full', quality = 'master', onMeasure, audio = false} = {}) {
+export default async function film({variant = 'zh-full', quality = 'master', onMeasure, audio = false, readers = process.env.MATH_READERS || '.web-film/editions'} = {}) {
   const editions = [...storyEditions,'zh-narrated-short','en-narrated-short']
   const {lang,cut} = storyEdition(variant,editions)
   const filename = 'math-2026-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '') + '.html'
-  const entry = resolve(root,process.env.MATH_READERS || '.web-film/editions',filename)
+  const entry = resolve(root,readers,filename)
   const {width,height,pageOptions,filmStyle} = profile(quality === 'preview')
   const {viewport} = pageOptions
   // A parallel rehearsal may already have written a new projection. Bind the
@@ -87,9 +87,9 @@ export default async function film({variant = 'zh-full', quality = 'master', onM
     data:{lang,clock,filmStyle,intro}
   },{root,layout,regions})
   // Import the body from the ordinary cut, including its original sample phase.
-  const edit = intro ? spliceStory(picture,await film({variant:lang+'-short',quality}),'first-pages') : picture
+  const edit = intro ? spliceStory(picture,await film({variant:lang+'-short',quality,readers}),'first-pages') : picture
   if (!audio) return edit
-  if (cut === 'short') throw Error('Use '+lang+'-narrated-short for the 56-second narration edit')
+  if (cut === 'short') throw Error('Use '+lang+'-narrated-short for the 54-second narration edit')
   const base = resolve(root,'.cache',intro ? 'moss-short-48/'+lang : 'moss-full-'+lang)
   const candidates = process.env.MATH_AUDIO ? [resolve(process.env.MATH_AUDIO)] : [resolve(base,'audio'),base]
   const audioRoot = candidates.find(path=>{

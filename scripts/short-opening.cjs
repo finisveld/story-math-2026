@@ -14,9 +14,9 @@ const edit = [
   [38000, 'library', [0,0], [3370,3520], [4080,5170], [4330,5430], [8000,8240]],
   // Play the whole iris into the zero and carry the six into January.
   [46000, 'beyond', [0,2780], [3520,6530], [5600,8610]],
-  [51600, 'year-2026', [0,0], [3200,4800], [4400,6000]],
+  [51600, 'year-2026', [0,0], [1200,1200], [2400,2400]],
 ]
-const length = 56000
+const length = 54000
 const auditAt = 14400
 const questionEnd = {zh:2,en:3}
 function sourceTime(at, t) {

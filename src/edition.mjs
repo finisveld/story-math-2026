@@ -3,7 +3,7 @@ import {firstLength,lastLength} from './lib/epilogue.mjs'
 import zh from '../narration/zh-Hans.json' with {type:'json'}
 import book from '../narration/scenes.json' with {type:'json'}
 const finalQuestion=zh['year-2027'].title
-const timed={'answer-line':1500,'last-line':firstLength,'year-2026':4800,'year-2027':lastLength}
+const timed={'answer-line':1500,'last-line':firstLength,'year-2026':1200,'year-2027':lastLength}
 export const all=book.map(({id,shared,links,annual,hold,shortHold})=>{
   const {label:when,display:name,title:q,body:reply}=zh[id]
   const label=id.endsWith('-line')?'':when

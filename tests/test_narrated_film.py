@@ -23,13 +23,15 @@ import voice_windows
 
 
 class TitleSound(unittest.TestCase):
-    def test_year_lands_before_january(self):
-        start, audio = short_film.year_impact()
-        self.assertEqual(start, 50550)
-        self.assertEqual(audio.shape, (136800, 2))
-        self.assertTrue(np.isfinite(audio).all())
-        self.assertTrue(.2 < np.max(np.abs(audio)) < .65)
-        self.assertLess(start + len(audio)//48, short_cues.INTRO)
+    def test_year_opens_with_the_iris_and_fades_into_january(self):
+        for at, title in [({'first-pages': short_cues.INTRO}, 51600),
+                          ({'year-2026': 187720, 'first-pages': 190120}, 187720)]:
+            start, audio = short_film.year_bloom(at)
+            self.assertEqual(start, title - 1810)
+            self.assertEqual(audio.shape, (211200, 2))
+            self.assertTrue(np.isfinite(audio).all())
+            self.assertTrue(.2 < np.max(np.abs(audio)) < .4)
+            self.assertLess(np.max(np.abs(audio[(at['first-pages']-start)*48:])), .01)
 
 
 class VoicePlan(unittest.TestCase):
@@ -111,8 +113,8 @@ class VoicePlan(unittest.TestCase):
                 self.assertEqual([t['start']-at['unity'] for t in takes if t['scene']=='unity'], [360, 6690, 11400])
                 self.assertEqual(takes[-1]['scene'], 'unity')
                 if cut == 'short':
-                    self.assertEqual(at['first-pages'], 56000)
-                    self.assertEqual(takes[9]['start'], 56100)
+                    self.assertEqual(at['first-pages'], 54000)
+                    self.assertEqual(takes[9]['start'], 54100)
                     curve = [t['start']-at['cohomology'] for t in takes if t['scene']=='cohomology']
                     self.assertEqual(curve, [6020, 12470])
                 else:

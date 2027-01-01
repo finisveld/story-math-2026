@@ -607,13 +607,12 @@
     "display": "",
     "title": "A little light reading",
     "body": "On October 6, OpenAI released 722 mathematics manuscripts in 372 groups. It takes a few seconds to scroll through the list. Somebody still has to check the proofs.",
-    "readingText": "OpenAI released 722 mathematics manuscripts sorted into 372 groups. Scrolling to the bottom takes a few seconds. Checking the proofs is another matter.",
     "voice": [
       "On October the sixth, OpenAI put out a little light reading.",
       "Seven hundred and twenty-two papers."
     ],
-    "shortCaption": "OpenAI released 372 groups of papers in a day. Group 167 tightened the upper bound on May’s line count. Group 158 claimed five colours can’t cover the plane under the unit-distance rule.",
-    "shortReadingText": "OpenAI released 722 papers in 372 groups in a day. Group 167 tightened the upper bound on May’s line count. Group 158 claimed five colours can’t cover the plane under the unit-distance rule."
+    "caption": "OpenAI released 372 groups of papers in a day. Group 167 tightened the upper bound on May’s line count. Group 158 claimed five colours can’t cover the plane under the unit-distance rule.",
+    "readingText": "OpenAI released 722 papers in 372 groups in a day. Group 167 tightened the upper bound on May’s line count. Group 158 claimed five colours can’t cover the plane under the unit-distance rule."
   },
   "unit-again": {
     "label": "6 Oct · Groups 158 and 167",

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { render } from '@finisveld/web-film'
+import {spliceStory} from '@finisveld/web-film/story'
 import config from '../web-film.config.mjs'
 
 export async function reader(variant, quality, onMeasure) {
@@ -12,7 +13,27 @@ export async function reader(variant, quality, onMeasure) {
   const sheet = JSON.parse(readFileSync('.checks/projection-' + cut + '.json', 'utf8'))
   assert.deepEqual(film.data.clock.cues, sheet.cues, 'Reader and narration cues differ. Run yarn film:prepare')
   assert.equal(film.data.clock.duration, sheet.duration, 'Reader and narration clocks differ')
-  return film
+  const readers = process.env.MATH_TITLE_REFERENCE
+  if (!readers || cut !== 'full') return film
+  // The feature can share the cached body only if the title dwell is the
+  // sole change and every subsequent frame keeps its original sample phase.
+  const prior = await config({variant,quality,readers})
+  checkTitleEdit(film,prior)
+  return spliceStory(film,prior,'first-pages')
+}
+
+export function checkTitleEdit(film,prior) {
+  const page = f => readFileSync(f.entry,'utf8')
+  const hold = f => f.data.clock.cues.find(c=>c.id==='first-pages').ms -
+    f.data.clock.cues.find(c=>c.id==='year-2026').ms
+  const delta = hold(prior)-hold(film)
+  const pattern = /(<section id="year-2026"[^>]* data-hold=")(\d+)"/
+  const html = page(prior)
+  const previous = Number(html.match(pattern)?.[2])
+  assert.ok(delta>0 && Number.isInteger(delta*film.fps/1000),'Expected a frame-aligned title trim')
+  assert.ok(html.replace(pattern,(_,prefix)=>prefix+(previous-delta)+'"')===page(film),
+    'Reference differs outside the year hold')
+  assert.deepEqual(film.reader.layout,prior.reader.layout)
 }
 
 export async function capture(film, output, quality, encoder = 'auto', from = 0, to = film.frameCount) {

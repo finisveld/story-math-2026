@@ -1,9 +1,9 @@
-"""Place the short-film narration on the 56-second opening and reader body clocks."""
+"""Place the short-film narration on the 54-second opening and reader body clocks."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INTRO = 56000
+INTRO = 54000
 OPEN_END = (7400, 11500, 14600, 19600, 26800, 38000, 42000, 46000, 49520)
 
 # The film opens with the reader's 2020–2025 shots recut in short-opening.cjs.

@@ -2,6 +2,10 @@
 
 Keep the reader as the source of poses, typography and timing. [The project config](web-film.config.mjs) measures the offline page with Chrome, preserves a 1920 × 1080 CSS layout and passes the measured clock to the [capture adapter](scripts/web-film.browser.js). Playback, seeking and capture share `mathDirectorFrame`.
 
+## Shortening the feature title
+
+Before trimming a static year hold, keep a copy of the prepared readers under a separate local directory. Set `MATH_TITLE_REFERENCE` to that directory for the full film command to reuse cached shots from January onward. The capture checks that only the year hold changed, the layout agrees, and the shift is a whole number of frames. Web Film checks the remaining shot boundaries and holds. Leave the variable unset for any other edit. The short films already splice their own opening into the short reader.
+
 ## Audio workflow
 
 The [score edit](scripts/short_film.py) retains its music, effects and language-specific ducking. The [Web Film adapter](scripts/mix-dialogue.mjs) sums float32 backing and aligned narration, applies one program-wide peak ceiling and returns the samples for 24-bit encoding. Both lengths use this path. The mixer and dependency lock participate in the mix receipt.
@@ -43,7 +47,7 @@ yarn film:picture warm --variant zh-full --changed --limit 1 --json
 yarn film:proof --variant zh-full --changed --limit 1 --json
 ```
 
-Choose `zh-full`, `en-full`, `zh-short` or `en-short` for the regular editions. Use `zh-narrated-short` or `en-narrated-short` for the [56-second narrated opening](scripts/short-opening.cjs). The first 1,680 frames follow the voice edit and its own title treatment. From `first-pages` onward the body reuses the regular short edition's original samples and cache keys. The importer checks the remaining clock, chapter boundaries and holds. A dense comparison uses the complete edited reader across the splice.
+Choose `zh-full`, `en-full`, `zh-short` or `en-short` for the regular editions. Use `zh-narrated-short` or `en-narrated-short` for the [54-second narrated opening](scripts/short-opening.cjs). The first 1,620 frames follow the voice edit and its own title treatment. From `first-pages` onward the body reuses the regular short edition's original samples and cache keys. The importer checks the remaining clock, chapter boundaries and holds. A dense comparison uses the complete edited reader across the splice.
 
 Use `yarn film:dev rank --variant zh-full` for a simple local playback view. For editorial rehearsal, follow the actual reader in the [project workflow](README.md). Use `MATH_READERS` with the bare CLI to select a different reader folder.
 

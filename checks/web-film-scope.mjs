@@ -22,7 +22,7 @@ for (const lang of ['zh', 'en']) {
     normal.map((b) => b.action),
     replacement.map((b) => b.action)
   )
-  assert.equal(start, 56 * voice.fps)
+  assert.equal(start, 54 * voice.fps)
   stats[lang] = { ...checkPartitions(voice), sharedBodyBlocks: replacement.length }
   if (checkVideo) {
     const original = await render(
