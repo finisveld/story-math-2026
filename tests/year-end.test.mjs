@@ -49,12 +49,12 @@ for(const long of [true,false])test((long?'full':'short')+' keeps the questions,
     }
   }
   const span=(a,b)=>starts.get(b)-starts.get(a)
-  assert.equal(elapsed,long?1351000:660100)
+  assert.equal(elapsed,long?1333000:660100)
   // The 30 fps reader, the splice and both muxers must use the same frame boundary.
   assert.equal(elapsed*30%1000,0)
   assert.equal(starts.get('arithmetic'),4700)
   assert.equal(elapsed-starts.get('last-line'),25000)
-  assert.equal(span('seven','reciprocity'),long?118620:68600)
+  assert.equal(span('seven','reciprocity'),long?100620:68600)
   assert.equal(span('everything',long?'last-j':'triple'),3020)
   if(long){
     assert.equal(span('closed','penalty'),4500)

@@ -108,7 +108,7 @@ function comparison(v,t){
 }
 
 // Both cuts pass through the same poses at the snapshot, horizon and split.
-const fullPoses=[[15,0],[24,10],[28,19],[31,25],[33,31],[35.5,39.5],[39,45]]
+const fullPoses=[[10.5,0],[19.3,10],[22.4,19],[24,25],[25.3,31],[26.6,39.5],[28.5,45]]
 const shortPoses=[[8.2,0],[15,10],[17,19],[18.6,25],[19.8,31],[21,39.5],[22.6,45]]
 function diagramTime(local,short){
   const poses=short?shortPoses:fullPoses
@@ -218,16 +218,16 @@ function landscape(v,light){
 }
 
 function night(v,local,short){
-  const elapsed=local-(short?24.8:42.2)
-  const stroke=ease(elapsed,0,short?2.8:5.6)
-  const reveal=ease(elapsed,short?1:3,short?3:6)
-  const widen=ease(elapsed,short?2.8:5.6,short?7:12)
-  const present=ease(elapsed,short?7:12,short?10.8:17)
+  const elapsed=local-(short?24.8:31.2)
+  const stroke=ease(elapsed,0,short?2.8:3.3)
+  const reveal=ease(elapsed,short?1:1.4,short?3:3.6)
+  const widen=ease(elapsed,short?2.8:3.3,short?7:7.8)
+  const present=ease(elapsed,short?7:7.8,short?10.8:11.8)
   const exposure=widen*(1-present)
   starlight(v,exposure)
   landscape(v,reveal*(.35+.65*present))
 
-  const erase=ease(elapsed,short?3:6,short?5:8)
+  const erase=ease(elapsed,short?3:3.6,short?5:5.8)
   v.fade(1-erase,()=>{
     const ink=curve(erase-1,stroke-1,s=>[820*s,-.72*reading(s)])
     v.path(ink,gold,4)
@@ -249,13 +249,13 @@ function night(v,local,short){
 export function censorship(v,local,short){
   v.start(midnight)
   // Let the trails of all the stars settle into one frozen instant.
-  const snapshot=short?8.2:15
+  const snapshot=short?8.2:10.5
   const enter=ease(local,snapshot-1,snapshot)
   v.fade(1-enter,()=>{
     starlight(v,1-ease(local,0,snapshot-1.7))
     landscape(v,0)
   })
-  const leave=short?ease(local,23.6,24.8):ease(local,40.7,42.2)
+  const leave=short?ease(local,23.6,24.8):ease(local,29.8,31.2)
   v.fade(enter*(1-leave),()=>diagram(v,local,short))
   v.fade(leave,()=>night(v,local,short))
 }

@@ -46,7 +46,6 @@ REVEALS = {'inbox', 'unit-distance', 'philadelphia', 'papers', 'riemann',
 REVEAL_ORDER = {
     ('full', 'tensor-curve'): (1, 1, 2, 3),
     ('short', 'triple'): (1, 3),
-    ('short', 'censorship'): (1, 3, 4, 7, 8),
 }
 
 

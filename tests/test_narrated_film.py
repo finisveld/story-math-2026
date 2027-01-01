@@ -83,8 +83,8 @@ class VoicePlan(unittest.TestCase):
     def test_scripts_use_their_own_clocks_and_preserve_the_opening_edit(self):
         self.projection()
         for cut, voice, counts, offsets in [
-                ('full', film.full_voice, (156, 138),
-                 [300, 10500, 15000, 24000, 35500, 42200, 49200, 58700]),
+                ('full', film.full_voice, (153, 135),
+                 [300, 10500, 19300, 31200, 41600]),
                 ('short', film.short_voice, (63, 58), [200, 8200, 15000, 24800, 33400])]:
             for lang, count in zip(('zh', 'en'), counts):
                 takes, at, duration = voice.prepare(lang)
@@ -119,8 +119,8 @@ class VoicePlan(unittest.TestCase):
         self.assertIn('Full · planned start', planned)
         self.assertTrue(planned.endswith('\n\nAfterword\n'))
         rows = [s for s in planned.splitlines() if s.startswith('| `censorship`')]
-        self.assertEqual(len(rows), 8)
-        self.assertEqual([n for n, r in enumerate(rows, 1) if '—' not in r], [1, 3, 4, 7, 8])
+        self.assertEqual(len(rows), 5)
+        self.assertEqual([n for n, r in enumerate(rows, 1) if '—' not in r], [1, 2, 3, 4, 5])
         for scene in ('exam', 'avalanche'):
             rows = [s for s in planned.splitlines() if s.startswith(f'| `{scene}`')]
             self.assertEqual(len(rows), 2)

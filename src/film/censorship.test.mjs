@@ -50,12 +50,12 @@ function frame(time,short){
 }
 
 for(const short of [false,true])test((short?'short':'full')+' closing returns to the same unlabelled night on a reverse seek',()=>{
-  const end=short?38.04:64.06
-  const split=short?22.7:39.5
-  const times=short?[25,27,30,32,34,36]:[43,46,49,51,55,57,60]
+  const end=short?38.04:46.06
+  const split=short?22.7:28.7
+  const times=short?[25,27,30,32,34,36]:[32,34,36,38,40,42,44]
   assert.notEqual(frame(0,short),frame(5,short))
   assert.doesNotMatch(frame(4,short),/"text"/)
-  assert.match(frame(short?15.5:25,short),/Cauchy horizon/)
+  assert.match(frame(short?15.5:20,short),/Cauchy horizon/)
   assert.match(frame(split,short),/Different readings beyond the horizon/)
   const samples=times.map(t=>frame(t,short))
   assert.equal(new Set(samples).size,times.length)

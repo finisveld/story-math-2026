@@ -8,11 +8,11 @@ const script = spoken('en','full')
 const english = script.trim().split(/\r?\n\r?\n/u)
 
 test('the Mandarin feature retains the full prologue and ends before the letters', () => {
-  assert.equal(paragraphs.length,156)
+  assert.equal(paragraphs.length,153)
   assert.match(paragraphs[0],/二〇二〇年/)
   assert.match(paragraphs[17],/五百九十三个球.*再也塞不进一个/)
   assert.match(paragraphs[25],/一月四日/)
-  assert.match(paragraphs[148],/什图卡/)
+  assert.match(paragraphs[145],/什图卡/)
   assert.match(paragraphs[33],/保罗·纳尔逊负责评第二题/)
   assert.match(paragraphs[34],/每扇门.*换一把/)
   assert.match(paragraphs[35],/走廊.*答卷.*二十六/)
@@ -26,7 +26,7 @@ test('the Mandarin feature retains the full prologue and ends before the letters
 
 test('the English feature introduces Nelson before the callback and keeps the reveals separate', () => {
   const takes = english
-  assert.equal(takes.length,138)
+  assert.equal(takes.length,135)
   assert.match(takes[0],/In 2020.*GPT-3/)
   assert.match(takes[1],/How many did you start with\? Nobody told you to add\./)
   assert.match(takes[16],/special case.*2016/)
@@ -37,7 +37,7 @@ test('the English feature introduces Nelson before the callback and keeps the re
   assert.equal(takes[57],'Seven hundred and twenty-two papers.')
   assert.match(takes[96],/hand goes up.*How did you know to try that/)
   assert.match(takes[97],/blackboard.*inches apart.*half a lifetime/)
-  assert.match(takes[129],/Shtuka\.$/)
+  assert.match(takes[126],/Shtuka\.$/)
   assert.match(takes.at(-3),/master key.*February.*Paul Nelson/)
   assert.equal(takes.at(-2),'In December, the machine gave him homework.')
   assert.equal(takes.at(-1),'Two workbooks. One on BSD, one on Langlands. He is working through them, one problem at a time.')
@@ -48,11 +48,11 @@ test('the English feature introduces Nelson before the callback and keeps the re
 test('December questions and Laplace have their own bilingual recording cues', () => {
   for (const [takes, start, cues] of [
     [paragraphs,124,[/三角形/,/正方形/,/四维球面/,/号码/,/拼片/,/五十七篇/,/七种/,/爆破/,
-      /拉普拉斯.*一瞬.*一生/,/拉普拉斯妖/,/同一份存档.*爱因斯坦/,/真空时空.*柯西视界.*未来/,
-      /明天.*哪一个/,/来路.*可能/,/算式.*意识.*整个宇宙/,/拉普拉斯妖到底存不存在？$/, /六个天体/]],
+      /拉普拉斯.*一瞬.*一生/,/决定论.*读档.*一样/,/真空时空.*柯西视界.*无穷多种未来.*爱因斯坦/,
+      /过去渲染.*意识通过数学.*整个宇宙/,/^拉普拉斯妖，到底存不存在？$/, /六个天体/]],
     [english,106,[/triangle/,/rectangle/,/four-sphere/,/number/,/tile/,/Fifty-seven/,/Seven/,/blowup/,
-      /Laplace.*instant/,/Laplace’s demon/,/same snapshot.*Einstein/,/vacuum.*Cauchy horizon.*futures/,
-      /tomorrow.*which one/,/one path.*possibilities/,/equations.*conscious.*universe/,/does Laplace’s demon really exist\?$/, /six bodies/]],
+      /Laplace.*instant/,/deterministic.*same snapshot/,/vacuum.*Cauchy horizon.*futures.*Einstein/,
+      /past.*futures.*mathematics.*universe/,/^Does Laplace’s demon really exist\?$/, /six bodies/]],
   ]) cues.forEach((pattern,i) => assert.match(takes[start+i],pattern))
 })
 

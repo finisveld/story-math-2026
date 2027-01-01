@@ -4,7 +4,7 @@ const starts={
   'last-a':[0,4600], 'last-b':[0,3700], 'last-c':[0,5550],
   'last-d':[0,5000], 'last-e':[0,5500], 'last-f':[0,6300,11500],
   'last-g':[0,5000], 'last-h':[0,5100],
-  censorship:[0,10500,15000,24000,35500,42200,49200,58700]
+  censorship:[0,10500,19300,31200,41600]
 }
 
 export function passageStarts(id,short){

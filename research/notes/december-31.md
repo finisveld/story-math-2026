@@ -10,7 +10,7 @@ The [December 27 list](https://github.com/openai/math/blob/0364b3e06d1c3b9101035
 | --- | ---: | --- |
 | [158](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/158.md) | 2 | In October the manuscript ruled out five colours. The December 9 papers claim that any six-colouring forces a monochromatic unit pair. The seven-colour upper bound predates the claim. |
 | [388](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/388.md) | 5 | For any positive viscosity the unforced three-dimensional Navier–Stokes construction describes an open ball of divergence-free initial velocities in H³ on ℝ³ with finite-time blowup. The schematic permits different times and locations. |
-| [390](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/390.md) | 6 | The authors report failure of weak and strong cosmic censorship on the same open set of smooth, asymptotically flat four-dimensional vacuum initial data. The reading follows one observer across a Cauchy horizon. Only the final four seconds in the feature turn to light reaching a distant observer. |
+| [390](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/390.md) | 6 | The authors report failure of weak and strong cosmic censorship on the same open set of smooth, asymptotically flat four-dimensional vacuum initial data. The reading follows one observer across a Cauchy horizon. The scope note keeps the separate question of visibility at infinity. |
 | [391](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/391.md) | 5 | For positive Newtonian masses in two or three dimensions and at least six bodies, the authors claim positive phase volume for initial states leading to finite-time escape. The diagram counts bodies and indicates distance. It gives no probability or simulated trajectory. |
 | [389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md) | 39 | The [guide](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md) lists 29 numbered and ten lettered papers. VII treats the critical line for completed standard L-functions of unitary cuspidal representations of GLₙ over number fields. VIII treats Langlands reciprocity. The plotted ordinates are schematic. |
 
@@ -24,16 +24,15 @@ The [background on strong cosmic censorship](https://web.math.princeton.edu/~daf
 
 [Vacuum gravitational collapse I, Theorem A](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf) reports a nonempty open set of smooth, asymptotically flat 3+1 vacuum initial data for which the maximal Cauchy development has a continuum of inequivalent smooth vacuum extensions. Choose two. For almost every freely falling observer crossing the horizon, a one-axis tidal measurement agrees through the crossing, including all derivatives there, but distinguishes the two solutions in arbitrarily short intervals afterwards. The plotted curves are editorial examples in arbitrary units. The change from one reading to the other is flat at the crossing. The open set matters because the phenomenon survives sufficiently small admissible changes of data.
 
-Weak censorship concerns visibility at infinity. For the same examples the authors describe light from regions of arbitrarily high curvature reaching future null infinity before a finite last Bondi time in every direction. The ray starts in a regular region. The picture makes no claim about light emitted from a singularity.
+Weak censorship concerns visibility at infinity. For the same examples the authors describe light from regions of arbitrarily high curvature reaching future null infinity before a finite last Bondi time in every direction. The film stays with the question of unique prediction. The saved universe is an analogy. The claims give no verdict on human choices or the actual universe.
 
 | Seconds in full | What to check | Seconds in short |
 | --- | --- | --- |
-| 0–8 | Hold the same vacuum data fixed after the fluid perturbation. | 0–5 |
-| 8–19 | Show the unique region and the conjectured obstruction to smooth extension. | 5–10 |
-| 19–31 | Attribute the alternative extensions to the manuscript. | 10–13 |
-| 31–46 | Follow the same observer, first with a single trace and then two readings. | 13–20 |
-| 46–52 | Keep the chart while the initial data change. | — |
-| 52–56 | Switch to the distinct weak question. | — |
+| 0–10.5 | Let star trails settle into a single instant for Laplace’s thought experiment. | 0–8.2 |
+| 10.5–19.3 | Fix one set of initial data and explain the expectation of determinism. | 8.2–15 |
+| 19.3–31.2 | Attribute the claim to the manuscript. Follow one observer through the horizon and compare two tidal readings. | 15–24.8 |
+| 31.2–41.6 | Resume the night sky for the personal reflection. | 24.8–33.4 |
+| 41.6–46.06 | End with the question about Laplace’s demon. | 33.4–38.04 |
 
 The [four-sphere preprint](https://arxiv.org/pdf/2612.45232#page=2), Corollaries 1.2 and 1.4, keeps the standard smooth structure and Ric(g) = 3g while allowing arbitrarily small intrinsic diameter. The unit two-sphere is a distance analogy. The round four-sphere also has diameter π. Uniform scaling changes the normalization. Follow the [other December originals](2026-last-week.md) in the first row of each group, including the [planar tile](https://hexagonmath.org/2612.11440v1) for which a single period remains possible.
 

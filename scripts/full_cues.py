@@ -14,12 +14,9 @@ DECEMBER_QUESTIONS = {
 CENSORSHIP = [
     (300, 'censorship-1'),
     (10500, 'censorship-2'),
-    (15000, 'censorship-3'),
-    (24000, 'censorship-4'),
-    (35500, 'censorship-5'),
-    (42200, 'censorship-6'),
-    (49200, 'censorship-7'),
-    (58700, 'censorship-8'),
+    (19300, 'censorship-3'),
+    (31200, 'censorship-4'),
+    (41600, 'censorship-5'),
 ]
 
 # Each pair gives milliseconds from the shot and a stable recording stem.
