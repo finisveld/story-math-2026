@@ -5,6 +5,8 @@
   "type": "module",
   "packageManager": "yarn@4.18.0",
   "scripts": {
+    "sources:export": "node scripts/export-edition.mjs --write",
+    "sources:check": "node scripts/export-edition.mjs --check",
     "build": "astro build && node scripts/portable.mjs",
     "film:prepare": "astro build --outDir .web-film/dist && node scripts/portable.mjs .web-film/dist .web-film/editions",
     "film:picture": "MATH_READERS=.web-film/editions web-film",

@@ -10,6 +10,12 @@ Finisveld Story 02 · 31 December 2026 · Chinese and English interactive editio
 
 Both editions replay the opening title at [inbox-return](http://127.0.0.1:4398/math-2026/#inbox-return). Fifteen different [earlier voices](src/lib/doubts.ts) precede the [Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s) and an editorial reply. The “35 days” intertitle quotes [a contemporary post](https://tbpn.substack.com/p/ai-capability-progresses-as-market). The archive lists both publication dates, 36 calendar days apart. At [riemann](http://127.0.0.1:4398/math-2026/#riemann), the original announcement precedes the selected reactions from James Maynard and Yu Deng in both manual and automatic playback. See the [full list of responses](src/lib/dispatches.ts) and linked sources for the other voices.
 
+## Research edition
+
+[Edition v1](exports/math-2026.v1.json) is the standalone data interface for derivative work. Run `yarn sources:export` after editing the annual catalogue, manuscript lists or [edition facts](src/catalog/edition-facts.json). Run `yarn sources:check` and `yarn test` before committing. Pin the commit containing the export in each consumer. Never import a reader checkout while rendering.
+
+The snapshot distinguishes the December 30 bar cutoff from December 31 event coverage. Page counts are physical PDF pages for group 387, recorded in the [source guide](research/README.md). Citation keys follow the [chronology](research/notes/2026-longlist.md). Preserve existing keys and units in v1. Use a new versioned file for breaking changes. Each consumer owns its own selection, scoring and timeline.
+
 ## Web release
 
 Use Node.js 26 and Yarn 4.18. Run `yarn install --immutable`, `yarn test` and `yarn build:web v1.0.4`. The last command writes four entries, versioned shared assets and their SHA-256 manifest to `.release/math-2026/v1.0.4/`. Choose a new version for changed files. Follow the [Story website release steps](https://github.com/finisveld/story-website#story-integration-contract) to test, upload or activate the directory. Git pushes do not deploy.
