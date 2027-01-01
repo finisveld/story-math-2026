@@ -40,6 +40,13 @@ main #unit-reveal .words h2{font:900 min(14.4vw,23svh)/1.03 var(--song);letter-s
 main #unforced .words h2{font-weight:800;font-size:min(11.8vw,22svh);color:#123ba3}
 #unforced p{max-width:34em}
 main #kakeya .words h2{font-size:min(7.2vw,11.5svh);font-weight:700;margin:.24em 0}
+:lang(zh) main :is(#kinetic,#kakeya) .prompt{display:block;word-break:keep-all}
+:lang(zh) main :is(#kinetic,#kakeya) .prompt strong{display:block;color:#123ba3;font-weight:800}
+:lang(zh) main :is(#kinetic,#kakeya) .words h2{font-size:min(7.7vw,11.5svh);line-height:1.14;margin:.22em 0}
+@media (max-aspect-ratio:1/1){
+  :lang(zh) main :is(#kinetic,#kakeya) .words h2{font-size:min(11.9vw,6.9svh)}
+  :lang(zh) main :is(#kinetic,#kakeya) .prompt strong{display:inline}
+}
 #kakeya .entry{border:0}
 #kakeya .entry+.entry{color:#123ba3;border-top:1px solid #1647c04d;margin-top:.5em;padding-top:.64em}
 .needle-plate{color:#b67a1b;width:min(100%,53svh);justify-self:center;text-align:center}

@@ -41,12 +41,12 @@ def stamp(ms):
 
 # Keep these reveals on separate lines, even when the shot does not change.
 REVEALS = {'inbox', 'unit-distance', 'philadelphia', 'papers', 'riemann',
-           'censorship', 'tensor-curve', 'triple'}
+           'avalanche', 'censorship', 'tensor-curve', 'triple', 'unity'}
 # Each number assigns a paragraph to its corresponding reveal in the full cut.
 REVEAL_ORDER = {
     ('full', 'tensor-curve'): (1, 1, 2, 3),
     ('short', 'triple'): (1, 3),
-    ('short', 'censorship'): (1, 2, 4),
+    ('short', 'censorship'): (1, 2, 4, 8, 10),
 }
 
 
@@ -56,6 +56,9 @@ def groups(cut, takes):
         entries = list(group)
         separate = range(1, len(entries)+1) if scene in REVEALS else [1]*len(entries)
         keys = REVEAL_ORDER.get((cut, scene), separate)
+        if cut == 'full' and scene == 'exam':
+            # The languages use different numbers of paragraphs before the final reveal.
+            keys = [1]*(len(entries)-1)+[2]
         for key, entry in zip(keys, entries, strict=True):
             rows.setdefault((scene, key), []).append(entry)
     return rows

@@ -1,6 +1,6 @@
 """Plan speech without private assets and preserve recorded inputs across script edits."""
 import hashlib
-import re
+import json
 
 import full_cues
 import short_cues
@@ -28,14 +28,25 @@ def plan(cut, lang):
         cues, at, duration = source.schedule(lang)
     except (KeyError, FileNotFoundError) as error:
         raise ValueError(f'Incomplete {cut} projection. Refresh with node checks/projection.cjs') from error
-    script = source.ROOT / f'narration/{lang}-{cut}.txt'
-    paragraphs = re.split(r'\n\s*\n', script.read_text(encoding='utf-8').strip())
-    if len(cues) != len(paragraphs):
-        raise ValueError(f'{script.name}: {len(paragraphs)} paragraphs for {len(cues)} cues')
+    directory = source.ROOT / 'narration'
+    script = directory / ('zh-Hans.json' if lang == 'zh' else 'en.json')
+    pages = json.loads(script.read_bytes())
+    paragraphs = []
+    for card in json.loads((directory / 'scenes.json').read_bytes()):
+        if cut == 'short' and not card['shared']:
+            continue
+        scene = card['id']
+        page = pages[scene]
+        voice = page['voice'] if cut == 'full' else page.get('shortVoice', page['voice'])
+        if not isinstance(voice, list) or not all(isinstance(s, str) and s.strip() for s in voice):
+            raise ValueError(f'Invalid narration in {script.name} at {scene}')
+        paragraphs.extend((scene, text) for text in voice)
+    if [scene for scene, _ in paragraphs] != [scene for scene, _, _ in cues]:
+        raise ValueError(f'{script.name}: {cut} scene contributions differ from the recording cues')
     if len({stem for _, _, stem in cues}) != len(cues):
         raise ValueError(f'Duplicate recording stem in {lang} {cut}')
     takes = []
-    for n, ((scene, start, stem), words) in enumerate(zip(cues, paragraphs, strict=True), 1):
+    for n, ((scene, start, stem), (_, words)) in enumerate(zip(cues, paragraphs, strict=True), 1):
         key = f'{n:03}' if cut == 'full' else f'{n:02}-{scene}'
         takes.append(dict(id=key, scene=scene, start=start, text=words, file=stem+'.wav'))
     for i, take in enumerate(takes):

@@ -67,11 +67,13 @@ class VoicePlan(unittest.TestCase):
     def projection(self):
         # Use the real scripts and a spacious test clock. No local builds or voice assets required.
         (self.root/'.checks').mkdir()
-        shutil.copytree(film.ROOT/'narration', self.root/'narration')
+        (self.root/'narration').mkdir()
+        for name in ('en.json', 'zh-Hans.json', 'scenes.json'):
+            shutil.copyfile(film.ROOT/'narration'/name, self.root/'narration'/name)
         for cut, marks, module in (('full', full_cues.MARKS, full_cues),
                                    ('short', short_cues.MANDARIN, short_cues)):
             self.enterContext(patch.object(module, 'ROOT', self.root))
-            cues = [dict(id=scene, ms=n*60000) for n, scene in enumerate([*marks, 'letter'], 1)]
+            cues = [dict(id=scene, ms=n*120000) for n, scene in enumerate([*marks, 'letter'], 1)]
             projection = dict(cues=cues, duration=cues[-1]['ms']+20000)
             (self.root/f'.checks/projection-{cut}.json').write_text(json.dumps(projection))
         self.enterContext(patch.object(voice_windows, 'ROOT', self.root))
@@ -81,19 +83,26 @@ class VoicePlan(unittest.TestCase):
     def test_scripts_use_their_own_clocks_and_preserve_the_opening_edit(self):
         self.projection()
         for cut, voice, counts, offsets in [
-                ('full', film.full_voice, (151, 133), [300, 8000, 19000, 31000, 46000, 52000]),
-                ('short', film.short_voice, (60, 55), [200, 5000, 10000])]:
+                ('full', film.full_voice, (158, 140),
+                 [300, 8000, 19000, 31000, 46000, 52000, 56300, 63000, 79000, 93000]),
+                ('short', film.short_voice, (63, 58), [200, 5000, 10000, 20200, 32000])]:
             for lang, count in zip(('zh', 'en'), counts):
                 takes, at, duration = voice.prepare(lang)
                 self.assertEqual(count, len(takes))
                 self.assertEqual(len({t['file'] for t in takes}), count)
                 self.assertEqual([t['start']-at['censorship'] for t in takes if t['scene']=='censorship'], offsets)
+                self.assertEqual([t['start']-at['unity'] for t in takes if t['scene']=='unity'], [360, 6690, 14500])
+                self.assertEqual(takes[-1]['scene'], 'unity')
                 if cut == 'short':
                     self.assertEqual(at['first-pages'], 48000)
                     self.assertEqual(takes[9]['start'], 48100)
+                else:
+                    for scene, offset in [('exam', 18200), ('avalanche', 10800)]:
+                        last = [t for t in takes if t['scene'] == scene][-1]
+                        self.assertEqual(last['start'], at[scene]+offset)
                 self.assertGreater(duration, at['letter'])
                 for take in takes:
-                    if lang == 'en' and take['scene'] in ('censorship', 'last-h'):
+                    if lang == 'en' and take['scene'] in ('exam', 'avalanche', 'censorship', 'last-h', 'unity'):
                         text = take['text']
                         # A silent test buffer exercises phrase splitting, not speech synthesis.
                         length = 10000
@@ -110,8 +119,13 @@ class VoicePlan(unittest.TestCase):
         self.assertIn('Full · planned start', planned)
         self.assertTrue(planned.endswith('\n\nAfterword\n'))
         rows = [s for s in planned.splitlines() if s.startswith('| `censorship`')]
-        self.assertEqual(len(rows), 6)
-        self.assertEqual([n for n, r in enumerate(rows, 1) if '—' not in r], [1, 2, 4])
+        self.assertEqual(len(rows), 10)
+        self.assertEqual([n for n, r in enumerate(rows, 1) if '—' not in r], [1, 2, 4, 8, 10])
+        for scene in ('exam', 'avalanche'):
+            rows = [s for s in planned.splitlines() if s.startswith(f'| `{scene}`')]
+            self.assertEqual(len(rows), 2)
+            self.assertTrue(rows[-1].endswith('| — |'))
+        self.assertEqual(planned.count('| `unity`'), 3)
         self.assertFalse((self.root/'.cache').exists())
         for cut in ('full', 'short'):
             for lang in ('zh', 'en'):
@@ -128,6 +142,16 @@ class VoicePlan(unittest.TestCase):
         path.write_text(json.dumps(clock))
         with self.assertRaisesRegex(ValueError, 'Refresh the en short mix'):
             voice_windows.refresh(planned)
+
+    def test_moving_a_line_to_the_next_scene_cannot_silently_shift_recordings(self):
+        self.projection()
+        script = self.root/'narration/en.json'
+        pages = json.loads(script.read_bytes())
+        pages['escape']['voice'].insert(0, pages['censorship']['voice'].pop())
+        script.write_text(json.dumps(pages), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'scene contributions'):
+            film.full_voice.prepare('en')
+        self.assertFalse((self.root/'.cache').exists())
 
 
 class NarratedFilm(unittest.TestCase):

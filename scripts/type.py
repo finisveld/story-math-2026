@@ -4,7 +4,7 @@ from fontTools import subset
 import sys
 
 root = Path(__file__).resolve().parents[1]
-texts = [f.read_text(encoding='utf-8') for f in (root/'src').rglob('*')
+texts = [f.read_text(encoding='utf-8') for folder in ('src', 'narration') for f in (root/folder).rglob('*')
          if f.suffix in {'.astro','.mjs','.ts','.css','.json'} and not f.name.endswith('.test.mjs')]
 texts.append((root/'research/notes/2026-openai-index.md').read_text(encoding='utf-8'))
 chars = set(c for c in ''.join(texts) if ord(c) >= 0x3000)

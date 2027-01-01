@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {reading} from '../src/lib/reading.ts'
 import {all, scenes} from '../src/edition.mjs'
-import en from '../src/lib/scenes.en.json' with {type:'json'}
+import en from '../narration/en.json' with {type:'json'}
 import {lessonText, pie, working, addition} from '../src/lib/lesson.mjs'
 import {closeups} from '../src/lib/closeups.mjs'
 import {piePose} from '../src/film/pies.mjs'

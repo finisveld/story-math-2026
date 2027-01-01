@@ -2,6 +2,7 @@ import { build } from 'astro'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { checkManuscript, linkPages, pages } from './portable.mjs'
 
 const version = process.argv[2]
 if (!/^v\d+\.\d+\.\d+$/.test(version)) throw Error('Use yarn build:web v1.0.2')
@@ -30,20 +31,28 @@ for (const name of ['workbooks','fifth-line','press','pressure','converge']) {
 }
 const font = readFileSync('public/press/reader.woff2')
 media.set(font.toString('base64'), asset('reader.woff2', font))
-for (const path of ['index.html','short/index.html','en/index.html','en/short/index.html']) {
-  const html = readFileSync(resolve(root, 'math-2026', path), 'utf8')
-    .replace(/data:(?:audio\/mpeg|font\/woff2);base64,([A-Za-z0-9+/=]+)/g, (_, data) => {
-      if (!media.has(data)) throw Error('Unrecognized media in ' + path)
-      return media.get(data)
-    })
-    .replace(/<audio\b([^>]*)preload="auto"/g,'<audio$1preload="none"')
-    .replace(/src="\/_astro\/([\w.-]+\.js)"/g, (_, file) =>
-      'src="' + asset('reader.js', readFileSync(resolve(root,'_astro',file))) + '"')
-  if (/\/_astro\/|data:(audio|font)|localhost|127\.0\.0\.1|<video\b/i.test(html) ||
-      !html.includes('type="module" src="/math-2026/_v/') ||
-      (html.match(/preload="none"/g) || []).length !== 5)
+for (const page of pages) {
+  const {path} = page
+  const source = readFileSync(resolve(root, path), 'utf8')
+  let html = linkPages(source, page, 'hosted')
+  if (page.manuscript) {
+    checkManuscript(html, path)
+  } else {
+    html = html
+      .replace(/data:(?:audio\/mpeg|font\/woff2);base64,([A-Za-z0-9+/=]+)/g, (_, data) => {
+        if (!media.has(data)) throw Error('Unrecognized media in ' + path)
+        return media.get(data)
+      })
+      .replace(/<audio\b([^>]*)preload="auto"/g,'<audio$1preload="none"')
+      .replace(/src="\/_astro\/([\w.-]+\.js)"/g, (_, file) =>
+        'src="' + asset('reader.js', readFileSync(resolve(root,'_astro',file))) + '"')
+    if (!html.includes('type="module" src="/math-2026/_v/') ||
+        (html.match(/preload="none"/g) || []).length !== 5)
+      throw Error('Unexpected reader assets in ' + path)
+  }
+  if (/\/_astro\/|data:(audio|font)|localhost|127\.0\.0\.1|<video\b/i.test(html))
     throw Error('Unexpected web assets in ' + path)
-  write(path.startsWith('en/') ? path : 'zh-Hans/' + path,html.replaceAll('\r\n','\n'))
+  write(page.release, html.replaceAll('\r\n','\n'))
 }
 write('manifest.json',JSON.stringify({slug:'math-2026', version, files:Object.fromEntries(files)},null,2))
 console.log('Checked web edition in ' + output)

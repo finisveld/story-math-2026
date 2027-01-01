@@ -105,7 +105,9 @@ export function theatre(en,pages){
     for(const {row,end} of stationary){
       if(end>y-innerHeight&&row.top<y+2*innerHeight){
         if(!active.has(row.id)){
-          paint(row,.88,1)
+          // Choose the tidal plot before the closing sky, even if the reflection runs longer.
+          const still = row.id==='censorship' ? .88*(short?20040:56060)/row.hold : .88
+          paint(row,still,1)
           active.get(row.id).stock.clear()
         }
       }else if(active.has(row.id))release(row.id)

@@ -1,0 +1,1439 @@
+{
+  "answer-line": {
+    "label": "",
+    "display": "",
+    "title": "1946 + 80 =",
+    "body": "",
+    "voice": []
+  },
+  "arithmetic": {
+    "label": "2020 · GPT-3",
+    "display": "",
+    "title": "What’s 26 + 14?",
+    "body": "In 2020, GPT-3 got all 2,000 two-digit additions right. The researchers tried another 2,000 sums, this time with four digits on each side. It got 510 right.",
+    "readingTitle": "What is 26 + 14?",
+    "readingText": "In 2020 GPT-3 got all 2,000 two-digit additions right. Given another 2,000 sums with four digits on each side, it got 510 right.",
+    "voice": [
+      "In 2020, you could give GPT-3 two thousand sums like this one. It wouldn’t miss a single one. Give it four digits on either side and it would miss nearly three out of four."
+    ],
+    "shortVoice": [
+      "Two-digit sums were easy. Four digits?"
+    ]
+  },
+  "words": {
+    "label": "2021 · Word problems",
+    "display": "",
+    "title": "The guests ate 26 slices of pie.",
+    "body": "There are 14 left. How many did we start with? Same sum. This time you have to decide whether to add or subtract.\nOpenAI gave a small group of 9- to 12-year-olds and its system the same word problems. The children got 60% right. The system got 55%.",
+    "readingTitle": "The guests ate 26 slices of pie",
+    "readingText": "Fourteen are left. How many were there at the start? It’s the same sum, only this time nobody has put in the plus sign.\nOpenAI gave a small group of 9- to 12-year-olds and its system the same set of word problems. The children got 60% right. The system got 55%.",
+    "voice": [
+      "Suppose you’re clearing up after a party. The guests have eaten twenty-six slices of pie. You count fourteen more on the plates. How many did you start with? Nobody told you to add."
+    ],
+    "shortVoice": [
+      "How many slices of pie did we start with?"
+    ]
+  },
+  "steps": {
+    "label": "2022 · LaMDA’s working",
+    "display": "",
+    "title": "It got it right. Did it understand?",
+    "body": "Five pies, eight slices each. Fourteen left. How many did the guests eat?\nThe machine answered 26. Swap “eaten” and “left” and you still get 26. Researchers read the working on 50 correct answers. Sure enough, this one said the guests ate 14.",
+    "readingTitle": "Right answer. What about the working?",
+    "readingText": "Five pies, eight slices each, and 14 slices left. How many did the guests eat?\nThe machine answered 26. Researchers read the working behind 50 correct answers. Here they found the machine had put the 14 beside ‘eaten’ and the 26 beside ‘left’. The subtraction still came out beautifully.",
+    "voice": [
+      "Now start with forty slices. Fourteen are left. How many did the guests eat?",
+      "Twenty-six. Full marks. But what exactly had the machine worked out?",
+      "The researchers read its answer. The guests, it said, ate fourteen slices. Twenty-six were left."
+    ],
+    "shortVoice": [
+      "Now how many did they eat?",
+      "Right. But the machine said twenty-six were left."
+    ]
+  },
+  "cap": {
+    "label": "2023 · FunSearch",
+    "display": "",
+    "title": "A test you can run after every move",
+    "body": "Try to fit as many dots as possible on a grid without putting three in a line. A program can spot a bad move at once. Given a way to score each attempt, FunSearch kept rewriting the program that placed the dots. It found a larger cap set.",
+    "shortCaption": "A program can spot three dots in a line at once.",
+    "readingTitle": "A rule that marks every move",
+    "readingText": "Try fitting dots on a grid with no three in a line. If you slip up, a program can point to the three at once. With a score for every attempt, FunSearch kept rewriting its dot-placing program and found a larger cap set.",
+    "shortReadingText": "Place dots with no three in a line. Code catches any fault at once, letting FunSearch rewrite its program to find a larger cap set.",
+    "voice": [
+      "Here’s a problem a machine can mark for itself. Put down as many dots as you can, but never three in a line. Every time the machine changes its strategy, it can check the result on the spot."
+    ],
+    "shortVoice": []
+  },
+  "cap-limit": {
+    "label": "2023 · Reading a proof",
+    "display": "",
+    "title": "“It follows immediately.”",
+    "body": "A program can circle three dots in a line. In a proof, you may understand both lines perfectly. How did the author get from one to the other?",
+    "readingTitle": "What happened in between?",
+    "readingText": "When three dots fall on a line, the program can circle them. You see the mistake at once.\nNow try reading a proof. You understand the first line. You understand the next one, too. What you can’t see is how the first leads to the second.\nYou go back to look for the missing step. The author has given you three words.\n“It follows immediately.”",
+    "voice": [
+      "“It follows immediately.”",
+      "Allow an afternoon."
+    ]
+  },
+  "silver": {
+    "label": "July 2024 · IMO",
+    "display": "",
+    "title": "Show your work",
+    "body": "At the International Mathematical Olympiad, each of six proofs is worth seven points. People first translated the problems into formal language. Google’s two systems earned 28 / 42, a silver-medal score. One solution took three days.",
+    "readingTitle": "Show your working",
+    "readingText": "At the International Mathematical Olympiad, six problems ask for full proofs at seven marks each. Humans first translated the paper into formal language. Google’s two systems earned 28 / 42, a silver-medal score, though one solution took three days.",
+    "shortReadingText": "Six Olympiad problems, seven marks each. People translated the questions into formal language. Google’s two systems earned 28 out of 42, enough for silver. One problem took three days.",
+    "voice": [
+      "Two Google systems earned a silver score. One problem alone took them three days."
+    ],
+    "shortVoice": [
+      "One Olympiad problem took three days."
+    ]
+  },
+  "aime": {
+    "label": "September 2024 · AIME",
+    "display": "",
+    "title": "Fifteen little boxes",
+    "body": "On the American Invitational Mathematics Examination, each answer is a number. With one try per problem, GPT-4o averaged 1.8 correct out of 15. OpenAI’s o1 averaged 11.1. An impressive jump. The boxes leave no room for the working.",
+    "caption": "The AIME has 15 questions. With one try each, GPT-4o averaged 1.8 correct and o1 averaged 11.1. Where would you write a proof?",
+    "readingTitle": "Fifteen boxes, no margin",
+    "readingText": "The American Invitational Mathematics Examination asks for 15 numbers. With one try per question, GPT-4o averaged 1.8 right and o1 averaged 11.1. You can see the jump in the scores. You can’t see a line of working.",
+    "voice": [
+      "Out of fifteen, the average jumped from under two to over eleven. Where would you put the proof?"
+    ]
+  },
+  "variants": {
+    "label": "October 2024 · GSM-Symbolic",
+    "display": "",
+    "title": "Try it with different numbers",
+    "body": "Researchers changed the numbers in familiar word problems, leaving the method intact. Scores fell. Had the models seen the originals before? The experiment alone couldn’t tell.",
+    "caption": "Change just the numbers in a word problem. The method stays the same. Several models scored lower.",
+    "readingTitle": "Change only the numbers",
+    "readingText": "When researchers changed only the numbers in familiar word problems, leaving the method untouched, several models scored lower.",
+    "voice": [
+      "Same method. Several models scored worse."
+    ]
+  },
+  "inbox": {
+    "label": "February 2025",
+    "display": "",
+    "title": "For more than 160 years",
+    "body": "Mathematicians had been waiting for a proof of the Riemann hypothesis.／By February, one maths blogger had had quite enough.",
+    "readingTitle": "More than 160 years",
+    "readingText": "Mathematicians had waited that long for a proof of the Riemann hypothesis.\nOne maths blogger, at least, had had quite enough.",
+    "voice": [
+      "For more than a hundred and sixty years, mathematicians had been waiting for a proof of the Riemann hypothesis.",
+      "One would have done."
+    ],
+    "shortVoice": []
+  },
+  "mail": {
+    "label": "19 Feb 2025 · Analysis Enthusiast · translated title",
+    "display": "",
+    "title": "Please stop sending me DeepSeek proofs of the Riemann hypothesis",
+    "body": "",
+    "voice": []
+  },
+  "spheres": {
+    "label": "May 2025 · Kissing numbers in 11 dimensions",
+    "display": "",
+    "title": "Room for one more?",
+    "body": "Six identical coins fit snugly around a seventh. For spheres in eleven dimensions, AlphaEvolve found room for 593 around one. You can check that arrangement. To call it a maximum, you’d have to rule out every arrangement with room for 594.",
+    "caption": "Six coins fit around one coin. In eleven dimensions AlphaEvolve fitted 593 balls around a central ball. How do we rule out a 594th?",
+    "readingTitle": "Could a 594th sphere fit?",
+    "readingText": "Six identical coins fit neatly round a seventh. In eleven dimensions, AlphaEvolve found room for 593 equal spheres touching one of the same size at the centre. That gives us ‘at least’. For ‘at most’, we’d have to rule out every arrangement with room for 594.",
+    "voice": [
+      "In May a machine produced something you could check, sphere by sphere. Five hundred and ninety-three, all touching the one in the middle. That little “at least” has to stay until somebody can rule out one more."
+    ]
+  },
+  "gold": {
+    "question": "The examiners had an answer key.",
+    "label": "July 2025 · IMO",
+    "display": "",
+    "title": "Pencils down",
+    "body": "A year ago one problem took three days. This time Gemini Deep Think read the original questions and wrote proofs in ordinary language. Two sittings of four and a half hours, just like the contestants. Five perfect solutions. 35 / 42, enough for gold.",
+    "readingTitle": "Pens down",
+    "readingText": "A year earlier, one proof took three days. Now Gemini Deep Think read the paper as printed and wrote proofs in ordinary language, with the same two sittings of four and a half hours as the contestants. Five perfect solutions. 35 out of 42, enough for gold.",
+    "voice": [
+      "Last year, three days for one problem. This year, the same clock as the students. Five perfect proofs out of six. Enough for gold."
+    ],
+    "shortVoice": [
+      "Five perfect proofs this time. Enough for gold."
+    ]
+  },
+  "gold-review": {
+    "label": "July 2025 · The graders",
+    "display": "",
+    "title": "Two golds in a week?",
+    "body": "Both teams reported gold-medal scores. The Olympiad’s own graders marked Google’s scripts. OpenAI arranged for a separate panel to mark its work.",
+    "caption": "The IMO graded Google’s work. OpenAI arranged its own assessment.",
+    "readingTitle": "Two gold-medal scores in a week",
+    "readingText": "Both Google and OpenAI reported gold-medal scores that week. Official IMO examiners marked Google’s scripts. OpenAI arranged its own markers.",
+    "voice": [
+      "Two teams reported gold-medal scores that week. Only Google’s paper went to the Olympiad’s own graders."
+    ]
+  },
+  "library": {
+    "label": "December 2025 · Erdős problem 1026",
+    "display": "",
+    "title": "The discovery was nine years old",
+    "body": "Erdős problem 1026 was still listed as open. A machine proved a special case. Then somebody checked the literature. There it was, in a paper from 2016.",
+    "readingTitle": "Still on the open list",
+    "readingText": "Erdős problem 1026 was still listed as open. A machine proved a special case. Then somebody searched the literature. There was the same result in a paper from 2016.",
+    "voice": [
+      "In December a machine proved a special case of an open problem of Paul Erdős. The proof checked out. So did the one somebody eventually dug up from 2016."
+    ],
+    "shortVoice": [
+      "In December, a machine proved a special case.",
+      "The discovery was nine years old."
+    ]
+  },
+  "beyond": {
+    "label": "After the Olympiad",
+    "display": "",
+    "title": "Who has the answer key?",
+    "body": "On an exam, the graders have a solution to hand. Out here you have to settle two questions. Does the proof hold up? Has anyone done it before?",
+    "caption": "Does the proof hold up? Has anyone been here before?",
+    "readingTitle": "Who holds the mark scheme?",
+    "readingText": "Outside the exam hall, nobody does. First you check whether the proof stands, then whether anyone got there first.",
+    "voice": [
+      "At least the examiners have an answer key.",
+      "What happens when nobody does?"
+    ],
+    "shortVoice": [
+      "What if nobody had solved it?"
+    ]
+  },
+  "year-2026": {
+    "label": "1946 + 80 =",
+    "display": "",
+    "title": "2026",
+    "body": "",
+    "voice": []
+  },
+  "first-pages": {
+    "label": "4 Jan · Erdős problem 728",
+    "display": "",
+    "title": "Another Erdős problem. Two checks.",
+    "body": "On January 4, two young researchers used GPT-5.2 Pro to solve problem 728. A second system, Aristotle, checked the proof step by step. The search for an earlier solution came up empty this time.",
+    "caption": "Two researchers found a proof with GPT-5.2 Pro. Aristotle checked the steps. This time, no earlier solution turned up.",
+    "readingTitle": "Steps first, shelves second",
+    "readingText": "Two researchers found a proof of Erdős problem 728 with GPT-5.2 Pro. A second system, Aristotle, checked the steps. This time the search for an earlier solution came up empty.",
+    "voice": [
+      "January the fourth. A machine helped solve it. No earlier solution turned up."
+    ]
+  },
+  "footnote": {
+    "label": "26 Jan · Page 46",
+    "display": "",
+    "title": "A small edit on page 46",
+    "body": "Feng, Yun and Zhang already had a proof of this step. They read Gemini’s version and liked it better. When the paper went out, it was their own paragraph they’d cut.",
+    "caption": "Feng, Yun and Zhang had already proved this step. They liked Gemini’s argument enough to put it in their paper in place of their own.",
+    "readingTitle": "They deleted their own paragraph",
+    "readingText": "Feng, Yun and Zhang had already proved this step. Reading Gemini’s version, they preferred its line of argument, cut their own passage and submitted the machine’s instead.",
+    "voice": [
+      "Three mathematicians made a small edit on page forty-six. They already knew how to prove this step. They just preferred the way Gemini did it."
+    ],
+    "shortVoice": [
+      "On page forty-six, three mathematicians cut their own paragraph. They liked the machine’s version better."
+    ]
+  },
+  "shelves": {
+    "label": "29 Jan · 700 open problems",
+    "display": "",
+    "title": "Thirteen solutions. Eight already in print.",
+    "body": "Gemini tried 700 open problems and returned 13 answers. A literature search found eight in print. The team called the remaining five “possibly new.”",
+    "caption": "Gemini tried 700 problems listed as open. After a literature search, five of its answers were marked as possibly new.",
+    "readingTitle": "Eight were already in print",
+    "readingText": "Gemini tried 700 problems listed as open and returned 13 answers. A search turned up eight in print. Beside the remaining five, the researchers wrote ‘possibly new’.",
+    "voice": [
+      "That leaves five. The researchers called them possibly new."
+    ]
+  },
+  "coefficients": {
+    "label": "30 Jan – 2 Feb · Collaboration",
+    "display": "",
+    "title": "This time a human did the rewrite",
+    "body": "For a sequence of coefficients in arithmetic geometry, only a few special cases had been worked out. Aletheia found a more general method. Tony Feng sat down to write out the argument for his fellow mathematicians.",
+    "caption": "Only a few cases had been calculated. Aletheia found a more general method. Tony Feng rewrote the argument for other readers.",
+    "readingTitle": "The rewrite goes the other way",
+    "readingText": "For a sequence of coefficients in arithmetic geometry, only a few special cases had been worked out. Aletheia found a more general method. Tony Feng rewrote the argument for his fellow mathematicians.",
+    "voice": [
+      "Tony Feng rewrote the machine’s argument for his fellow mathematicians."
+    ]
+  },
+  "fel": {
+    "label": "5 Feb · Fel’s conjecture",
+    "display": "",
+    "title": "A letter you can’t post",
+    "body": "With three-cent and five-cent stamps, you can make six cents or eight. Try seven. How do the gaps change with the denominations? Axiom’s proof of the Fel conjecture draws on an identity in Ramanujan’s notebooks.",
+    "caption": "Stamps worth 3 or 5. You can make 6 and 8. Which amounts are missing?",
+    "readingTitle": "Try making seven",
+    "readingText": "With three-cent and five-cent stamps, you can make six cents or eight. Try seven. How do the gaps change with the denominations? Axiom’s announced proof of the Fel conjecture draws on an identity in Ramanujan’s notebooks.",
+    "voice": [
+      "With stamps worth three and five, you can make six or eight. Seven?"
+    ]
+  },
+  "decline": {
+    "label": "11 Feb · Aletheia",
+    "display": "",
+    "title": "“I couldn’t solve it.”",
+    "body": "A bad proof can take hours to unravel. The people building Aletheia gave it the option of saying it couldn’t solve the problem.",
+    "caption": "Aletheia could pass. Checking a plausible mistake could cost someone a day.",
+    "readingTitle": "Leave it blank?",
+    "readingText": "A plausible mistake can swallow a mathematician’s whole day. So the researchers gave Aletheia the option to hand in a blank sheet.",
+    "voice": [
+      "It can take much longer to find the hole in a proof than it took to write it."
+    ]
+  },
+  "exam": {
+    "label": "5–14 Feb · First Proof",
+    "display": "",
+    "title": "Every door opened. Why no credit?",
+    "body": "In February the mathematicians behind First Proof sealed their own solutions and put ten research problems to AI systems. Paul Nelson graded problem two. Imagine asking for one key that opens every door. Some solutions supplied a different key for each lock.",
+    "caption": "Mathematicians set aside their own solutions and gave the problems to machines. An analogy for Paul Nelson’s objection on problem two. He wanted one key for every door. An answer gave each door its own key.",
+    "readingTitle": "Every door opened. Why no marks?",
+    "readingText": "For First Proof, mathematicians sealed away their own solutions and gave ten research problems to machines. Paul Nelson marked problem two. Imagine asking a locksmith for a master key. Some answers offered a different key for every lock.",
+    "shortReadingText": "The mathematicians behind First Proof sealed away their solutions and gave the problems to machines. Paul Nelson’s objection on problem two? Imagine asking for a master key and getting a separate key for each door.",
+    "voice": [
+      "In February a group of mathematicians set ten research problems and sealed away their solutions. Paul Nelson marked the second one.",
+      "Think of it as a request for a master key. Every door opened. The trouble was, you had to change keys at every door.",
+      "From the far end of the corridor, every door stood open. Remember that answer on the school paper? Twenty-six."
+    ],
+    "shortVoice": [
+      "In February, Paul Nelson graded the second problem. Imagine asking for a master key. Every door opened, but each needed a different key."
+    ]
+  },
+  "runners": {
+    "label": "March – April · Lonely runners",
+    "display": "",
+    "title": "A moment alone",
+    "body": "Nine runners start together and circle a track at different constant speeds. Will each of them, at some point, have a ninth of a lap clear on either side? They needn’t all get their moment at once.",
+    "caption": "Nine runners set off together at different constant speeds. Can each find a moment with a ninth of a lap clear on either side?",
+    "readingTitle": "A moment to oneself",
+    "readingText": "Nine runners leave the line together at different steady speeds. Must each eventually find an instant with a ninth of the lap clear ahead and behind?",
+    "voice": [
+      "Each runner gets to pick a different moment to be alone."
+    ]
+  },
+  "curve": {
+    "label": "19 Mar · Abel Prize",
+    "display": "",
+    "title": "Do we keep looking?",
+    "body": "Mark the points on a curve whose coordinates are fractions. For smooth projective curves of genus two or higher, Abel Prize winner Gerd Faltings proved there are only finitely many. You’ve found ten. His theorem alone won’t tell you whether to look for an eleventh.",
+    "caption": "A point is rational if both coordinates are fractions. Faltings proved that certain curves have only finitely many such points. How do we recognise the last one?",
+    "shortCaption": "Faltings proved that certain curves have only finitely many points with rational coordinates. How do we recognise the last one?",
+    "readingTitle": "Ten found. Keep looking?",
+    "readingText": "On certain curves, Gerd Faltings proved, only finitely many points have coordinates you can write as fractions. Find ten, and the theorem stays silent on an eleventh.",
+    "voice": [
+      "Faltings proved there are only finitely many. How do you know when you’ve found the last one?"
+    ],
+    "shortVoice": [
+      "Only finitely many points. How do you know when you’ve found the last one?"
+    ]
+  },
+  "party": {
+    "label": "26 Apr – 1 May · Ramsey numbers",
+    "display": "",
+    "title": "Try this on a napkin",
+    "body": "Six guests. Draw a red line between friends, blue between strangers. Somewhere you’ll find a triangle all one colour. Ma, Shen and Xie studied what happens when you have more colours. How big a dinner party do you need then?",
+    "caption": "Six people. Red for friends, blue for strangers. There is always a triangle of one colour.",
+    "readingTitle": "Borrow a napkin",
+    "readingText": "Seat six people round a table. Draw a red line between friends and a blue one between strangers. Somewhere on the napkin you’ll find a triangle all one colour. With more colours, how many guests would it take to force one?",
+    "voice": [
+      "Six dinner guests. Red for friends, blue for strangers. You’ll always get a triangle in a single colour.",
+      "Keep the napkin. We’ll need those dots."
+    ]
+  },
+  "unit-distance": {
+    "question": "Can you add one more?",
+    "label": "20 May · A problem in the plane",
+    "display": "Unit Distance",
+    "title": "Join two dots if they’re one unit apart.",
+    "body": "Start with a square of side one. Its four sides count, but both diagonals are too long. Slide the top edge sideways. Keep all four sides the same length.",
+    "readingTitle": "One unit apart? Draw a line.",
+    "readingText": "Begin with a square whose sides all measure one. Four edges qualify, while both diagonals stretch too far. Now nudge the top edge sideways, keeping every side the same length.",
+    "voice": [
+      "Four dots in a square. Join any two that are one unit apart.",
+      "Now keep adding dots. How fast can the count grow? In nineteen forty-six, Paul Erdős made a prediction.",
+      "Eighty years later, on May twentieth, OpenAI announced a counterexample. More lines than Erdős had allowed for."
+    ]
+  },
+  "unit-reveal": {
+    "label": "1946–2026 · A counterexample to Erdős",
+    "display": "",
+    "title": "Just luck?",
+    "body": "Tilt the square and a diagonal counts too. Four dots, five lines.\nIn 1946 Erdős predicted a limit on how fast that count could grow. Eighty years later, an OpenAI model used number theory to build whole families of arrangements that beat his prediction. The maximum is still unknown.",
+    "readingTitle": "Just a lucky tilt?",
+    "readingText": "At just the right tilt, one diagonal shrinks to length one. Four dots, five lines.\nIn 1946, Erdős predicted how fast the maximum number of such lines could grow as you added dots. Eighty years later, an OpenAI model used number theory to build families of arrangements that beat his prediction. The true rate of growth is still unknown.",
+    "shortReadingText": "Tilt the square and a diagonal fits. Four dots, five lines.\nEighty years after Erdős proposed a limit on how fast that count could grow, an OpenAI model used number theory to beat it. The true maximum remains unknown.",
+    "voice": [
+      "That little square shows you what counts as a line. To beat the prediction took a whole family of bigger and bigger diagrams. We still don’t know the true limit."
+    ],
+    "shortVoice": [
+      "Four dots show how the counting works. The counterexample took a whole family of larger and larger diagrams."
+    ]
+  },
+  "other-desk": {
+    "label": "21–25 May · Two collections",
+    "display": "",
+    "title": "Nine proofs out of how many?",
+    "body": "A separate search produced proofs for nine of 353 Erdős problems and 44 of 492 conjectures about sequences. On a shelf of finished proofs there’s no trace of the blank pages.",
+    "caption": "A search found nine proofs in 353 Erdős problems. Show just the proofs and 344 attempts disappear.",
+    "readingTitle": "Out of how many?",
+    "readingText": "A separate search found proofs for nine of 353 Erdős problems and 44 of 492 conjectures about sequences. Gather only the proofs and the blank sheets disappear.",
+    "voice": [
+      "Nine proofs on the table. Three hundred and forty-four other attempts out of sight."
+    ]
+  },
+  "product": {
+    "label": "27 May · The real sum-product conjecture",
+    "display": "",
+    "title": "One week later",
+    "body": "Take a set of numbers. Make a list of all the sums and another of all the products. How short can you keep both lists? News of the dots sent Bloom and his colleagues back to the real sum–product conjecture. They found a counterexample too, with almost all the ideas coming from people.",
+    "caption": "Take the same numbers in pairs. Can both the sums and the products give very few distinct answers? The dots brought Bloom and colleagues back to this question. They too found a counterexample.",
+    "shortCaption": "Take a set of numbers in pairs. Can both the sums and the products give very few answers? Bloom and colleagues found a counterexample too.",
+    "readingTitle": "Seven days later",
+    "readingText": "Take a set of numbers. List all the different sums you can make from pairs, then all the different products. How short can you keep both lists? May’s dots sent Bloom and his colleagues back to the real sum–product conjecture. They found a counterexample too, with almost all the ideas coming from people.",
+    "shortReadingText": "Take numbers in pairs. How few different sums and products can you get away with at once? News of the dots sent Bloom and colleagues back to the sum–product conjecture. They found a counterexample too.",
+    "voice": [
+      "Bloom and his colleagues took up an old problem. This time, almost all the ideas came from people."
+    ],
+    "shortVoice": [
+      "The news about the dots sent Bloom and his colleagues back to an old problem."
+    ]
+  },
+  "test-two": {
+    "label": "10 Jun · First Proof, round two",
+    "display": "",
+    "title": "Nobody got number four",
+    "body": "In June, First Proof set ten more problems. Between them, four systems solved seven. Not a single solution to problem four passed. On five, a grader found an argument they hadn’t thought of.",
+    "caption": "Four systems between them solved seven of ten problems. On problem five, one solution surprised the examiners.",
+    "readingText": "First Proof set ten more problems in June. Four systems between them solved seven. Nobody got number four. On number five, one solution caught even the examiners off guard.",
+    "voice": [
+      "On problem five, one solution surprised even the examiners."
+    ]
+  },
+  "jacobian": {
+    "label": "20–21 Jul · Three dimensions",
+    "display": "Jacobian conjecture",
+    "title": "Which way back?",
+    "body": "You can undo every little step. But if two routes bring you to the same place, can you recover your starting point from the destination alone? A July manuscript reported a counterexample in three dimensions.",
+    "caption": "Two routes lead to the same place. Can the destination tell you where you started? A preprint claims a counterexample in three dimensions.",
+    "readingText": "Suppose you can reverse every little step of a map. If two starting points reach the same spot, can the destination tell you which way to go back? A preprint reports a counterexample to the Jacobian conjecture in three dimensions.",
+    "voice": [
+      "Two paths can lead to the same place. Which one takes you back?"
+    ]
+  },
+  "perfect": {
+    "label": "July · Back at the IMO",
+    "display": "",
+    "title": "Out of marks",
+    "body": "Last year, 35 points put you over the gold threshold. This July, Huawei and Xiaohongshu each reported a score of 42. There are only 42 points on the paper.",
+    "readingText": "A year earlier, 35 cleared the gold threshold. Now Huawei and Xiaohongshu each reported 42. There are only 42 marks on the paper.",
+    "voice": [
+      "Thirty-five points were good for gold last year. This year, forty-two. That’s as far as this particular scale goes."
+    ]
+  },
+  "philadelphia": {
+    "label": "23 Jul · Philadelphia",
+    "display": "",
+    "title": "She read it in a magazine",
+    "body": "Hong Wang was in high school when she read that Terence Tao had won a Fields Medal. On July 23 in Philadelphia, four names were read out.\nHong Wang, Yu Deng, John Pardon and Jacob Tsimerman.",
+    "readingTitle": "She read his name in a magazine",
+    "readingText": "Hong Wang was still at school when she read that Terence Tao had won a Fields Medal. On 23 July in Philadelphia, four names were read aloud.\nHong Wang, Yu Deng, John Pardon and Jacob Tsimerman.",
+    "voice": [
+      "Hong Wang was in high school when she read in a magazine that Terence Tao had won a Fields Medal.",
+      "July the twenty-third. Philadelphia. Time to read out four more names."
+    ],
+    "shortVoice": [
+      "In high school Hong Wang read that Terence Tao had won a Fields Medal.",
+      "July the twenty-third. Philadelphia."
+    ]
+  },
+  "honors": {
+    "label": "23 Jul · Fields Medals",
+    "display": "",
+    "title": "He’d tried the dots too",
+    "body": "Jacob Tsimerman had looked for a counterexample to the unit distance conjecture himself. In May he became one of nine mathematicians to check the machine’s proof. Fellow medallist John Pardon studies curves and knots, among other things.",
+    "readingTitle": "He had hunted for May’s dots too",
+    "readingText": "Jacob Tsimerman had once searched for a counterexample to the unit-distance conjecture himself. When a machine produced one in May, he became one of nine mathematicians who checked the proof. Fellow medallist John Pardon works on curves and knots, among other things.",
+    "voice": [
+      "Jacob Tsimerman had tried to beat the prediction about the dots. He hadn’t managed it. In May he was one of nine mathematicians who checked the argument that did."
+    ]
+  },
+  "more-awards": {
+    "label": "23 Jul · In the same hall",
+    "display": "",
+    "title": "Four more names that day",
+    "body": "Abacus Medal · Shayan Oveis Gharan／Gauss Prize · Yurii Nesterov／Chern Medal · Graeme Segal／Leelavati Prize · Hannah Fry",
+    "voice": [
+      "There were four more awards that day, for work ranging from algorithms to the way we talk about mathematics in public."
+    ]
+  },
+  "kinetic": {
+    "shortLabel": "23 Jul · Fields Medal · Hong Wang",
+    "label": "23 Jul · Fields Medals · Hong Wang and Yu Deng",
+    "display": "",
+    "title": "The Kakeya conjecture in 3D",
+    "body": "A unit needle has to fit in every direction. You can move it somewhere new each time. Could all those needles fit into a set of dimension less than three? Hong Wang and Joshua Zahl proved that in three-dimensional space, they can’t. Yu Deng and his colleagues derived an equation for a gas from collisions between its particles.",
+    "caption": "A unit needle must fit in every direction, though its position can change. Wang and Zahl proved that in three dimensions such a set must have dimension three. Deng and colleagues derived the equation of motion of a gas from particle collisions.",
+    "shortCaption": "A unit needle in every direction. Wang and Zahl proved that in three dimensions the set needs all three.",
+    "readingText": "Fit a needle of length one into a set in three-dimensional space. It must fit in every direction, though you can move it each time. Wang and Zahl proved the set itself must have dimension three. Deng and his collaborators derived an equation for a gas from collisions between its particles.",
+    "shortReadingText": "A needle one unit long must fit in every direction. You can move it each time. Hong Wang and Joshua Zahl proved that in three dimensions, the set of all those needles still needs all three.",
+    "voice": [
+      "The needle can move house as often as it likes. All that matters is that it fits somewhere in every direction. Hong Wang and Joshua Zahl proved that in three dimensions, even the tightest arrangement still needs all three."
+    ],
+    "shortVoice": [
+      "A needle has to fit in every direction. Wang and Zahl proved that in three dimensions, it needs all three."
+    ]
+  },
+  "volume": {
+    "label": "1 Aug · Sphere packing",
+    "display": "",
+    "title": "How much space goes to waste?",
+    "body": "In May we counted the neighbours touching one sphere. Now fill the whole box. What fraction can the spheres occupy? The first four papers in an August collection also covered codes, groups and rigidity.",
+    "caption": "In May we counted how many neighbours can touch one ball. Now pack equal balls as tightly as possible. What fraction of space can they fill?",
+    "readingTitle": "How tightly can spheres pack?",
+    "readingText": "In May we counted neighbours round one sphere. Now fill space with equal spheres as tightly as possible, and ask what fraction they claim.",
+    "voice": [
+      "Last May we counted neighbours. Now measure the gaps."
+    ]
+  },
+  "volume-two": {
+    "label": "1 Aug · Lattice points and volume",
+    "display": "",
+    "title": "Just one lattice point inside.",
+    "body": "Draw a convex polygon on graph paper, with a dot at every vertex. It may enclose just one lattice point, right at its centre of mass. How much area can you get? In higher dimensions this becomes a question about volume.",
+    "caption": "Draw a convex polygon on a lattice. All its vertices are lattice points. The only lattice point inside is its centre of mass. How large can its area be?",
+    "readingTitle": "One dot inside, dead centre",
+    "readingText": "Put a convex polygon’s corners on grid points, enclosing just one grid point at its centre of mass. How large can the area get?",
+    "voice": [
+      "Just one lattice point inside, right at the centre of mass."
+    ]
+  },
+  "volume-three": {
+    "label": "1–7 Aug · Multicolour Ramsey numbers",
+    "display": "",
+    "title": "We’ll need a bigger table",
+    "body": "Remember the triangle on the napkin? With two colours, six guests are enough. Add a third colour and you can draw all fifteen lines without a single matching triangle. The last two projects returned to questions in graph theory.",
+    "caption": "Join six guests in pairs. Red and blue force a triangle of one colour. A third colour lets six guests escape. How many guests would force one now?",
+    "readingTitle": "Fetch more chairs",
+    "readingText": "Join every pair of six dinner guests. Two colours force a triangle all one colour. With a third pen you can draw all fifteen lines without one. How many guests would force your hand now?",
+    "voice": [
+      "With a third colour on the napkin, six guests are no longer enough."
+    ]
+  },
+  "critical": {
+    "label": "13 Aug · The zeta function",
+    "display": "",
+    "title": "The line behind all that mail",
+    "body": "Plot the places where the zeta function vanishes. The Riemann hypothesis says every nontrivial zero lies on the line with real part 1/2. In August, Alpöge and Furman reported that at least two thirds were on the line and were simple zeros.",
+    "caption": "Mark where the zeta function vanishes. Riemann predicted that every nontrivial zero has real part 1/2. Alpöge and Furman report that at least two thirds are simple zeros on that line.",
+    "readingTitle": "The line behind that inbox",
+    "readingText": "Mark where the zeta function falls to zero. Riemann conjectured that every nontrivial zero lies on the line at real part 1/2. Alpöge and Furman report that at least two-thirds are simple zeros right on that line.",
+    "voice": [
+      "Remember the blogger’s inbox? Every one of those proofs was trying to put all these dots on one line. In August, Levent Alpöge and Furman reported they could account for at least two thirds."
+    ],
+    "shortVoice": [
+      "Remember all that mail? Riemann’s prediction puts every one of these dots on a single line. In August came word of at least two thirds."
+    ]
+  },
+  "lattice": {
+    "label": "28 Aug – 4 Sep · Percolation and Fermat",
+    "display": "",
+    "title": "Fermat again?",
+    "body": "Andrew Wiles settled Fermat’s Last Theorem more than thirty years ago. The news in September was that a computer could check an entire proof, step by step. Imagine having to fill in every single “it follows immediately.”",
+    "caption": "Wiles proved the theorem decades ago. Now a computer can check the steps.",
+    "readingTitle": "Fermat, step by step",
+    "readingText": "Andrew Wiles settled Fermat’s Last Theorem more than thirty years ago. Now a computer can check an entire proof. Think of having to fill in every ‘it follows immediately’.",
+    "voice": [
+      "This time, even the obvious steps had to pass a computer check."
+    ]
+  },
+  "pressure": {
+    "label": "7–8 Sep · Fluids",
+    "display": "",
+    "title": "Who’s stirring?",
+    "body": "One word kept coming up in the September papers on fluid flow. Forced. A spoon that keeps stirring and a spoon you’ve just taken out leave you with different equations. Keep an eye on that word.",
+    "readingTitle": "Who is stirring?",
+    "readingText": "One word kept turning up in September’s papers on fluid flow. Forced. Stir a glass of water and lift the spoon out. Now keep stirring. The equations for the two cases differ by a term. Hold on to that word.",
+    "voice": [
+      "One word kept turning up in papers on fluid flow that September. Forced. Think of a spoon in a glass of water. Is somebody still stirring?"
+    ]
+  },
+  "current": {
+    "label": "8 Sep · Millennium problem · Starting from rest",
+    "display": "Navier–Stokes",
+    "title": "The water starts perfectly still",
+    "body": "Could its speed grow without bound in finite time? On September 8, OpenAI released a solution in which it does. A smooth external force keeps acting on the fluid. The Clay Millennium Problem explicitly allows that kind of counterexample.",
+    "readingTitle": "Not a ripple at the start",
+    "readingText": "Start with a fluid at rest. Can its speed grow without bound in finite time? OpenAI released a construction in which the authors say it does. A smooth external force keeps acting on the fluid. The Clay problem explicitly allows a counterexample of this kind.",
+    "shortReadingText": "The fluid starts at rest. A smooth external force keeps pushing. OpenAI reports that the speed can grow without bound in finite time. The Clay problem allows that kind of force.",
+    "voice": [
+      "September the eighth. OpenAI released a solution to the three-dimensional Navier–Stokes equations. The fluid starts at rest. A smooth force keeps pushing. In a finite time the speed grows beyond all bounds.",
+      "Does that count? The Clay Institute’s wording allows it."
+    ],
+    "shortVoice": [
+      "In September the water starts at rest. A smooth force keeps pushing. Speed grows without bound in finite time."
+    ]
+  },
+  "century": {
+    "label": "15–21 Sep · Serre at 100 and Chair44",
+    "display": "",
+    "title": "Tiles that won’t repeat",
+    "body": "Slide an ordinary tiled floor over by one tile and the pattern matches up again. In September came Chair44. It can fill three-dimensional space, but no matter how you arrange the pieces, no shift brings the whole pattern back into register.",
+    "caption": "Chair44 tiles three-dimensional space. However you tile it, no nonzero shift brings the entire pattern back onto itself.",
+    "readingTitle": "Never repeats",
+    "readingText": "Chair44 fills three-dimensional space without gaps. However you arrange the pieces, no nonzero shift brings the whole tiling back into register.",
+    "voice": [
+      "Slide the whole pattern any distance. It never lines up."
+    ]
+  },
+  "routes": {
+    "label": "Early October · Algorithms",
+    "display": "",
+    "title": "Directions to everywhere",
+    "body": "What’s the shortest way home? Work that out from every junction. Now let home be any junction on the map. In early October Anthropic released work on this all-pairs shortest paths problem.",
+    "caption": "Your map finds the shortest way home. Now make every junction a starting point and every junction a destination.",
+    "readingTitle": "From everywhere to everywhere",
+    "readingText": "A map finds your quickest route to one destination. Anthropic announced work on finding the shortest path between every pair of junctions at once.",
+    "voice": [
+      "Every junction gets a turn as the start and as the finish."
+    ]
+  },
+  "papers": {
+    "label": "6 Oct · OpenAI’s first list",
+    "display": "",
+    "title": "A little light reading",
+    "body": "On October 6, OpenAI released 722 mathematics manuscripts in 372 groups. It takes a few seconds to scroll through the list. Somebody still has to check the proofs.",
+    "readingText": "OpenAI released 722 mathematics manuscripts sorted into 372 groups. Scrolling to the bottom takes a few seconds. Checking the proofs is another matter.",
+    "voice": [
+      "On October the sixth, OpenAI put out a little light reading.",
+      "Seven hundred and twenty-two papers."
+    ]
+  },
+  "unit-again": {
+    "label": "6 Oct · Groups 158 and 167",
+    "display": "Coloring the plane",
+    "title": "Get the ruler out again",
+    "body": "Colour the whole plane. Put the ruler anywhere. Its ends, one unit apart, must always land on different colours. Group 158 says five colours won’t do. Group 167 tightened the upper bound on the number of lines we were counting in May.",
+    "readingTitle": "Out comes May’s ruler",
+    "readingText": "Colour every point of the plane so that wherever you lay a unit ruler, its ends land on different colours. Group 158 claims five colours won’t do. Group 167 reports a tighter upper bound on the number of lines we counted in May.",
+    "shortReadingText": "Paint the plane so points one unit apart never share a colour. Group 158 claims five colours cannot suffice, and Group 167 reports a tighter upper bound on May’s count.",
+    "voice": [
+      "Turn to group one fifty-eight. In May, if the ruler’s ends landed on two dots, we drew a line. Now they have to land on different colours. Can you colour the whole page with five pencils?"
+    ],
+    "shortVoice": [
+      "The dots we joined in May now have to be different colours."
+    ]
+  },
+  "names": {
+    "label": "6 Oct · The same release",
+    "display": "",
+    "title": "Mind the “quasi”",
+    "body": "Group 004 tackled Hilbert’s tenth problem over the rationals. Next door, group 003 announced a quasi-Riemann hypothesis. Its zero-free region starts to the right of 7/8. Remember where we put the line in August? At 1/2.",
+    "shortCaption": "Group 003 · Quasi-Riemann. The paper excludes zeros to the right of 7/8. The centre line is at 1/2.",
+    "readingText": "Group 004 took on Hilbert’s tenth problem over the rationals. Next door, group 003 announced a quasi-Riemann hypothesis. The authors report a region free of zeros of Dirichlet L-functions to the right of 7/8. Remember August’s line? All the way back at 1/2.",
+    "shortReadingText": "Group 003 reports a region free of zeros to the right of 7/8. Remember where August’s line stood? At 1/2.",
+    "voice": [
+      "Group three. The quasi-Riemann hypothesis. That little word “quasi” is easy to miss. On the page it takes up this much room."
+    ],
+    "shortVoice": [
+      "The quasi-Riemann hypothesis. Look how much room the word “quasi” leaves."
+    ]
+  },
+  "numbers": {
+    "label": "6 Oct · A pencil",
+    "display": "",
+    "title": "22/7 is close to π",
+    "body": "355/113 is much closer. A bigger denominator gives you more fractions to choose from. Group 017 asked how small the error can get for the price you pay in the denominator.",
+    "readingTitle": "22/7 almost passes for π",
+    "readingText": "355/113 comes far closer. Allow bigger denominators and you get more fractions to choose from. Group 017 asked how small an error you can buy for the price you pay below the line.",
+    "voice": [
+      "Twenty-two sevenths gets you close to pi. Three hundred and fifty-five over a hundred and thirteen gets you much closer. Notice what happened to the denominator."
+    ]
+  },
+  "needle-again": {
+    "label": "6 Oct · July’s needle",
+    "display": "",
+    "title": "Can the needle save a dimension?",
+    "body": "Hong Wang and Joshua Zahl’s needles needed all three dimensions. Give them a fourth to move around in. Could you still squeeze them into three? Group 074 says you need all four.",
+    "readingTitle": "Can an extra dimension save room?",
+    "readingText": "In three dimensions, Wang and Zahl’s needles needed all three. Give the needles a fourth dimension to move in. Could they still get by on three? Group 074 says they need all four.",
+    "voice": [
+      "Give the needle one extra dimension to move in. Can it get by on three now?"
+    ]
+  },
+  "dots": {
+    "label": "6 Oct · A regular pentagon",
+    "display": "",
+    "title": "Five dots. Ten lines. Two lengths.",
+    "body": "Join every pair of corners of a regular pentagon. The sides match, and so do the diagonals. With more dots, how few distinct lengths can you get away with? This time we’re counting marks on the ruler.",
+    "readingTitle": "Five dots, ten lines, two lengths",
+    "readingText": "Join every pair of corners of a regular pentagon. The five sides match, and so do the five diagonals. Add more dots. How few distinct lengths can you get away with? This time we’re counting notches on the ruler.",
+    "voice": [
+      "Five equal sides. Five equal diagonals. Ten lines, and you’ve only used two marks on the ruler."
+    ]
+  },
+  "board": {
+    "label": "6 Oct · A board game",
+    "display": "",
+    "title": "Can you block the snake?",
+    "body": "Take turns claiming squares. The first player wants to build a particular snake shape. The second tries to block it. Group 187 gives the first player a strategy that takes at most 21 moves.",
+    "readingTitle": "One builds a snake, the other blocks",
+    "readingText": "Two players take turns claiming squares, one aiming to build a chosen snake shape, the other trying to cut it off. Group 187 reports a strategy for the first player in at most 21 moves.",
+    "voice": [
+      "One player makes a snake. The other blocks it. Group one eighty-seven puts a deadline on the snake. Twenty-one moves."
+    ]
+  },
+  "gas": {
+    "label": "6 Oct · A cloud of gas",
+    "display": "",
+    "title": "Which particle hit which?",
+    "body": "You could keep track of two colliding balls. For a roomful of gas, you’d rather know how many particles are moving each way. Yu Deng and his collaborators studied how that distribution evolves from all those individual collisions.",
+    "readingTitle": "Which particle struck which?",
+    "readingText": "Follow two colliding balls and you can trace every rebound. In a roomful of gas, you ask instead how many particles are moving each way. Yu Deng and his collaborators studied how that distribution evolves out of countless individual collisions.",
+    "voice": [
+      "You can follow two balls through a collision. Try a roomful of gas. Yu Deng and his collaborators worked from individual collisions to an equation for the gas as a whole."
+    ]
+  },
+  "half-plane": {
+    "label": "6 Oct · A string of zeros",
+    "display": "",
+    "title": "Move the boundary west",
+    "body": "Group 003 reports a region free of zeros of Dirichlet L-functions, to the right of 7/8. Now imagine pushing that boundary all the way to 1/2 and keeping the entire region empty. That’s the distance still to go.",
+    "readingTitle": "Push the 7/8 line west",
+    "readingText": "Group 003 reports a region free of zeros of Dirichlet L-functions to the right of 7/8. Imagine sliding that vertical boundary west to 1/2 and keeping everything to its right empty. That strip is how far there is still to go.",
+    "voice": [
+      "It’s a short trip from seven eighths to a half on paper. You have to take the entire line with you, and leave no zeros behind."
+    ]
+  },
+  "title-roll": {
+    "label": "6 Oct · First list · 372 groups",
+    "display": "",
+    "title": "The first day’s list",
+    "body": "722 manuscripts on the day of release. Watch the three titles in group 032.",
+    "readingTitle": "722 manuscripts in one day",
+    "readingText": "Among all those titles on release day, watch the three in group 032.",
+    "voice": []
+  },
+  "withdrawn": {
+    "label": "7 Oct · Group 032",
+    "display": "",
+    "title": "One sign. Three withdrawals.",
+    "body": "In group 032 two terms were meant to cancel. A sign error made them add up instead. Two other papers relied on the same construction. All three were withdrawn the next day.",
+    "readingTitle": "One sign the wrong way",
+    "readingText": "In group 032, two terms were meant to cancel. A slip of a sign made them add up instead. Two other papers relied on the same construction. The next day all three were withdrawn.",
+    "voice": [
+      "The next day two terms that were meant to cancel turned out to add up. A sign was wrong. Two other papers used the same argument. All three came down."
+    ],
+    "shortVoice": [
+      "One wrong sign. Two terms failed to cancel. Two other papers depended on that step. All three came down."
+    ]
+  },
+  "closed": {
+    "label": "Back to 6 Oct · Erdős Problems",
+    "display": "",
+    "title": "Thomas Bloom closed the comments",
+    "body": "The Erdős Problems website also stopped taking new solution claims. Bloom worried that in the rush to be first to announce a solution, people would stop taking the time to explain how they’d found it.",
+    "caption": "Everyone wants to be first. Who will explain how they solved it?",
+    "readingText": "On 6 October the Erdős Problems website stopped taking new comments and solution claims. Thomas Bloom worried that in the rush to be first, nobody would stop to write down how they’d found the answer.",
+    "voice": [
+      "If everyone races to answer, who explains how?"
+    ]
+  },
+  "penalty": {
+    "captionTitle": "Wrong answers cost points",
+    "label": "14 Oct · First Proof, round three",
+    "display": "",
+    "title": "A reason to leave a blank",
+    "body": "In round three of First Proof, wrong answers cost points. The strongest system solved nine problems. It took the combined work of five systems to cover all ten. The graders scored the writing and references separately.",
+    "caption": "A blank scores zero. The best system solved nine of ten. Five sets of answers covered all ten.",
+    "readingTitle": "Wrong answers now lose marks",
+    "readingText": "In the third round of First Proof a blank still scored zero. A wrong answer cost marks. The best system solved nine of ten problems. It took five sets of answers to cover all ten.",
+    "voice": [
+      "The best system got nine out of ten right."
+    ]
+  },
+  "collatz": {
+    "label": "October · Collatz",
+    "display": "",
+    "title": "Eight steps from six",
+    "body": "Halve an even number. Triple an odd one and add one. Try it. 6, 3, 10, 5, 16, 8, 4, 2, 1. A new result counts a share of starting points that get there quickly. Collatz asks whether every positive integer gets there at all.",
+    "caption": "Halve an even number. Triple an odd one and add 1. From 6 we get 3, 10, 5, 16, 8, 4, 2, 1. Does every positive integer reach 1?",
+    "readingTitle": "Eight steps from six to one",
+    "readingText": "Halve an even number. Triple an odd one and add 1. Start at 6 and you get 3, 10, 5, 16, 8, 4, 2, 1. New estimates tell us something about the proportion of starting numbers that get there quickly. Does every positive integer get there at all?",
+    "voice": [
+      "Eight steps from six. Can every starting number get there?"
+    ]
+  },
+  "kakeya": {
+    "label": "26 Oct · Group 079 · Local smoothing",
+    "display": "",
+    "title": "The Kakeya conjecture in all dimensions",
+    "body": "Hong Wang and Joshua Zahl proved the three-dimensional case. On October 26 an OpenAI manuscript on waves claimed a proof in every higher dimension.／A set containing a unit segment in every direction must have the full dimension of the surrounding space.",
+    "caption": "Remember Hong Wang’s needle in July? Wang and Zahl proved the 3D case. A manuscript on waves now claims a proof in every higher dimension.",
+    "readingText": "Remember the needle from July? Hong Wang and Joshua Zahl proved that in three dimensions, a set that holds a unit needle in every direction needs all three.\nWhat if we give it four dimensions? Five? A hundred?\nOn October 26, an OpenAI manuscript on wave propagation claimed a proof for all of them. In a hundred dimensions, the needles would need all hundred.",
+    "shortReadingText": "Remember Hong Wang’s needle? Wang and Zahl proved that it needs all three dimensions in 3D. An October manuscript claims the same in every dimension. Give it a hundred, and it still needs all hundred.",
+    "voice": [
+      "Remember Hong Wang’s needle in July? This paper claims a proof of the Kakeya conjecture in every dimension."
+    ],
+    "shortVoice": [
+      "Hong Wang’s needle is back. This paper claims the result in every dimension."
+    ]
+  },
+  "october": {
+    "label": "26 Oct – 4 Nov · Additions",
+    "display": "",
+    "title": "Who translates a bookshelf?",
+    "body": "For software to check a proof, every definition and every borrowed lemma has to be within reach. Axiom announced formalisation work on the classification of finite simple groups and the Stacks Project. Either one fills a bookshelf.",
+    "caption": "Axiom is working through the classification of finite simple groups and the Stacks Project, reference by reference.",
+    "readingTitle": "How to translate a bookshelf",
+    "readingText": "Axiom announced work on turning the classification of finite simple groups and the Stacks Project into forms a computer can check. Every borrowed lemma sends you back to another page.",
+    "voice": [
+      "Follow the footnotes and one page turns into a whole shelf."
+    ]
+  },
+  "shorter": {
+    "label": "5 Nov · Landau–Siegel zeros",
+    "display": "",
+    "title": "Down to three pages",
+    "body": "A long October argument about Landau–Siegel zeros passed from one mathematician to another. Each rewrite stripped away a little more. On November 5, Barreto got the argument down to three pages.",
+    "caption": "After several rewrites, Barreto could explain the October argument about Landau–Siegel zeros in three pages.",
+    "readingTitle": "Rewritten down to three pages",
+    "readingText": "Mathematicians kept rewriting October’s argument about Landau–Siegel zeros to see which step did the work. On 5 November Barreto brought it down to three pages.",
+    "voice": [
+      "Barreto cut the whole argument down to three pages."
+    ]
+  },
+  "denominator": {
+    "label": "Back to 29 Oct · OpenConjecture",
+    "display": "",
+    "title": "Sixty per cent had an answer",
+    "body": "Jenne and colleagues sampled 200 conjectures on OpenConjecture. About six in ten had attracted a proposed solution. How many were right? The experts were still reading.",
+    "caption": "Of 200 conjectures drawn at random, about 60% got a proposed solution. How many are right? Review is still under way.",
+    "readingTitle": "Six in ten had a proposed solution",
+    "readingText": "Jenne and colleagues took a random sample of 200 conjectures on OpenConjecture. About 60% had attracted a proposed solution. How many held up? The specialists were still reading.",
+    "voice": [
+      "Six in ten got an answer. How many were right? The jury’s still out."
+    ]
+  },
+  "unforced": {
+    "label": "20 Nov · Back to September",
+    "display": "",
+    "title": "This time, let go",
+    "body": "In September the fluid started at rest and a force kept pushing. On November 20, Alpöge and Buckmaster announced a different construction. The fluid is already moving at the start. With no further push, the speed still grows without bound in finite time.",
+    "caption": "In September the fluid started at rest and a force kept pushing it. Now it starts in motion. The authors report that even with no further force, the speed can grow without bound in finite time.",
+    "readingTitle": "Set it moving, then let go",
+    "readingText": "In September the fluid began at rest, with a force that kept pushing. In November, Alpöge and Buckmaster start with the fluid already moving. They report that even without an external force, the speed can grow without bound in finite time.",
+    "voice": [
+      "In November, the water starts in motion. No one pushes. Its speed still grows without bound in finite time."
+    ]
+  },
+  "inbox-return": {
+    "label": "Replay · 19 Feb 2025 · Analysis Enthusiast",
+    "display": "",
+    "title": "Please stop sending me DeepSeek proofs of the Riemann hypothesis",
+    "body": "One year and nine months later.",
+    "voice": []
+  },
+  "riemann": {
+    "label": "20 Nov · The Riemann hypothesis",
+    "display": "Riemann hypothesis",
+    "title": "Every last zero on the 1/2 line?",
+    "body": "In August the result was at least two thirds. On November 20, Levent Alpöge announced that he believed he and Claude had a proof covering every nontrivial zero. Riemann had posed the question 167 years earlier.",
+    "readingTitle": "Every nontrivial zero on the line at 1/2?",
+    "readingText": "In August, at least two thirds. On 20 November, Levent Alpöge announced that he believed he and Claude had found a proof covering every nontrivial zero of the zeta function. Riemann had posed the question 167 years earlier.",
+    "voice": [
+      "That same day, Levent Alpöge made a second announcement. He believed that he and Claude had found a proof of the Riemann hypothesis.",
+      "A hundred and sixty-seven years.",
+      "James Maynard put the odds at ninety-eight per cent. Yu Deng was reserving judgment. He wanted to see a shorter proof. This one ran to a quarter of a million pages."
+    ],
+    "shortVoice": [
+      "That same day Levent Alpöge said he believed he and Claude had proved the Riemann hypothesis.",
+      "A hundred and sixty-seven years.",
+      "James Maynard put the odds at ninety-eight per cent. Yu Deng wanted to wait for a shorter proof. This one ran to a quarter of a million pages."
+    ]
+  },
+  "why": {
+    "shortLabel": "November · Counting primes",
+    "label": "27 Nov · Independent checks",
+    "display": "",
+    "title": "What’s a zero got to do with a prime?",
+    "body": "There are 25 primes up to 100. How many up to a hundred million? We can estimate the count. A zero far from the centre line could make the error much larger. That’s why a single stray zero matters. The verified Lean files ran to 17,374,215 lines, blanks included.",
+    "caption": "There are 25 primes up to 100. How far off might our estimate be at a hundred million? That depends on where the zeros lie. The independent check covered 17,374,215 lines of Lean, including blank lines.",
+    "shortCaption": "There are 25 primes up to 100. How far off will our estimate be at a hundred million? That depends on the zeros.",
+    "readingTitle": "What a zero has to do with the primes",
+    "readingText": "There are 25 primes up to 100. How far off might our estimate be at a hundred million? A zero far from the centre line could make the error much larger. The Lean files in the independent check ran to 17,374,215 lines, blanks included.",
+    "shortReadingText": "There are 25 primes up to 100. How far off might our estimate be at a hundred million? A single zero far from the centre line could make the error much larger.",
+    "voice": [
+      "How far off could a count of primes be? The answer depends on where the zeros lie."
+    ]
+  },
+  "small-rh": {
+    "label": "From 25 Nov · Dirichlet L-functions",
+    "display": "",
+    "title": "What if we sort the primes first?",
+    "body": "Group primes by the remainder they leave after division. Estimating each group brings in Dirichlet L-functions. Their version of the Riemann hypothesis went in for checking too. Luke Sernau later supplied two shorter proofs.",
+    "caption": "An odd prime leaves remainder 1 or 3 on division by 4. Counting primes in each class leads to Dirichlet L-functions. Do their nontrivial zeros also lie on that line?",
+    "readingTitle": "Sort the primes by remainder",
+    "readingText": "Divide an odd prime by 4. The remainder is 1 or 3. Counting the primes in each pile leads to Dirichlet L-functions. Their version of the Riemann hypothesis went in for checking too. Luke Sernau later supplied two shorter proofs.",
+    "voice": [
+      "Sort the primes by remainder and that line comes back."
+    ]
+  },
+  "tensor": {
+    "label": "24 Nov · OpenAI group 379",
+    "display": "Euclidean tensor geometry",
+    "title": "Two products, one pattern",
+    "body": "Before carrying, two terms contribute to the tens in 23 × 14. The top left entry of a matrix product can use exactly the same two terms.\nThe November papers used tensor geometry to study both kinds of multiplication. Their separation claim concerns VP and VNP in algebraic computation. P versus NP remains open.",
+    "readingTitle": "Two ways to multiply, one skeleton",
+    "readingText": "Before you carry, the tens column of 23 × 14 gets 8 + 3. The top left entry of a matrix product can use the very same pair of products.\nNovember’s papers used tensor geometry to study both kinds of multiplication. The authors claim that VP and VNP are distinct in algebraic computation. P versus NP remains open.",
+    "shortReadingText": "Before carrying, the tens column of 23 × 14 gets 8 + 3. The same two products can turn up in the top left entry of a matrix product.\nGroup 379 claims that VP and VNP are distinct in algebraic computation. P versus NP remains open.",
+    "voice": [
+      "Two familiar-looking names appeared in these papers. It’s worth taking a second to pronounce the V in each of them."
+    ],
+    "shortVoice": []
+  },
+  "polytope": {
+    "label": "24 Nov · Linear programming",
+    "display": "",
+    "title": "Stay on the edges",
+    "body": "To get from one corner of a polytope to another, even the shortest route along the edges can be extraordinarily long. Another paper asked how efficiently you could find the optimum without taking that walk.",
+    "caption": "From one vertex to the optimum, even the shortest route along edges can be long. Could a different algorithm take a shortcut?",
+    "readingTitle": "Only allowed along the edges",
+    "readingText": "To get from one corner of a polytope to the best one, even the shortest path along the edges can be extraordinarily long. One manuscript builds such a shape. Another asks whether an algorithm could take a shortcut.",
+    "voice": [
+      "Must we take the long way round to find the best answer?"
+    ]
+  },
+  "fourth": {
+    "label": "1 Dec · First Proof",
+    "display": "",
+    "title": "Ten more questions wanted",
+    "body": "First Proof put out a call for its fourth round. Solutions were in plentiful supply. What the organisers needed now were good questions.",
+    "caption": "First Proof put out a call for problems for round four.",
+    "readingTitle": "Ten good questions wanted",
+    "readingText": "With answers piling up, the organisers of First Proof put out a call for ten new problems for round four.",
+    "voice": [
+      "December the first. First Proof was in the market for questions again."
+    ]
+  },
+  "december": {
+    "label": "2 Dec · Anthropic",
+    "display": "Invariant subspaces",
+    "title": "Stretch the page sideways",
+    "body": "Every point on the horizontal axis stays on it. Does every linear transformation leave some smaller space intact? Anthropic reported a counterexample in infinite dimensions. Only the origin and the entire space survive as closed invariant subspaces.",
+    "caption": "Stretch the paper sideways. Points on the horizontal axis stay on it. Does every linear transformation preserve a nontrivial closed subspace? Anthropic reports a counterexample in infinite dimensions.",
+    "readingTitle": "Pull the sheet sideways. Watch the line.",
+    "readingText": "Stretch a sheet of paper sideways. Points on the horizontal axis move along it. Must every bounded linear operator preserve some closed subspace larger than the origin and smaller than the whole space? In infinite dimensions, Anthropic reports a counterexample.",
+    "voice": [
+      "Stretch the page sideways. Points on the axis stay on it. In infinite dimensions, the authors say, even that refuge can disappear."
+    ],
+    "shortVoice": [
+      "Stretch the page sideways. Points on the axis stay on it. Can we do this in infinite dimensions?"
+    ]
+  },
+  "sphere-four": {
+    "label": "4 and 7 Dec · OpenAI and Anthropic",
+    "display": "Smooth Poincaré in 4D",
+    "title": "A sphere with a different skin?",
+    "body": "Two shapes can match point for point, continuously in both directions. Can you make the match smooth as well? On December 4 and 7, two teams reported counterexamples for the four-dimensional sphere. Perelman’s famous result was in three dimensions.",
+    "caption": "Two four-spheres match point for point, continuously in both directions. Can we find a match that is smooth both ways? Three days apart, two teams reported counterexamples.",
+    "readingTitle": "Same four-sphere, another smooth skin",
+    "readingText": "Perelman settled the three-dimensional case. Suppose two four-spheres match point for point, continuously in both directions. Must there be a match that’s smooth both ways? Three days apart, two teams reported counterexamples.",
+    "voice": [
+      "A perfect match as far as continuity goes. No smooth way to make the match. Two teams reported examples on the four-dimensional sphere, three days apart."
+    ],
+    "shortVoice": [
+      "Three days apart, two teams reported counterexamples to the smooth Poincaré conjecture in dimension four."
+    ]
+  },
+  "resolution": {
+    "label": "6 Dec · Released by Bhatt and Kollár",
+    "display": "Resolution of singularities",
+    "title": "A snag in the curve",
+    "body": "Can you replace a curve with a smooth one and still tell what happened at the tip? Bhatt and Kollár released an anonymous Lean submission on this problem of resolving singularities in positive characteristic.",
+    "readingTitle": "Where the curve pinches to a point",
+    "readingText": "A curve can come to a sharp point. Could you replace it with a smooth curve and still trace your way back to the tip? Bhatt and Kollár released an anonymous Lean submission on resolving singularities in positive characteristic.",
+    "voice": [
+      "Where the curve comes to a point, you’d like a smooth picture to work with. You also need a way back to the original."
+    ]
+  },
+  "abc": {
+    "label": "7 Dec · Alpöge and a collaborator",
+    "display": "The abc conjecture",
+    "title": "1 + 8 = 9",
+    "body": "Multiply all three numbers. You get 72, or 2 × 2 × 2 × 3 × 3. Keep just one of each prime and you’re left with 6.\nStart again with any two positive integers that share no factor above one. How large can their sum be compared with what’s left? On December 7, Alpöge and a collaborator announced their statement.",
+    "caption": "Multiply 1, 8 and 9. The result is 72. Factor it as 2 × 2 × 2 × 3 × 3. Keep each prime once to get 2 × 3 = 6. For any two coprime positive integers, how large can their sum be compared with that product?",
+    "readingText": "Multiply 1, 8 and 9 to get 72, or 2 × 2 × 2 × 3 × 3. Keep each prime once and you’re left with 2 × 3 = 6. Now start again with any two positive integers sharing no prime factor. How large can their sum be compared with the product that survives?",
+    "shortReadingText": "Multiply 1, 8 and 9 to get 72. Keep each prime factor once and you have 2 × 3 = 6. Try any two positive integers sharing no prime factor. How large can their sum be compared with the product left over?",
+    "voice": [
+      "One plus eight makes nine. Multiply all three and you get seventy-two. Cross out the repeated prime factors. One two and one three survive.",
+      "How much can those survivors tell you about the size of the original sum?"
+    ],
+    "shortVoice": [
+      "One plus eight makes nine. Multiply all three numbers and cross out the repeated prime factors. You’re left with a two and a three."
+    ]
+  },
+  "adams": {
+    "label": "11 and 14 Dec · Axiom",
+    "display": "",
+    "title": "Both volumes, cover to cover?",
+    "body": "Axiom reported translating the main text of both volumes of Richard Stanley’s Enumerative Combinatorics into machine-checkable form. Every “by the preceding chapter” needs an exact address.",
+    "readingTitle": "Two volumes, line by line",
+    "readingText": "Axiom reported translating the main text of both volumes of Richard Stanley’s Enumerative Combinatorics into machine-checkable form. A textbook can wave back at the previous chapter. A verifier demands an exact address.",
+    "voice": [
+      "Richard Stanley wrote two volumes on how to count. Axiom reported that the main text of both volumes could now be checked by a machine."
+    ]
+  },
+  "powers": {
+    "label": "12 Dec · OpenAI group 382",
+    "display": "Arithmetic tensor geometry",
+    "title": "From multiplication to number theory",
+    "body": "In November we looked at two multiplication tables. In December, group 382 took that geometry into arithmetic.\nEvaluate the zeta function at 3, 5, 7 and the odd integers that follow. Could its values satisfy hidden algebraic relations?",
+    "readingTitle": "Multiplication’s geometry enters arithmetic",
+    "readingText": "In November that geometry bridged two kinds of multiplication. Now group 382 carries it into number theory.\nEvaluate the zeta function at 3, 5, 7 and the odd integers beyond. Could those numbers hide algebraic relations?",
+    "voice": [
+      "Put three into the function, then five, then seven. The numbers look unrelated. How independent are they?"
+    ],
+    "shortVoice": []
+  },
+  "periods": {
+    "label": "12 Dec · Groups 382–384",
+    "display": "",
+    "title": "Five days later, abc again",
+    "body": "On the seventh, Alpöge and a collaborator announced their statement. On the twelfth, OpenAI posted a different route to the same question about addition. The question fits on one line.",
+    "readingTitle": "Five days later, the same one-line question",
+    "readingText": "Alpöge and a collaborator had posted their statement on 7 December. Five days on, OpenAI put forward a separate route to the same puzzle about addition and prime factors.",
+    "voice": [
+      "Five days later, an entirely different route led back to that little sum."
+    ]
+  },
+  "beal": {
+    "label": "14 Dec · Group 385",
+    "display": "Beal’s conjecture",
+    "title": "What if all three numbers are powers?",
+    "body": "Add two powers to make a third. The bases are positive integers and all three exponents are greater than two. Must the bases share a prime factor? Group 385 at OpenAI reported a proof of Beal’s conjecture that they must.",
+    "caption": "Add two powers and get another power. All three bases are positive integers, all three exponents greater than 2. Must one prime divide every base? Group 385 claims it must.",
+    "readingTitle": "Add two powers, get a third",
+    "readingText": "Add two powers of positive integers and suppose you land on a third, with all three exponents above 2. Must one prime divide every base? Group 385 claims a proof.",
+    "voice": [
+      "All three exponents exceed two. The authors say a single prime must divide all three bases."
+    ],
+    "shortVoice": [
+      "Now make all three numbers powers. Must the bases have a prime factor in common?"
+    ]
+  },
+  "powers-two": {
+    "label": "14–18 Dec · Powerful numbers",
+    "display": "",
+    "title": "Eight and nine live next door",
+    "body": "Eight has three twos. Nine has two threes. Every prime that shows up appears at least twice. Can you find three consecutive positive integers with that property? That’s the Erdős–Mollin–Walsh question.",
+    "readingTitle": "Eight and nine sit side by side",
+    "readingText": "Factor 8 and you get 2 × 2 × 2. Factor 9 and you get 3 × 3. Every prime that occurs appears at least twice. Can three consecutive positive integers ever share that property? That’s the Erdős–Mollin–Walsh question.",
+    "voice": [
+      "Every prime factor of eight or nine turns up at least twice. That gives you two neighbours. Can you find three in a row?"
+    ]
+  },
+  "rank": {
+    "label": "19 Dec · Elliptic curves over the rationals",
+    "display": "The BSD conjecture",
+    "title": "You can add points on a curve",
+    "body": "Set aside the points that eventually cycle back to zero. How many independent points do you need to generate the rest? That number is the rank.\nA December 19 paper says to expand the L-function near 1 and read off the first nonzero term’s exponent. Keep an eye on the number in front of it.",
+    "caption": "Set aside points of finite order. How many independent rational points do we need to generate the others by addition and subtraction? That number is the rank. A paper connects it to the first exponent. Keep an eye on the coefficient.",
+    "readingTitle": "Points on a curve that you can add",
+    "readingText": "On an elliptic curve, set aside the points that cycle back to zero under repeated addition. How many independent rational points do you need to build the rest by addition and subtraction? That’s the rank. A preprint identifies it with the exponent of the first nonzero term of the L-function expanded near 1. Keep an eye on the number in front.",
+    "shortReadingText": "Set aside the points that cycle back to zero. How many independent rational points generate the rest? That’s the rank. A manuscript links it to the leading exponent of the L-function near 1. Watch the number in front.",
+    "voice": [
+      "You can add points on an elliptic curve. How many independent points do you need to get going? That number has a name, the rank.",
+      "The paper finds the rank in this exponent. Save the number in front."
+    ],
+    "shortVoice": [
+      "On a curve you can add points. How many independent points do you need? That’s the rank. Look at the exponent."
+    ]
+  },
+  "tate": {
+    "label": "19 Dec · Local and global",
+    "display": "",
+    "title": "What can a local test miss?",
+    "body": "An equation may have a real solution and a p-adic solution for every prime p, yet have no rational solution. For elliptic curves the Tate–Shafarevich group records obstructions of this kind. One paper asks whether this group is finite.",
+    "readingTitle": "Passing every local check, with no global answer",
+    "readingText": "An equation can have a real solution, and a p-adic solution at every prime p, yet no rational solution at all. For elliptic curves, the Tate–Shafarevich group records what slips between them. One paper asks whether this group is finite.",
+    "voice": [
+      "Every local test can come back clean and the pieces can still refuse to fit. There’s a whole branch of the subject devoted to what slips through."
+    ]
+  },
+  "avalanche": {
+    "label": "23 Dec · Clay Mathematics Institute",
+    "display": "",
+    "title": "Could you teach it tomorrow?",
+    "body": "On December 23 the Clay Mathematics Institute addressed the Riemann and BSD announcements. A checker can follow the steps as written. Halfway through a lecture, a student is liable to ask how anyone thought of taking that step in the first place.",
+    "readingTitle": "Who could teach it tomorrow?",
+    "readingText": "On 23 December the Clay Mathematics Institute addressed the announcements about the Riemann hypothesis and BSD. Picture the lecture tomorrow. A checker can follow a proof step by step. Halfway down the board a student puts up a hand. How did anyone think of taking that step?",
+    "voice": [
+      "Imagine teaching the proof tomorrow. Halfway through, a hand goes up. “How did you know to try that?”",
+      "On the blackboard, those two lines are inches apart. It can take half a lifetime to get from one to the other."
+    ],
+    "shortVoice": [
+      "And if a student asks how you ever thought of that step?"
+    ]
+  },
+  "last-a": {
+    "label": "23 Dec · The sound of a surface",
+    "display": "",
+    "title": "Can you hear a surface’s shape?",
+    "body": "Oksanen, Salo and Ylinen report that a generic smooth metric on a closed connected surface is determined up to isometry by its full Laplace spectrum, including multiplicities. The result allows exceptional metrics.",
+    "caption": "List every frequency at which a closed surface can vibrate. Count each one as often as it occurs.\nFor a generic surface, the authors say this list determines its shape, down to the distances between points.",
+    "readingTitle": "Hear every note, know the surface?",
+    "readingText": "List every frequency at which a closed, connected surface can vibrate. If a frequency occurs five times, write it down five times.\nOksanen, Salo and Ylinen report that for a generic metric on the surface, this list determines its shape, right down to the distances between points. There can be exceptions.",
+    "voice": [
+      "Can you hear a surface’s shape? For a typical closed surface, the authors say the full spectrum gives it away."
+    ]
+  },
+  "last-b": {
+    "label": "23 Dec · Rigidity in space",
+    "display": "",
+    "title": "Will a frame in space hold firm?",
+    "body": "Rods keep their lengths and joints can turn. Moving or rotating the whole frame does not count as flexing. Van Dobben de Bruyn and Tyomkyn give a deterministic polynomial-time test of generic rigidity in three dimensions from the graph. Special placements can behave differently.",
+    "caption": "Our square in May could lean without stretching a single rod. What about a frame in space?\nTwo authors report a test for rigidity in a typical placement. All it needs is a list of which joints are connected.",
+    "readingTitle": "Will a frame hold firm in space?",
+    "readingText": "May’s square could lean sideways without stretching a rod. What about a frame in three dimensions?\nGive van Dobben de Bruyn and Tyomkyn’s algorithm a list of which joints the rods connect. The authors say it can tell you whether the frame will flex in a typical position.",
+    "voice": [
+      "May’s square could flex. Can you tell if a frame in space is rigid just from the connections?"
+    ]
+  },
+  "last-c": {
+    "label": "25 Dec · Self-avoiding walks",
+    "display": "",
+    "title": "A hundred steps. How far from home?",
+    "body": "Choose uniformly among all n-step self-avoiding walks on the square lattice from one origin. Korsky reports a lower bound of c√n on the mean end-to-end distance for a fixed positive c. The exact growth rate is a separate question.",
+    "caption": "Take one step along the grid at a time. Never revisit a point. You could still finish close to home.\nGive every walk the same chance. A paper sets a lower bound on the average distance home. Four times the steps doubles that bound.",
+    "readingTitle": "A hundred steps without a single revisit",
+    "readingText": "Walk one step at a time along a square grid. Never revisit a point. You could still finish two steps from home.\nFix the start and give every walk of n steps an equal chance. Korsky reports a lower bound of c√n on the average straight-line distance home, for a fixed positive c. Four times the steps doubles that bound.",
+    "voice": [
+      "A hundred steps on a grid, never revisiting a point. You could finish close to home. How far away on average?"
+    ]
+  },
+  "cohomology": {
+    "label": "Dated 25 Dec · OpenAI group 387",
+    "display": "Synthetic arithmetic cohomology",
+    "title": "One curve, three counts",
+    "body": "Use remainders after division by 3 as coordinates. Which pairs satisfy the equation? Try 5 and 7. The grids give 3, 7 and 7 points, plus one at infinity each time.\nCould a single geometric object keep track of all these counts? That’s one way into synthetic arithmetic cohomology.",
+    "caption": "Use remainders on division by 3, then 5, then 7. We draw 3, 7 and 7 points. Add one at infinity each time. The last two counts agree, though the dots sit in different places. Can one geometric object tell us all these counts?",
+    "readingTitle": "The same curve, counted three times",
+    "readingText": "Take y² = x³ − x. Work with remainders on division by 3, then 5, then 7. You get 3, 7 and 7 dots on the grids. Add one point at infinity each time. Even where the counts match, the dots sit in different places. Could one geometric object carry every prime’s count at once?",
+    "voice": [
+      "One curve. Draw it first with remainders after division by three. Then use five, then seven.",
+      "The last two pictures both have seven dots. They don’t look alike.",
+      "We’d like to read all these counts as information about a single object."
+    ],
+    "shortVoice": [
+      "One curve. Seven dots on each of the last two grids. Do they match?"
+    ]
+  },
+  "coefficient": {
+    "label": "25 Dec · Abelian varieties over number fields",
+    "display": "",
+    "title": "What multiplies the first power?",
+    "body": "On the nineteenth we got the exponent. Six days later a new manuscript gave a formula for the coefficient too. It also reached beyond elliptic curves to abelian varieties over number fields.",
+    "caption": "On the 19th the authors linked the curve’s rank to the first exponent. Six days later they reported a formula for the coefficient too.",
+    "readingTitle": "Now for the factor sitting in front",
+    "readingText": "On 19 December the authors linked the rank to the leading exponent. Six days later they reported a formula for the coefficient too, extending their work beyond elliptic curves to abelian varieties over number fields.",
+    "voice": [
+      "We had the exponent. Now the authors give the coefficient too."
+    ]
+  },
+  "bsd-check": {
+    "label": "31 Dec · 387 · Sutherland",
+    "display": "",
+    "title": "Eighty-eight ticks. How many claims?",
+    "body": "Sutherland recorded eight passes for each of eleven statements in group 387. Patches to nine solutions were merged on 31 December. The statements themselves did not change.",
+    "caption": "Eleven statements, eight checks each. Nine proofs needed patches. The statements stayed the same.",
+    "readingTitle": "Eighty-eight ticks for eleven statements",
+    "readingText": "For group 387, Sutherland recorded eight passes apiece. Patches to nine solutions went in on 31 December. The eleven statements stayed exactly as they were.",
+    "voice": [
+      "Eleven statements. Eight checks apiece."
+    ]
+  },
+  "last-d": {
+    "label": "27 Dec · Colouring the edges",
+    "display": "",
+    "title": "How many colours for the edges?",
+    "body": "Jiang, Ma and Shi consider planar r-graphs. Every vertex has degree r and every odd cut has size at least r. Select all three vertices of the triangle. No edge leads out, so the triangle fails the second test.",
+    "caption": "Two edges meet at each corner of a triangle. They need different colours. Try it. The last edge needs a third colour.\nTake a planar graph with r edges at each point. The authors say r colours suffice if at least r edges leave every set of odd size.",
+    "readingTitle": "Where edges meet, the colours must differ",
+    "readingText": "Two edges meet at each corner of a triangle, yet you need three colours. Take all three corners together. How many edges lead out? None.\nNow take a planar graph with exactly r edges at each vertex. Jiang, Ma and Shi report that r colours suffice if every set of an odd number of vertices has at least r edges leading out.",
+    "voice": [
+      "Two edges meet at each corner of a triangle. To give them different colours, two pens still fall short. What condition is missing?"
+    ]
+  },
+  "last-e": {
+    "label": "27 Dec · Tiling a rectangle",
+    "display": "",
+    "title": "One square of each size, from 1 to n.",
+    "body": "Morikawa’s construction takes n = 3 × 2²⁰⁰⁰⁰⁰⁰, three times two to the power of two million. This is an existence result. Finding the smallest nontrivial example is a separate question.",
+    "caption": "Use every square exactly once. No gaps, no overlaps. Can they make a rectangle?\nMorikawa gives an example. Just writing down the side length of the biggest square takes 602,061 digits.",
+    "readingTitle": "One square of every size, from 1 to n",
+    "readingText": "Take one square of side 1, one of side 2 and so on up to n. Can you use them all to tile a rectangle, with no gaps or overlaps?\nMorikawa reports a construction with n equal to three times two to the power of two million. Just writing down the largest side length in decimal takes 602,061 digits.",
+    "voice": [
+      "One square of each size, starting at one. Can they tile a rectangle? In Morikawa’s example, the last size has over six hundred thousand digits."
+    ]
+  },
+  "last-f": {
+    "label": "28 Dec · Einstein metrics on the four-sphere",
+    "display": "",
+    "title": "How close can the farthest points be?",
+    "body": "The earlier smooth Poincaré question concerned smooth structures. Here the standard smooth structure on the four-sphere stays fixed. The Riemannian metric g varies subject to Ric(g) = 3g. Diameter is the greatest of the shortest distances between pairs of points. It is π for the round metric. See Li and Sun, Corollaries 1.2 and 1.4, including infinitely many connected components in the moduli space. The globe illustrates intrinsic distance.",
+    "caption": "On a round unit sphere the shortest walk from pole to pole has length π. That’s the diameter, measured along the surface.\nOn the standard four-sphere, fix the Ricci curvature at 3 in every unit direction. Shrinking everything to scale would break that rule.\nCan the diameter fall below 0.01? Li and Sun say yes. Pick any positive number and they can make even the farthest pair closer than that.",
+    "readingTitle": "How close can the two farthest points get?",
+    "readingText": "On a globe of radius 1, the shortest route over the surface from pole to pole has length π. That’s the diameter, the greatest of all the shortest distances.\nNow take the standard smooth four-sphere. Change the way you measure lengths, keeping the Ricci curvature at 3 in every unit direction. Shrinking everything to scale breaks that rule.\nCan the diameter still fall below 0.01? Li and Sun report that it can. Pick any positive number, however small, and they say there’s a way to measure lengths that brings even the farthest pair closer than that.",
+    "voice": [
+      "On a round unit sphere the farthest points are pi apart, along the surface. On the four-sphere, fix the Ricci curvature. That rules out shrinking everything to scale. Yet Li and Sun say even the farthest pair can be as close as you like."
+    ]
+  },
+  "last-g": {
+    "label": "28 Dec · Increasing paths",
+    "display": "",
+    "title": "How far can the edge labels keep rising?",
+    "body": "Someone else orders all edges of the complete graph. You can choose the starting vertex and path afterwards. Graham reports that no fixed positive fraction of the vertices is guaranteed on an increasing simple path for all large sizes.",
+    "caption": "Join every pair of dots. Give each edge a different number. Follow increasing numbers without revisiting a dot.\nCan you always visit half the dots? With enough dots, Graham says, even a tenth or a hundredth can be too much to ask.",
+    "readingTitle": "How far can the numbers keep rising?",
+    "readingText": "Join every pair of dots. Let someone else give each edge a different number. You pick the starting point. Follow strictly increasing numbers without revisiting a dot.\nCan you always visit half the dots? A tenth? Graham reports that however small a positive fraction you name, a large enough graph with an awkward enough numbering can put it out of reach.",
+    "voice": [
+      "Never revisit a dot. Each edge must have a higher number than the last. Can you always visit half the dots?"
+    ]
+  },
+  "last-h": {
+    "label": "29 Dec · Tiling by translation",
+    "display": "",
+    "title": "Must a tiling repeat in two directions?",
+    "body": "A period is a nonzero translation that carries the entire tiling onto itself. This planar example rules out two linearly independent periods. The earlier three-dimensional Chair44 example has a different conclusion.",
+    "caption": "Make a single tile from several rectangles. Cover the plane with copies. You may slide them, never turn them.\nLi and Zhang report a tile that can repeat in one direction. No tiling with it repeats in two independent directions.",
+    "readingTitle": "Slide the tile, never turn it",
+    "readingText": "Make a single tile from several rectangles. Slide copies of it to cover the plane. The pieces move together. No turning allowed.\nLi and Zhang report a tile whose pattern can repeat in one direction. However you lay the tiles, no two shifts in non-parallel directions can each bring the whole pattern back into register.",
+    "voice": [
+      "Slide copies of just one tile. Li and Zhang report a tile that covers the plane and can repeat one way, but never in two independent directions."
+    ]
+  },
+  "seven": {
+    "label": "31 Dec · 22:34 UTC · OpenAI",
+    "display": "",
+    "title": "Would six colours do?",
+    "body": "The list grew from 764 to 821 papers. In October, group 158 ruled out five colours. The new claim says even six force a same-colour pair one unit apart. A seven-colour tiling was already known.",
+    "shortCaption": "57 new papers. In October, five colours fell short. The authors now rule out six colours. A seven-colour tiling was already known.",
+    "readingTitle": "Six colours, still one short?",
+    "readingText": "At 22:34 UTC on 31 December, OpenAI’s catalogue grew from 764 papers to 821. In October, group 158 claimed five colours wouldn’t do for the plane. The new preprint says even six force a same-colour pair one unit apart. A seven-colour tiling was already known.",
+    "shortReadingText": "Fifty-seven more papers arrived. October’s manuscript said five colours fell short. The new one says even six leave two points of the same colour one unit apart. Seven colours were already known to work.",
+    "voice": [
+      "Less than eighty-six minutes left in the year. Fifty-seven more papers.",
+      "Remember this ruler? Five colors fell short. The new claim rules out six, too. Seven will do."
+    ],
+    "shortVoice": [
+      "Fifty-seven more papers. Remember the ruler? The new claim rules out six colors. Seven will do."
+    ]
+  },
+  "stability": {
+    "label": "31 Dec · 388 · 3D · No forcing",
+    "display": "",
+    "title": "Nudge the starting flow. Still a blow-up?",
+    "body": "The authors report that near a particular initial velocity, small divergence-free changes still lead to blowup in finite time. The time and place can shift.",
+    "shortCaption": "The authors still find finite-time blowup near a particular initial velocity.",
+    "readingTitle": "Nudge the flow. Still a blow-up?",
+    "readingText": "Near one particular starting velocity, group 388 reports that small divergence-free nudges still lead to finite-time blow-up, even if the moment and place drift.",
+    "shortReadingText": "Near one starting velocity, the authors report that small nudges still produce finite-time blow-up.",
+    "voice": [
+      "Change the starting flow a little. The authors still find blowup."
+    ]
+  },
+  "censorship": {
+    "label": "31 Dec · Strong Cosmic Censorship Conjecture",
+    "display": "",
+    "title": "One past.\nOnly one future?",
+    "body": "Group 390, Vacuum gravitational collapse I, Theorem A. The maximal Cauchy development for fixed initial data is still unique. For a nonempty open set of smooth, asymptotically flat vacuum data in 3+1 dimensions, the authors report a continuum of inequivalent smooth vacuum extensions of that development. Compare two of them. For almost every freely falling observer crossing the Cauchy horizon, the one-axis tidal readings and all their derivatives agree at the crossing, yet distinguish the extensions in arbitrarily short intervals afterwards. The curves are illustrative. Weak cosmic censorship concerns visibility at infinity. In the same examples, the preprint reports that light from regions of arbitrarily high curvature reaches future null infinity in every direction before a finite final Bondi time.",
+    "caption": "We just nudged the starting velocity of a fluid. Now consider spacetime itself. Keep every bit of the initial data the same.\nEinstein’s equations uniquely determine a region of spacetime. In its smooth form, the conjecture says that for generic data this region has no smooth extension.\nA paper in group 390 reports infinitely many ways past a boundary called the Cauchy horizon. Each gives a different smooth solution of the same vacuum equations.\nCompare two solutions. Follow the same freely falling observer and measure the tidal stretch. The readings agree right up to the crossing. In any interval afterwards, however brief, the records can be told apart.\nEven a small change to the initial data can leave this ambiguity intact. It occurs for a whole open set of data.\nWeak cosmic censorship asks what gets out.\nIn these examples, light from regions of arbitrarily high curvature reaches infinity.\nIf everything were settled in advance, would even the thought “I disagree” have been settled before you were born?\nI look back. No one who came before. I look ahead. No one yet to come. Heaven and earth stretch on forever. Alone, I weep.　Chen Zi’ang, On Youzhou Terrace\nA thousand years later, one of the people the poet could not see is reading his words.",
+    "shortCaption": "Fix every bit of the initial data. How far can Einstein’s equations predict a unique future?\nThe conjecture says the region fixed by Einstein’s equations generally has no smooth extension.\nA paper reports infinitely many. Compare two. The same falling observer feels the same tidal stretch up to the Cauchy horizon. Beyond it, the readings can differ.\nIf our own lives were settled in advance, would that include the thought “I disagree”?\nBetween a past we never chose and a future we cannot see, we can contemplate the whole universe.",
+    "readingText": "This time, change nothing. Give Einstein’s equations exactly the same initial data for a spacetime in vacuum. How much of its future have you fixed?\nThe largest region those data uniquely determine is called the maximal Cauchy development. The smooth form of strong cosmic censorship predicts that, for generic data, this region admits no smooth extension.\nA preprint in group 390 reports a continuum of inequivalent ways to extend that very same region beyond a boundary called the Cauchy horizon. Each extension is smooth. Each satisfies the same vacuum equations.\nCompare two extensions. Follow the same freely falling observer in both, measuring the tidal stretch along one axis. For almost every observer crossing the horizon, the readings agree at the crossing. So do all their derivatives. Yet any interval just afterwards, however short, is enough to tell the records apart.\nThe authors report a nonempty open set of smooth, asymptotically flat vacuum data in three dimensions of space and one of time. Make a sufficiently small change within the allowed data and the ambiguity survives.\nWeak cosmic censorship asks what can be seen from infinity. Here, the authors say, light from regions of arbitrarily high curvature reaches infinity in every direction. The paper leaves our own universe an open question. How would it feel if the very thought you’re having now had been fixed long before you were born?",
+    "shortReadingText": "Keep the initial data of a vacuum spacetime exactly the same. Einstein’s equations uniquely determine a region called the maximal Cauchy development. For generic data, the smooth form of strong cosmic censorship says there is no smooth way beyond it.\nA preprint in group 390 reports a nonempty open set of data with a continuum of inequivalent smooth vacuum extensions beyond the Cauchy horizon. Compare two. For almost every freely falling observer crossing it, the tidal readings along one axis agree to every order at the crossing. Even the briefest interval just afterwards can tell them apart.\nWeak cosmic censorship asks what light gets out. Here, the authors say, light from regions of arbitrarily high curvature reaches infinity. What happens in our own universe is another question. How would it feel if this very thought had been fixed long before you were born?",
+    "voice": [
+      "We changed the starting velocity. Now fix everything at the start. Does just one future follow?",
+      "Einstein’s equations uniquely determine a region of spacetime. Strong cosmic censorship predicts that, in general, there’s no smooth way to extend that region any further.",
+      "A new paper reports infinitely many ways past a boundary called the Cauchy horizon. Each gives a smooth spacetime obeying the very same vacuum equations.",
+      "Compare two of those solutions. Follow the same freely falling observer and measure the tidal stretch. The readings agree right up to the crossing. In any interval afterwards, however brief, they can be told apart.",
+      "Even small changes to the starting data leave that ambiguity intact.",
+      "The weak conjecture asks what light gets out.",
+      "In these examples, light from regions of arbitrarily high curvature reaches infinity.",
+      "And our own universe? Think of Laplace’s demon. Suppose everything were settled in advance. Even a passing thought, “I disagree”, would have been settled long before you were born.",
+      "I look back. No one who came before. I look ahead. No one yet to come. Heaven and earth stretch on forever. Alone, I weep.",
+      "Chen Zi’ang could not see those who would come after him. More than a thousand years later, at the very instant you hear those words, one of the people he could not see is you."
+    ],
+    "shortVoice": [
+      "Same starting data. Just one future?",
+      "Strong cosmic censorship generally rules out smooth extensions.",
+      "A paper reports infinitely many. For the same falling observer, tidal forces can differ just beyond the Cauchy horizon.",
+      "These are vacuum solutions. But suppose our own lives were settled in advance. Would that include the thought, “I disagree”?",
+      "We never chose our past. We cannot see our future. Yet here we are, briefly able to contemplate the whole universe."
+    ],
+    "credit": "Chen Zi’ang, On Youzhou Terrace · translated for this film"
+  },
+  "escape": {
+    "label": "31 Dec · 391 · Newtonian gravity",
+    "display": "",
+    "title": "Infinity in finite time?",
+    "body": "Six or more bodies move under Newtonian gravity. The authors report a positive volume of initial states in phase space that lead to escape in finite time. The masses are positive, in two or three dimensions.",
+    "readingTitle": "Out to infinity in finite time",
+    "readingText": "Take six or more bodies of positive mass, moving under Newtonian gravity in two or three dimensions. Group 391 reports that the initial conditions leading to escape in finite time occupy a positive volume in phase space.",
+    "voice": [
+      "Can six bodies escape to infinity in finite time?"
+    ]
+  },
+  "tensor-curve": {
+    "label": "31 Dec · 389 · The arithmetic tensor curve",
+    "display": "",
+    "title": "Same line, different functions.",
+    "body": "Paper VII of 39 puts the nontrivial zeros of standard L-functions of unitary cuspidal representations of GLₙ over number fields on Re s = 1/2. VIII concerns Langlands reciprocity. The guide traces I back to Theorem 27.1 in Synthetic Arithmetic Cohomology I.",
+    "shortCaption": "39 papers. The authors place the nontrivial zeros of a family of L-functions on the same line. Follow one citation back to Volume I.",
+    "readingTitle": "The same line, a wider family",
+    "readingText": "Of 39 manuscripts on the arithmetic tensor curve, Paper VII claims that all nontrivial zeros of the standard L-functions of unitary cuspidal representations of GLₙ over number fields lie on Re s = 1/2. Paper VIII turns to Langlands reciprocity. Follow a citation from Paper I, traced in the guide, and you land at Theorem 27.1 of Synthetic Arithmetic Cohomology I.",
+    "shortReadingText": "Paper VII in a series of 39 claims that the nontrivial zeros of a broad family of L-functions all lie on the same line, at 1/2. Follow a citation from Paper I and you land in Synthetic Arithmetic Cohomology I.",
+    "voice": [
+      "Remember that line from November? Keep it right there. Now change the function.",
+      "Thirty-nine papers claim the same line holds for a whole family of functions.",
+      "The citation leads back to Synthetic Arithmetic Cohomology. Volume one.",
+      "Paper eight turns to Langlands reciprocity."
+    ],
+    "shortVoice": [
+      "Thirty-nine papers claim the same line holds for a whole family of functions.",
+      "The citation leads back to Synthetic Arithmetic Cohomology. Volume one."
+    ]
+  },
+  "reciprocity": {
+    "label": "27–30 Dec · A separate project · constantterm/gln",
+    "display": "Langlands reciprocity",
+    "title": "Two notebooks, the same numbers",
+    "body": "For y² = x³ − x modulo 5 there are seven affine points and one at infinity. The trace 5 + 1 − 8 = −2 agrees with the coefficient of q⁵ in the corresponding modular form. This is a known example. A separate anonymous project, constantterm/gln, submitted a formal proof of Langlands reciprocity for GLₙ over number fields. Its definitions still need review.",
+    "caption": "Turn to the prime 5. Count seven points and one at infinity. On the left, 5 + 1 − 8 = −2. On the right, the coefficient of q⁵ is also −2. Langlands predicted systematic matches of this kind.",
+    "shortCaption": "Turn to the prime 5. On the left, count points. Five plus one minus eight gives −2. On the right the coefficient of q⁵ is also −2.",
+    "readingTitle": "Two notebooks, one sequence of numbers",
+    "readingText": "Take a known example at the prime 5. On the curve, seven dots and one point at infinity make eight. The trace is 5 + 1 − 8 = −2. In the other notebook, the coefficient of q⁵ in the corresponding modular form is also −2. Langlands predicted systematic matches of this kind. A separate anonymous project has submitted a formal proof of reciprocity for GLₙ over number fields. Its definitions still need review.",
+    "shortReadingText": "A known example at the prime 5. Seven dots and a point at infinity make eight. Work out 5 + 1 − 8 = −2. In the other notebook the coefficient of q⁵ is also −2. A separate anonymous submission on Langlands reciprocity for GLₙ awaits review.",
+    "voice": [
+      "At the prime five, count eight points on the curve, including the point at infinity. Five plus one minus eight gives minus two. On the right, the coefficient is minus two as well."
+    ],
+    "shortVoice": [
+      "At five, count eight points. Five plus one minus eight gives minus two. The coefficient on the right is also minus two."
+    ]
+  },
+  "check-gln": {
+    "label": "31 Dec · 23:42 UTC · constantterm/gln",
+    "display": "",
+    "title": "Six checks out of eight passed.",
+    "body": "Sutherland’s record for constantterm/gln at 23:42 UTC shows six passes. Two exports were too large to check to completion. These eight checks are separate from the 88 for group 387.",
+    "caption": "A separate check of the anonymous project. Six tests passed. Two files were too large to finish checking.",
+    "readingTitle": "Six passed. Two were too big to finish.",
+    "readingText": "Sutherland recorded six passes for the anonymous GLₙ project. Two files were too large to check to the end. These eight checks are separate from the 88 for group 387.",
+    "voice": [
+      "Two files were too large. The checks never finished."
+    ]
+  },
+  "shtuka": {
+    "label": "29 Dec · Back to page 46",
+    "display": "Shtuka",
+    "title": "Back to the January paper",
+    "body": "Mark points on a curve. Could primes play that role for the integers? Scholze was unsure how the anonymous definition fitted with his lectures.\nSeparately, the arithmetic tensor curve guide leaves a local comparison with Scholze’s proposed analytic stack open.",
+    "caption": "We went to page 46 for the lines the authors took from a machine. Now look at the title. Shtukas. On a curve, we can mark the points where a geometric structure may change. For the integers, could primes play the part of those points?",
+    "readingTitle": "Turn January’s paper back to the cover",
+    "readingText": "In January we went straight to page 46 for the argument the authors borrowed from Gemini. Now read the title. Shtukas. On a curve, you mark points where a geometric structure may change. Could primes play that part for the integers? Scholze was unsure how the anonymous definition fitted with his lectures. Separately, the arithmetic tensor curve guide leaves a local comparison with his proposed analytic stack open.",
+    "voice": [
+      "Back in January we went straight to page forty-six. Turn back to the cover. There’s a word in the title. Shtuka.",
+      "On a curve you can mark particular points. In the world of integers, could you give that job to the primes?"
+    ],
+    "shortVoice": [
+      "In January we opened the paper at page forty-six. This time, look at the cover. A shtuka on a curve. What would one look like over the integers?"
+    ]
+  },
+  "everything": {
+    "label": "",
+    "display": "",
+    "title": "A theory of everything?",
+    "body": "",
+    "voice": []
+  },
+  "last-j": {
+    "label": "29–30 Dec · Read the abstract",
+    "display": "",
+    "title": "One line past the title",
+    "body": "A proof about consecutive integers depends on two other preprints. A random-cluster result assumes 1 ≤ q < 4. The Yang–Mills paper deals with 2+1 dimensions and finite volume. The crucial qualification is often one line further down.",
+    "caption": "The argument on consecutive integers relies on two preprints. The random-cluster result assumes 1 ≤ q < 4. The Yang–Mills mass gap result concerns 2+1 dimensions and finite volume.",
+    "readingTitle": "One line beneath the title",
+    "readingText": "The argument about consecutive integers leans on two other preprints. The random-cluster result assumes 1 ≤ q < 4. The Yang–Mills paper concerns the mass gap in 2+1 dimensions, in finite volume.",
+    "voice": [
+      "The very first line narrows the claim."
+    ]
+  },
+  "triple": {
+    "label": "30 Dec · Submitted by James Leng · Preprint v2",
+    "display": "Pythagorean triples",
+    "title": "Give 3, 4 and 5 different colours",
+    "body": "That splits up one Pythagorean triple. What about 5, 12 and 13? A preprint says any finite colouring of the positive integers leaves a triple all one colour.／This paper’s submission form asked how much of the proof people had understood. The contributor ticked “none.”",
+    "readingText": "That splits up one Pythagorean triple. What about 5, 12 and 13? A preprint claims that however you colour the positive integers with finitely many colours, some Pythagorean triple will be all one colour.\nThe submission form asked how much of the proof people had understood. The contributor ticked ‘none’.",
+    "voice": [
+      "December the thirtieth. A paper on Pythagorean triples came with a question on the submission form.",
+      "How much of the proof had people understood?",
+      "The contributor ticked “none.”"
+    ],
+    "shortVoice": [
+      "On the submission form, one question stood out. How much of the proof had people understood?",
+      "The contributor ticked “none.”"
+    ]
+  },
+  "unity": {
+    "label": "December · Two earlier workbooks",
+    "display": "",
+    "title": "Paul Nelson has homework",
+    "body": "Before the last batch arrived, Paul Nelson already had two workbooks on his desk. One on BSD, one on Langlands. AI had turned the proofs into exercises. He was solving them one by one.",
+    "readingText": "Before the final batch even arrived, two workbooks were already on Paul Nelson’s desk, one on BSD and one on Langlands. AI had turned the proofs into exercises, and he was working through them one by one.",
+    "voice": [
+      "Remember the master key? In February, Paul Nelson graded the machine’s work.",
+      "In December, the machine gave him homework.",
+      "Two workbooks. One on BSD, one on Langlands. He is working through them, one problem at a time."
+    ]
+  },
+  "letter": {
+    "label": "January 1967 · Princeton archives",
+    "display": "",
+    "title": "Seventeen pages. No date.",
+    "body": "Princeton dates Robert Langlands’s handwritten letter to André Weil to January 1967. Weil never wrote back. He did have somebody type it up so he could read it more easily.",
+    "caption": "Langlands wrote to Weil. Weil had the handwritten letter typed so he could read it more easily. He sent no written reply.",
+    "readingTitle": "Seventeen pages, undated",
+    "readingText": "Robert Langlands wrote to André Weil. Princeton dates the letter to January 1967. Weil had the handwritten sheets typed out so he could read them more easily. He sent no written reply.",
+    "voice": []
+  },
+  "calendar": {
+    "label": "2027 · A preview",
+    "display": "",
+    "title": "January is filling up",
+    "body": "First Proof expects results on the 14th. MIT’s equations database workshop opens on the 19th. In Bonn, the course on shtukas picks up where it left off.",
+    "caption": "First Proof expects round four results on the 14th. MIT’s equations database workshop opens on the 19th. The course on shtukas continues in Bonn.",
+    "readingTitle": "A few marks already in January",
+    "readingText": "First Proof expects round-four results on the 14th. MIT’s equations database workshop opens on the 19th. In Bonn, the course on shtukas carries on.",
+    "voice": []
+  },
+  "last-line": {
+    "label": "Epilogue",
+    "display": "",
+    "title": "1967 + 60 =",
+    "body": "No.",
+    "voice": []
+  },
+  "year-2027": {
+    "label": "1967 + 60 =",
+    "display": "2027",
+    "title": "Have you seen God?",
+    "body": "Not yet.",
+    "voice": []
+  }
+}

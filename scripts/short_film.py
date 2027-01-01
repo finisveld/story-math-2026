@@ -94,8 +94,8 @@ def mixdown(folder, lang, clock, full=False):
 def chapter_file(folder, clock, lang, full=False):
     ids = ['first-pages','exam','unit-distance','philadelphia','critical','current','papers',
            'kakeya','inbox-return','riemann','tensor','december','cohomology','seven','tensor-curve','shtuka','triple','unity','last-line']
-    zh = {row['id']:row for row in json.loads((ROOT/'src/lib/scenes.json').read_bytes())}
-    en = json.loads((ROOT/'src/lib/scenes.en.json').read_bytes())
+    source = 'en.json' if lang == 'en' else 'zh-Hans.json'
+    text = json.loads((ROOT/'narration'/source).read_bytes())
     at = clock['at']
     if full:
         extra = ['words','silver','spheres','library','shelves','curve','perfect','kinetic',
@@ -103,7 +103,7 @@ def chapter_file(folder, clock, lang, full=False):
         ids = sorted(ids+extra, key=at.__getitem__)
     lines = [';FFMETADATA1']
     for i, scene in enumerate(['answer-line']+ids):
-        label = (en[scene]['display'] or en[scene]['title']) if lang=='en' else (zh[scene]['name'] or zh[scene]['q'])
+        label = text[scene]['display'] or text[scene]['title']
         title = ''.join(('\\' if c in '\\;=#' else '')+c for c in label.replace('\n',' '))
         lines.extend(['[CHAPTER]','TIMEBASE=1/1000',f'START={at.get(scene,0)}',
                       'END='+str(at[ids[i]] if i<len(ids) else clock['duration']),'title='+title])

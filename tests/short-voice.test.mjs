@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {spoken} from '../narration/script.mjs'
 import {scenes} from '../src/edition.mjs'
 import {working} from '../src/lib/lesson.mjs'
 import {piePose} from '../src/film/pies.mjs'
@@ -37,9 +37,9 @@ test('the correct answer precedes the wrong explanation in the short recording',
   assert.ok(sourceTime(at,38300)-at.library>5130)
 })
 
-for (const [lang,count,censorship] of [['zh',60,48],['en',55,44]]) {
+for (const [lang,count,censorship] of [['zh',63,48],['en',58,44]]) {
   test(lang+' uses nine opening takes and resumes with the January proof', () => {
-    const copy=readFileSync(new URL('../narration/'+lang+'-short.txt',import.meta.url),'utf8').trim()
+    const copy=spoken(lang,'short').trim()
     const paragraphs=copy.split(/\r?\n\r?\n/u)
     assert.equal(paragraphs.length,count)
     assert.match(paragraphs[3],lang==='zh'?/还剩二十六块/:/twenty-six were left/)
@@ -49,8 +49,13 @@ for (const [lang,count,censorship] of [['zh',60,48],['en',55,44]]) {
     assert.match(paragraphs[censorship],lang==='zh'?/未来/:/future/)
     assert.match(paragraphs[censorship+1],lang==='zh'?/强宇宙监督猜想/:/Strong cosmic censorship/)
     assert.match(paragraphs[censorship+2],lang==='zh'?/柯西视界.*拉伸/:/tidal forces.*Cauchy horizon/)
-    assert.match(paragraphs.at(-2),lang==='zh'?/二月.*万能钥匙.*纳尔逊/:/master key.*February.*Nelson/)
-    assert.match(paragraphs.at(-1),lang==='zh'?/十二月.*机器给他出题/:/December.*machine gave him homework/)
+    assert.match(paragraphs[censorship+3],lang==='zh'?/真空解.*我不同意/:/vacuum solutions.*I disagree/)
+    assert.match(paragraphs[censorship+4],lang==='zh'?/来处.*去处.*宇宙/:/past.*future.*whole universe/)
+    assert.doesNotMatch(copy,lang==='zh'?/前不见古人/:/I look back/)
+    assert.match(paragraphs[censorship+5],lang==='zh'?/三十九篇/:/Thirty-nine papers/)
+    assert.match(paragraphs.at(-3),lang==='zh'?/二月.*万能钥匙.*纳尔逊/:/master key.*February.*Nelson/)
+    assert.match(paragraphs.at(-2),lang==='zh'?/十二月.*机器给他出题/:/December.*machine gave him homework/)
+    assert.match(paragraphs.at(-1),lang==='zh'?/两本练习册.*BSD.*朗兰兹.*一道地做/:/Two workbooks.*BSD.*Langlands.*one problem at a time/)
     assert.doesNotMatch(copy,/-->|^\d\d:\d\d/m)
   })
 }

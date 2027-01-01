@@ -14,7 +14,10 @@ OPEN = [('arithmetic', 3180), ('words', 7860), ('steps', 11950), ('steps', 14640
         ('beyond', 42100)]
 # Local milliseconds and recording stems. Paragraph numbers can change
 # without invalidating the existing readings of names or the shared pickups.
-CENSORSHIP = [(200, 'censorship-1'), (5000, 'censorship-2'), (10000, 'censorship-3')]
+CENSORSHIP = [
+    (200, 'censorship-1'), (5000, 'censorship-2'), (10000, 'censorship-3'),
+    (20200, 'censorship-4'), (32000, 'censorship-5'),
+]
 MANDARIN = {
     'first-pages': [(100, 'cut-first-pages')],
     'footnote': [(420, '11-footnote')],
@@ -50,7 +53,7 @@ MANDARIN = {
     'reciprocity': [(200, 'cut-reciprocity-short')],
     'shtuka': [(550, '50-shtuka'), (7950, '51-shtuka')],
     'triple': [(2130, '52-triple'), (11690, '53-triple')],
-    'unity': [(360, '54-unity-grader'), (6690, '55-unity-workbooks')],
+    'unity': [(360, '54-unity-grader'), (6690, '55-unity-workbooks'), (14500, 'unity-problems')],
 }
 
 ENGLISH_CUES = {
@@ -88,7 +91,7 @@ ENGLISH_CUES = {
     'reciprocity': [(200, 'cut-reciprocity-short')],
     'shtuka': [(500, '45-shtuka')],
     'triple': [(2130, '46-triple'), (11690, '47-triple')],
-    'unity': [(360, '48-unity-grader'), (6690, '49-unity-workbooks')],
+    'unity': [(360, '48-unity-grader'), (6690, '49-unity-workbooks'), (14500, 'unity-problems')],
 }
 
 

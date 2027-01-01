@@ -26,6 +26,7 @@ const products=id==='tensor'||id==='powers'
 const direct=year||id.endsWith('-line')||['mail','inbox-return','everything'].includes(id)
 const blue=id==='everything'||(!!display&&!year&&!products&&id!=='why')
 const prompt=id==='unit-distance'?title.replace('，','，\n'):title
+const needleTitle=!en && (id==='kinetic'||id==='kakeya') ? prompt.match(/^(.*?维度?)(.+)$/u) : null
 const verdict=id==='seven'?body.search(en?/The (?:authors now|new claim)/:/这次的新稿称|新稿称/):-1
 const lines=body&&!entrances?body.split('／'):[]
 const impact=id==='current'||id==='riemann'
@@ -55,7 +56,7 @@ const beat=id==='inbox-return'?'reprise':impact?'wave':sweep?'strike':burst?'bat
       {label && <small>{entrances
         ? <a class="to-note" href={'#ref-'+id} aria-label={label+(en?' · Notes and sources':' · 详解和出处')}>{label}</a>
         : label}</small>}
-      <h2 id={'title-'+id}>{direct?title:<>{display && <span class:list={['display',{latin:['Unit Distance','Shtuka'].includes(display)}]}>{display}</span>}<span class="prompt">{id==='unit-reveal'&&en?<>Just <strong>luck?</strong></>:id==='unit-reveal'?<>{prompt.slice(0,2)}<strong>{prompt.slice(2)}</strong></>:prompt}</span></>}</h2>
+      <h2 id={'title-'+id}>{direct?title:<>{display && <span class:list={['display',{latin:['Unit Distance','Shtuka'].includes(display)}]}>{display}</span>}<span class="prompt">{id==='unit-reveal'&&en?<>Just <strong>luck?</strong></>:id==='unit-reveal'?<>{prompt.slice(0,2)}<strong>{prompt.slice(2)}</strong></>:needleTitle?<><strong>{needleTitle[1]}</strong>{needleTitle[2]}</>:prompt}</span></>}</h2>
       {id==='unforced' && <div class="force-ledger">
         <div><time>09.08</time><span>{en?'From rest':'从静止出发'}</span><b>{en?'Forced':'有外力'}</b></div>
         <div><time>11.20</time><span>{en?'In motion':'初速度非零'}</span><b>{en?'Unforced':'无外力'}</b></div>
@@ -72,7 +73,7 @@ const beat=id==='inbox-return'?'reprise':impact?'wave':sweep?'strike':burst?'bat
       </div>
       {id==='inbox-return' && <a class="past-sources" href="#old-doubts">{en?'Posts, interview and dialogue ↗':'原帖、访谈与对白出处 ↗'}</a>}
       {beat && <Resonance id={id}/>}
-      {question && <blockquote>{id==='unit-distance'&&en?<>Can you add <strong>one more</strong>?</>:id==='unit-distance'?<>能不能<strong>多连一条</strong>？</>:question}</blockquote>}
+      {question && <blockquote>{id==='unit-distance'?<>{question.slice(0,en?12:3)}<strong>{question.slice(en?12:3,-1)}</strong>{question.slice(-1)}</>:question}</blockquote>}
       {id==='title-roll' && <ol id="titles" tabindex="0" aria-label={en?'First-day papers by group':'首日稿件题名，按组号排列'} lang="en">
         {manuscripts[0].papers.map(([group,,paper,flag])=><li><i>{group}</i><span>{paper}{flag&&<em>　{en?'Withdrawn':flag}</em>}</span></li>)}
       </ol>}

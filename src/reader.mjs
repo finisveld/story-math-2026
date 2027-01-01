@@ -309,6 +309,24 @@ function changeEdition(mark,link=alternate){
   location.assign(target.href)
 }
 cut.onclick=()=>changeEdition(position())
+function linkManuscript({currentTarget: manuscript}){
+  const {id,fraction}=position()
+  const scene=id.startsWith('ref-')?id.slice(4)
+    :id==='old-doubts'?'inbox-return':id==='riemann-press'?'riemann':id
+  const url=new URL(manuscript.href)
+  url.hash=scene
+  url.search=''
+  if(scene===id&&fraction>0)url.searchParams.set('progress',String(fraction))
+  if(one('#music').getAttribute('aria-checked')==='false')url.searchParams.set('quiet','1')
+  manuscript.href=url.href
+}
+// Keep a native link for keyboard navigation, copied links and opening a new tab.
+for(const link of all('#manuscript,#read-manuscript')){
+  for(const type of ['pointerenter','focus','click'])link.addEventListener(type,linkManuscript)
+  link.addEventListener('click',event=>{
+    if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)score?.transfer()
+  })
+}
 const translation=one('#translation')
 if(location.protocol!=='file:')translation.href=translation.dataset.route
 for(const language of [one('#language'),one('#switch-language')]){
@@ -385,7 +403,7 @@ one('#book').addEventListener('click',()=>{
 one('aside').hidden=recording
 play.onclick=start
 const disclosure=connectMenu(one('aside'),{pause,isPlaying:()=>running})
-for(const a of all('nav a:not(#language)'))a.onclick=e=>{
+for(const a of all('nav a[href^="#"]'))a.onclick=e=>{
   if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   takeControl()
   if(e.detail===0)document.getElementById(a.hash.slice(1))?.focus({preventScroll:true})

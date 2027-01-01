@@ -126,7 +126,7 @@ Finisveld Story 02　／　网页导演稿　／　2026 年 12 月 30 日确认�
 
 ### kakeya　10 月 26 日
 
-又是王虹获菲尔兹奖时的金色线段。读者先看到三维，再从 10 月 6 日的四维，走到 10 月 26 日增稿覆盖的任意维。等最后一个 n 落稳。
+七月，王虹和扎尔的名字旁写着「三维挂谷猜想」。十月，同一根金色线段转回来。大字落下，「全维度挂谷猜想」。读者先看到三维，再从 10 月 6 日的四维，走到 10 月 26 日增稿覆盖的任意维。等最后一个 n 落稳。
 
 ### inbox-return　十一月的声音
 
@@ -209,9 +209,13 @@ Finisveld Story 02　／　网页导演稿　／　2026 年 12 月 30 日确认�
 
 第 390 组的第一篇稿件给出了另一种可能。那片时空仍然唯一。可越过一道叫作柯西视界的边界，它有无穷多种接法，每一种都光滑，都满足同一套真空方程。
 
-选两种。跟着同一个人自由下落，沿一个方向量潮汐力。两笔描着同一条线走，直到越过视界的一刻，连各阶导数都吻合。往后，哪怕只多看极短的一段时间，也能分出两种读数。短版停在这里。
+选两种。跟着同一个人自由下落，沿一个方向量潮汐力。两笔描着同一条线走，直到越过视界的一刻，连各阶导数都吻合。往后，哪怕只多看极短的一段时间，也能分出两种读数。短版由这里转到星空。要是一生早已写定，连此刻那句「我不同意」，也在其中吗？
 
-长版再把初始条件稍稍改动一下。仍有许多种接法。再问弱宇宙监督关心的问题，远方能看见什么？在同一批例子里，光能从曲率任意高的区域传到无穷远。换回牛顿引力。六个天体在有限的时间里能走到无穷远吗？
+长版再把初始条件稍稍改动一下。仍有许多种接法。再问弱宇宙监督关心的问题，远方能看见什么？在同一批例子里，光能从曲率任意高的区域传到无穷远。
+
+让星光落在水面上。念陈子昂《登幽州台歌》。读到「后不见来者」，等一等。再把这五个字交给一千多年以后听见它的人。
+
+换回牛顿引力。六个天体在有限的时间里能走到无穷远吗？
 
 ### tensor-curve　算术张量曲线
 
@@ -275,9 +279,9 @@ Finisveld Story 02　／　网页导演稿　／　2026 年 12 月 30 日确认�
 
 ## Voice cues
 
-The [recording texts](README.md#narration) contain only spoken words. Start the clock on the first frame of the unfinished sum. Planned starts mark the first entrance in each group. Recorded windows span the earliest start to the latest end across both languages. Both use tenths of a second. The numbers after it identify the Mandarin / English paragraphs. The short films include the 48-second opening edit. Use each film’s subtitle track for the timing of individual lines.
+The [exported recording texts](narration/README.md) contain only spoken words. Start the clock on the first frame of the unfinished sum. Planned starts mark the first entrance in each group. Recorded windows span the earliest start to the latest end across both languages. Both use tenths of a second. The numbers after it identify the Mandarin / English paragraphs. The short films include the 48-second opening edit. Use each film’s subtitle track for the timing of individual lines.
 
-Keep the opening equation, the original mail headline and the return of 2026 silent. Hold the added diagonal before explaining the 1946 prediction. Leave the names in Philadelphia and the October title roll in silence. Give each of the eight year-end illustrations a spoken question. Keep the same observer through both tidal readings. Let the short cut leave the chart for the critical line. In the feature, distinguish the distant light before returning to Newtonian gravity. Recall the February grading desk and its keys before the turn. Say December as the workbooks appear, then let the letter, calendar and both closing exchanges play without narration.
+Keep the opening equation, the original mail headline and the return of 2026 silent. Hold the added diagonal before explaining the 1946 prediction. Leave the names in Philadelphia and the October title roll in silence. Give each of the eight year-end illustrations a spoken question. Keep the same observer through both tidal readings. Let the short cut move from the chart to a question under the stars. In the feature, distinguish the distant light, pause for Chen Zi’ang and the listener, then return to Newtonian gravity. Recall the February grading desk and its keys before the turn. Say December as the workbooks appear, then let the letter, calendar and both closing exchanges play without narration.
 
 The February letters are editorial reconstructions. The closing dialogue is fictional and separate from the Langlands letter. Keep the two speakers’ opinions about the Riemann announcement distinct. The percentage expresses personal judgment. Read BSD as initials. In Mandarin the script uses 什图卡 for Shtuka.
 
@@ -305,99 +309,107 @@ The February letters are editorial reconstructions. The closing dialogue is fict
 | `fel` | 03:42.5 · 31 / 24 | — |
 | `decline` | 03:49.1 · 32 / 25 | — |
 | `exam` | 03:56.0 · 33–35 / 26–27 | 01:05.7 · 12–13 / 12 |
-| `runners` | 04:14.3 · 36 / 28 | — |
-| `curve` | 04:20.9 · 37 / 29 | 01:17.7 · 14 / 13 |
-| `party` | 04:29.0 · 38–39 / 30–31 | — |
-| `unit-distance` | 04:42.8 · 40 / 32 | 01:25.1 · 15 / 14 |
-| `unit-distance` | 04:58.9 · 41 / 33 | 01:41.3 · 16 / 15 |
-| `unit-distance` | 05:06.1 · 42 / 34 | 01:48.8 · 17 / 16 |
-| `unit-reveal` | 05:16.7 · 43 / 35 | 01:58.5 · 18 / 17 |
-| `other-desk` | 05:29.7 · 44 / 36 | — |
-| `product` | 05:36.0 · 45 / 37 | 02:08.1 · 19 / 18 |
-| `test-two` | 05:43.9 · 46 / 38 | — |
-| `jacobian` | 05:49.6 · 47 / 39 | — |
-| `perfect` | 05:56.1 · 48–49 / 40 | — |
-| `philadelphia` | 06:05.8 · 50 / 41 | 02:14.5 · 20 / 19 |
-| `philadelphia` | 06:12.6 · 51 / 42 | 02:25.5 · 21 / 20 |
-| `honors` | 06:27.3 · 52–53 / 43 | — |
-| `more-awards` | 06:39.1 · 54 / 44 | — |
-| `kinetic` | 06:49.3 · 55–56 / 45 | 02:30.8 · 22 / 21 |
-| `volume` | 07:04.6 · 57 / 46 | — |
-| `volume-two` | 07:10.4 · 58 / 47 | — |
-| `volume-three` | 07:15.8 · 59 / 48 | — |
-| `critical` | 07:22.4 · 60–61 / 49 | 02:39.8 · 23–24 / 22 |
-| `lattice` | 07:36.0 · 62 / 50 | — |
-| `pressure` | 07:42.6 · 63–64 / 51 | — |
-| `current` | 07:55.3 · 65–67 / 52–53 | 02:51.2 · 25 / 23 |
-| `century` | 08:16.0 · 68 / 54 | — |
-| `routes` | 08:21.4 · 69 / 55 | — |
-| `papers` | 08:27.9 · 70 / 56 | 03:02.7 · 26 / 24 |
-| `papers` | 08:41.7 · 71 / 57 | 03:16.5 · 27 / 25 |
-| `unit-again` | 08:47.5 · 72–73 / 58 | 03:22.7 · 28 / 26 |
-| `names` | 09:05.4 · 74–75 / 59 | 03:32.3 · 29 / 27 |
-| `numbers` | 09:18.5 · 76 / 60 | — |
-| `needle-again` | 09:30.2 · 77 / 61 | — |
-| `dots` | 09:40.2 · 78 / 62 | — |
-| `board` | 09:49.9 · 79 / 63 | — |
-| `gas` | 09:59.5 · 80–81 / 64 | — |
-| `half-plane` | 10:16.5 · 82 / 65 | — |
-| `withdrawn` | 10:36.5 · 83–84 / 66 | 03:42.1 · 30–31 / 28 |
-| `closed` | 10:50.0 · 85 / 67 | — |
-| `penalty` | 10:55.3 · 86 / 68 | — |
-| `collatz` | 11:01.3 · 87 / 69 | — |
-| `kakeya` | 11:08.7 · 88 / 70 | 03:55.9 · 32 / 29 |
-| `october` | 11:18.8 · 89 / 71 | — |
-| `shorter` | 11:24.7 · 90 / 72 | — |
-| `denominator` | 11:30.4 · 91 / 73 | — |
-| `unforced` | 11:36.9 · 92 / 74 | 04:04.1 · 33 / 30 |
-| `riemann` | 12:05.7 · 93 / 75 | 04:33.3 · 34 / 31 |
-| `riemann` | 12:14.7 · 94 / 76 | 04:39.8 · 35 / 32 |
-| `riemann` | 12:21.2 · 95 / 77 | 04:46.9 · 36 / 33 |
-| `why` | 12:37.0 · 96 / 78 | 05:01.1 · 37 / 34 |
-| `small-rh` | 12:47.1 · 97 / 79 | — |
-| `tensor` | 12:58.5 · 98 / 80 | — |
-| `polytope` | 13:08.4 · 99 / 81 | — |
-| `fourth` | 13:14.0 · 100 / 82 | — |
-| `december` | 13:20.8 · 101 / 83 | 05:19.1 · 38 / 35 |
-| `sphere-four` | 13:32.7 · 102 / 84 | 05:28.4 · 39 / 36 |
-| `resolution` | 13:44.8 · 103 / 85 | — |
-| `abc` | 13:59.4 · 104–105 / 86–87 | 05:37.3 · 40 / 37 |
-| `adams` | 14:17.0 · 106 / 88 | — |
-| `powers` | 14:28.0 · 107 / 89 | — |
-| `periods` | 14:38.8 · 108 / 90 | — |
-| `beal` | 14:50.1 · 109 / 91 | 05:58.7 · 41 / 38 |
-| `powers-two` | 15:01.5 · 110 / 92 | — |
-| `rank` | 15:11.4 · 111–112 / 93–94 | 06:06.8 · 42–43 / 39 |
-| `tate` | 15:27.2 · 113 / 95 | — |
-| `avalanche` | 15:41.4 · 114 / 96 | 06:20.3 · 44 / 40 |
-| `last-a` | 15:50.7 · 115 / 97 | — |
-| `last-b` | 16:01.2 · 116 / 98 | — |
-| `last-c` | 16:10.8 · 117 / 99 | — |
-| `cohomology` | 16:29.1 · 118–120 / 100–102 | 06:39.6 · 45 / 41 |
-| `coefficient` | 16:49.3 · 121 / 103 | 06:48.5 · 46 / 42 |
-| `bsd-check` | 16:55.4 · 122 / 104 | — |
-| `last-d` | 17:00.1 · 123 / 105 | — |
-| `last-e` | 17:11.5 · 124 / 106 | — |
-| `last-f` | 17:23.9 · 125 / 107 | — |
-| `last-g` | 17:44.2 · 126 / 108 | — |
-| `last-h` | 17:54.6 · 127 / 109 | — |
-| `seven` | 18:06.9 · 128–129 / 110–111 | 06:54.1 · 47 / 43 |
-| `stability` | 18:22.5 · 130 / 112 | 07:04.2 · 48 / 44 |
-| `censorship` | 18:31.0 · 131 / 113 | 07:10.1 · 49 / 45 |
-| `censorship` | 18:38.7 · 132 / 114 | 07:14.9 · 50 / 46 |
-| `censorship` | 18:49.7 · 133 / 115 | — |
-| `censorship` | 19:01.7 · 134 / 116 | 07:19.9 · 51 / 47 |
-| `censorship` | 19:16.7 · 135 / 117 | — |
-| `censorship` | 19:22.7 · 136 / 118 | — |
-| `escape` | 19:27.6 · 137 / 119 | — |
-| `tensor-curve` | 19:33.7 · 138–139 / 120–121 | 07:30.8 · 52 / 48 |
-| `tensor-curve` | 19:47.5 · 140 / 122 | 07:37.2 · 53 / 49 |
-| `tensor-curve` | 19:53.3 · 141 / 123 | — |
-| `reciprocity` | 19:57.6 · 142 / 124 | 07:44.7 · 54 / 50 |
-| `check-gln` | 20:07.6 · 143 / 125 | — |
-| `shtuka` | 20:12.8 · 144–145 / 126–127 | 07:52.9 · 55–56 / 51 |
-| `last-j` | 20:35.0 · 146 / 128 | — |
-| `triple` | 20:40.1 · 147 / 129 | 08:12.9 · 57 / 52 |
-| `triple` | 20:46.8 · 148 / 130 | — |
-| `triple` | 20:51.3 · 149 / 131 | 08:22.5 · 58 / 53 |
-| `unity` | 20:55.4 · 150–151 / 132–133 | 08:26.4 · 59–60 / 54–55 |
+| `exam` | 04:13.8 · 36 / 28 | — |
+| `runners` | 04:23.3 · 37 / 29 | — |
+| `curve` | 04:29.9 · 38 / 30 | 01:17.7 · 14 / 13 |
+| `party` | 04:38.0 · 39–40 / 31–32 | — |
+| `unit-distance` | 04:51.8 · 41 / 33 | 01:25.1 · 15 / 14 |
+| `unit-distance` | 05:07.9 · 42 / 34 | 01:41.3 · 16 / 15 |
+| `unit-distance` | 05:15.1 · 43 / 35 | 01:48.8 · 17 / 16 |
+| `unit-reveal` | 05:25.7 · 44 / 36 | 01:58.5 · 18 / 17 |
+| `other-desk` | 05:38.7 · 45 / 37 | — |
+| `product` | 05:45.0 · 46 / 38 | 02:08.1 · 19 / 18 |
+| `test-two` | 05:52.9 · 47 / 39 | — |
+| `jacobian` | 05:58.6 · 48 / 40 | — |
+| `perfect` | 06:05.1 · 49–50 / 41 | — |
+| `philadelphia` | 06:14.8 · 51 / 42 | 02:14.5 · 20 / 19 |
+| `philadelphia` | 06:21.6 · 52 / 43 | 02:25.5 · 21 / 20 |
+| `honors` | 06:36.3 · 53–54 / 44 | — |
+| `more-awards` | 06:48.1 · 55 / 45 | — |
+| `kinetic` | 06:58.3 · 56–57 / 46 | 02:30.8 · 22 / 21 |
+| `volume` | 07:13.6 · 58 / 47 | — |
+| `volume-two` | 07:19.4 · 59 / 48 | — |
+| `volume-three` | 07:24.8 · 60 / 49 | — |
+| `critical` | 07:31.4 · 61–62 / 50 | 02:39.8 · 23–24 / 22 |
+| `lattice` | 07:45.0 · 63 / 51 | — |
+| `pressure` | 07:51.6 · 64–65 / 52 | — |
+| `current` | 08:04.3 · 66–68 / 53–54 | 02:51.2 · 25 / 23 |
+| `century` | 08:25.0 · 69 / 55 | — |
+| `routes` | 08:30.4 · 70 / 56 | — |
+| `papers` | 08:36.9 · 71 / 57 | 03:02.7 · 26 / 24 |
+| `papers` | 08:50.7 · 72 / 58 | 03:16.5 · 27 / 25 |
+| `unit-again` | 08:56.5 · 73–74 / 59 | 03:22.7 · 28 / 26 |
+| `names` | 09:14.4 · 75–76 / 60 | 03:32.3 · 29 / 27 |
+| `numbers` | 09:27.5 · 77 / 61 | — |
+| `needle-again` | 09:39.2 · 78 / 62 | — |
+| `dots` | 09:49.2 · 79 / 63 | — |
+| `board` | 09:58.9 · 80 / 64 | — |
+| `gas` | 10:08.5 · 81–82 / 65 | — |
+| `half-plane` | 10:25.5 · 83 / 66 | — |
+| `withdrawn` | 10:45.5 · 84–85 / 67 | 03:42.1 · 30–31 / 28 |
+| `closed` | 10:59.0 · 86 / 68 | — |
+| `penalty` | 11:04.3 · 87 / 69 | — |
+| `collatz` | 11:10.3 · 88 / 70 | — |
+| `kakeya` | 11:17.7 · 89 / 71 | 03:55.9 · 32 / 29 |
+| `october` | 11:27.8 · 90 / 72 | — |
+| `shorter` | 11:33.7 · 91 / 73 | — |
+| `denominator` | 11:39.4 · 92 / 74 | — |
+| `unforced` | 11:45.9 · 93 / 75 | 04:04.1 · 33 / 30 |
+| `riemann` | 12:14.7 · 94 / 76 | 04:33.3 · 34 / 31 |
+| `riemann` | 12:23.7 · 95 / 77 | 04:39.8 · 35 / 32 |
+| `riemann` | 12:30.2 · 96 / 78 | 04:46.9 · 36 / 33 |
+| `why` | 12:46.0 · 97 / 79 | 05:01.1 · 37 / 34 |
+| `small-rh` | 12:56.1 · 98 / 80 | — |
+| `tensor` | 13:07.5 · 99 / 81 | — |
+| `polytope` | 13:17.4 · 100 / 82 | — |
+| `fourth` | 13:23.0 · 101 / 83 | — |
+| `december` | 13:29.8 · 102 / 84 | 05:19.1 · 38 / 35 |
+| `sphere-four` | 13:41.7 · 103 / 85 | 05:28.4 · 39 / 36 |
+| `resolution` | 13:53.8 · 104 / 86 | — |
+| `abc` | 14:08.4 · 105–106 / 87–88 | 05:37.3 · 40 / 37 |
+| `adams` | 14:26.0 · 107 / 89 | — |
+| `powers` | 14:37.0 · 108 / 90 | — |
+| `periods` | 14:47.8 · 109 / 91 | — |
+| `beal` | 14:59.1 · 110 / 92 | 05:58.7 · 41 / 38 |
+| `powers-two` | 15:10.5 · 111 / 93 | — |
+| `rank` | 15:20.4 · 112–113 / 94–95 | 06:06.8 · 42–43 / 39 |
+| `tate` | 15:36.2 · 114 / 96 | — |
+| `avalanche` | 15:50.4 · 115 / 97 | 06:20.3 · 44 / 40 |
+| `avalanche` | 15:59.4 · 116 / 98 | — |
+| `last-a` | 16:08.7 · 117 / 99 | — |
+| `last-b` | 16:19.2 · 118 / 100 | — |
+| `last-c` | 16:28.8 · 119 / 101 | — |
+| `cohomology` | 16:47.1 · 120–122 / 102–104 | 06:39.6 · 45 / 41 |
+| `coefficient` | 17:07.3 · 123 / 105 | 06:48.5 · 46 / 42 |
+| `bsd-check` | 17:13.4 · 124 / 106 | — |
+| `last-d` | 17:18.1 · 125 / 107 | — |
+| `last-e` | 17:29.5 · 126 / 108 | — |
+| `last-f` | 17:41.9 · 127 / 109 | — |
+| `last-g` | 18:02.2 · 128 / 110 | — |
+| `last-h` | 18:12.6 · 129 / 111 | — |
+| `seven` | 18:24.9 · 130–131 / 112–113 | 06:54.1 · 47 / 43 |
+| `stability` | 18:40.5 · 132 / 114 | 07:04.2 · 48 / 44 |
+| `censorship` | 18:49.0 · 133 / 115 | 07:10.1 · 49 / 45 |
+| `censorship` | 18:56.7 · 134 / 116 | 07:14.9 · 50 / 46 |
+| `censorship` | 19:07.7 · 135 / 117 | — |
+| `censorship` | 19:19.7 · 136 / 118 | 07:19.9 · 51 / 47 |
+| `censorship` | 19:34.7 · 137 / 119 | — |
+| `censorship` | 19:40.7 · 138 / 120 | — |
+| `censorship` | 19:45.0 · 139 / 121 | — |
+| `censorship` | 19:51.7 · 140 / 122 | 07:30.1 · 52 / 48 |
+| `censorship` | 20:07.7 · 141 / 123 | — |
+| `censorship` | 20:21.7 · 142 / 124 | 07:41.9 · 53 / 49 |
+| `escape` | 20:37.6 · 143 / 125 | — |
+| `tensor-curve` | 20:43.7 · 144–145 / 126–127 | 07:52.8 · 54 / 50 |
+| `tensor-curve` | 20:57.5 · 146 / 128 | 07:59.2 · 55 / 51 |
+| `tensor-curve` | 21:03.3 · 147 / 129 | — |
+| `reciprocity` | 21:07.6 · 148 / 130 | 08:06.7 · 56 / 52 |
+| `check-gln` | 21:21.6 · 149 / 131 | — |
+| `shtuka` | 21:26.8 · 150–151 / 132–133 | 08:18.9 · 57–58 / 53 |
+| `last-j` | 21:49.0 · 152 / 134 | — |
+| `triple` | 21:54.1 · 153 / 135 | 08:38.9 · 59 / 54 |
+| `triple` | 22:00.8 · 154 / 136 | — |
+| `triple` | 22:05.3 · 155 / 137 | 08:48.5 · 60 / 55 |
+| `unity` | 22:09.4 · 156 / 138 | 08:52.4 · 61 / 56 |
+| `unity` | 22:15.7 · 157 / 139 | 08:58.7 · 62 / 57 |
+| `unity` | 22:23.5 · 158 / 140 | 09:06.5 · 63 / 58 |

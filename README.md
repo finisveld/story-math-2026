@@ -18,9 +18,13 @@ The snapshot distinguishes the December 30 bar cutoff from December 31 event cov
 
 ## Web release
 
-Use Node.js 26 and Yarn 4.18. Run `yarn install --immutable`, `yarn test` and `yarn build:web v1.0.4`. The last command writes four entries, versioned shared assets and their SHA-256 manifest to `.release/math-2026/v1.0.4/`. Choose a new version for changed files. Follow the [Story website release steps](https://github.com/finisveld/story-website#story-integration-contract) to test, upload or activate the directory. Git pushes do not deploy.
+Use Node.js 26 and Yarn 4.18. Run `yarn install --immutable`, `yarn test` and `yarn build:web v1.0.5`. The last command writes four readers with four matching manuscripts, versioned shared assets and their SHA-256 manifest to `.release/math-2026/v1.0.5/`. Choose a new version for changed files. Follow the [Story website release steps](https://github.com/finisveld/story-website#story-integration-contract) to test, upload or activate the directory. Git pushes do not deploy.
 
 The web reader draws frames locally and requests music on interaction. It needs no private recordings, rendering tools or production credentials. The film sections below describe optional local production workflows. Run `yarn build:offline` with Python installed for portable reading files.
+
+## Manuscript
+
+Open **Read the manuscript** from Settings or Contents. The [full manuscript](http://127.0.0.1:4398/math-2026/manuscript/) opens at the current scene when entered from the reader. Switch to [continuous narration](http://127.0.0.1:4398/math-2026/manuscript/?read=1) to read the spoken text alone. The [short cut](http://127.0.0.1:4398/math-2026/short/manuscript/) and both English editions have their own pages. Links such as [the horizon](http://127.0.0.1:4398/math-2026/manuscript/#censorship) work directly. Return to the film paused.
 
 ## Local development
 
@@ -71,13 +75,13 @@ With the local player running, use `node checks/film-player.cjs full-en` to veri
 
 ## Narrated short films
 
-The [Mandarin](narration/zh-short.txt) and [English](narration/en-short.txt) recordings use 60 and 55 paragraphs respectively. The film opens on the same unfinished sum as the reader. The [48-second edit](scripts/short-opening.cjs) keeps the first action at 1.5 seconds, puts the correct answer ahead of the mistaken reading and shows the special case before 2016. It cuts from silver to the mail and then gold. Both web editions give the opening problems more time. The AIME sheet and the sphere demonstration appear only in the full cut. January begins at 48 seconds in both films.
+The [Mandarin](narration/zh-Hans.json) and [English](narration/en.json) short scripts use 63 and 58 paragraphs respectively. The film opens on the same unfinished sum as the reader. The [48-second edit](scripts/short-opening.cjs) keeps the first action at 1.5 seconds, puts the correct answer ahead of the mistaken reading and shows the special case before 2016. It cuts from silver to the mail and then gold. Both web editions give the opening problems more time. The AIME sheet and the sphere demonstration appear only in the full cut. January begins at 48 seconds in both films.
 
 The [speech marks](scripts/short_cues.py) are relative to the shot after January begins. The [Mandarin](http://127.0.0.1:4418/math-2026/zh/) and [English](http://127.0.0.1:4418/math-2026/en/) players serve the finished films and switchable captions on loopback. The MP4 and SRT follow the director clock. The MP3 and WAV under `.renders/math-2026-short-{zh,en}-moss.*` are continuous listening copies. The aligned voice and mix stay in `.cache/moss-short-48/{zh,en}/`. Check the two name changes, the silent question after Shtuka and the last exchange before approving an export.
 
 ## Narrated features
 
-The [Mandarin feature](narration/zh-full.txt) has 151 takes and the [English feature](narration/en-full.txt) has 133. Use the same reader build, projection check, Python environment and private MOSS workflow as the short films. Each language has its own [speech marks](scripts/full_cues.py) on the full projection, including the prologue and two detail holds. Keep pronunciation changes in the recording inputs and the original spelling in the subtitles.
+The [Mandarin feature](narration/zh-Hans.json) has 158 takes and the [English feature](narration/en.json) has 140. Use the same reader build, projection check, Python environment and private MOSS workflow as the short films. Each language has its own [speech marks](scripts/full_cues.py) on the full projection, including the prologue and two detail holds. Keep pronunciation changes in the recording inputs and the original spelling in the subtitles.
 
 The mixer uses the source WAVs in `.cache/moss-full-{zh,en}/`. Rerun it after any recording or timing changes. The [English](http://127.0.0.1:4418/math-2026/en/full/) and [Mandarin](http://127.0.0.1:4418/math-2026/zh/full/) players use the MP4 and SRT in `.renders/math-2026-full-{zh,en}-moss.*`. The companion WAV and MP3 close the long visual pauses for listening. Check the 722 sheets, the two distances of the pentagon, the three finite-field diagrams and the final silent exchanges on the picture master.
 
@@ -89,11 +93,11 @@ yarn build
 yarn preview
 ```
 
-The [Astro route](src/pages/math-2026/%5B...edition%5D.astro) and [edition order](src/lib/edition.ts) generate both cuts locally. The full cut has 112 scenes and plays for 21 min 51 s. The short cut has 54 scenes and plays for 10 min 28.1 s. Both include transitions and two interaction holds. Reduced motion uses static illustrations. The offline build is separate from the web release.
+The [Astro route](src/pages/math-2026/%5B...edition%5D.astro) and [edition order](src/lib/edition.ts) generate both cuts locally. The full cut has 112 scenes and plays for 23 min 15 s. The short cut has 54 scenes and plays for 11 min 04.1 s. Both include transitions and two interaction holds. Reduced motion uses static illustrations. The offline build is separate from the web release.
 
 After installation builds work offline. Open [the full file](.renders/math-2026-reader.html) or [the short file](.renders/math-2026-short.html). Keep these beside the [English full file](.renders/math-2026-reader-en.html) and [English short file](.renders/math-2026-short-en.html) for offline edition and language switching. The [dist entry](dist/math-2026/index.html) also opens directly. Each embeds paper, fonts, music and interaction code. External citations need a connection.
 
-The gear opens playback, contents, editions and music. Check that manual input interrupts playback and that switching from a full-only scene lands at the start of the preceding shared scene. Contents supports 12 explicit bookmarks and an automatic return position. Blocked storage limits persistence to the current page. Local file storage varies by browser. Check music opt-out, position transfer when session storage is shared, background pause and silent frame review. The [reading score](src/assets/fifth-line.mp3) combines three Sound instrumentals into an 8 min 03 s loop. The [solo piano](src/assets/workbooks.mp3) enters during the unit-distance demonstration and returns with the two workbooks. The [offline archive](.renders/math-2026-offline.zip) contains the four reading files.
+The gear opens playback, contents, the manuscript, languages, editions and music. Check that manual input interrupts playback and that switching from a full-only scene lands at the start of the preceding shared scene. Contents supports 12 explicit bookmarks and an automatic return position. Blocked storage limits persistence to the current page. Local file storage varies by browser. Check music opt-out, position transfer when session storage is shared, background pause and silent frame review. The [reading score](src/assets/fifth-line.mp3) combines three Sound instrumentals into an 8 min 03 s loop. The [solo piano](src/assets/workbooks.mp3) enters during the unit-distance demonstration and returns with the two workbooks. The [offline archive](.renders/math-2026-offline.zip) contains four readers and their four manuscripts. Extract all eight files together.
 
 ## Browser checks
 
@@ -128,44 +132,39 @@ Run `node checks/ending.cjs` after the build. It checks the dates on Nelson’s 
 
 ## Narration
 
-Choose a plain UTF-8 script for the recording session. Blank lines separate takes. Follow the [director’s cue sheet](SCREENPLAY.md#voice-cues) for each paragraph’s place in the film. The web editions play without recorded speech.
+Edit each scene in [narration](narration/README.md). Run `node narration/script.mjs` to export four UTF-8 recording scripts to `.renders/narration/`. Blank lines separate takes. The [cue sheet](SCREENPLAY.md#voice-cues) follows those paragraphs. The web editions play without recorded speech.
 
-| Language | Full | Short |
-| --- | --- | --- |
-| English | [Full script](narration/en-full.txt) | [Short script](narration/en-short.txt) |
-| Mandarin | [Full script](narration/zh-full.txt) | [Short script](narration/zh-short.txt) |
-
-Keep the four texts in this directory free of time codes and stage directions. After rebuilding and running the projection check, use `python scripts/voice_windows.py --planned` to check the planned entrances without any audio. Use `--planned --write` to refresh the table before recording. With all four mixes present, run `python scripts/voice_windows.py` to compare the scripts and recorded timings with the director’s cue sheet. After a change, review the paragraph groups and run `python scripts/voice_windows.py --write` to refresh both the screenplay and the [recording copy](.renders/math-2026-voice-cues.md).
+After rebuilding and running the projection check, use `python scripts/voice_windows.py --planned` to check the planned entrances without any audio. Use `--planned --write` to refresh the table before recording. With all four mixes present, run `python scripts/voice_windows.py` to compare the scripts and recorded timings with the director’s cue sheet. After a change, review the paragraph groups and run `python scripts/voice_windows.py --write` to refresh both the screenplay and the [recording copy](.renders/math-2026-voice-cues.md).
 
 For a listening session, run `node checks/projection.cjs --dev` against the local reader. Use `STORY_PREVIEW` to select another local origin if port 4398 is occupied. Run the four narration commands with `--listen-only` and compare their clocks using `python scripts/voice_windows.py --audition`. Adding `--write` in audition mode updates only the screenplay. The audio stays in each private recording directory under `audio/`.
 
 ## Reader and film timing
 
-[The October notice](http://127.0.0.1:4398/math-2026/?play=closed) begins at 10:50.530. Allow 3.86 seconds for the question and 0.64 for the turn. The English line starts half a second before the page arrives. The [short cut](http://127.0.0.1:4398/math-2026/short/?play=withdrawn) goes from the three withdrawals back to the needle. [Reading copy](src/lib/reading.ts) keeps the longer explanations with the source links. Preserve the full motion of the ruler, the manuscript pullback and the [two notebooks](src/film/notebooks.mjs).
+[The October notice](http://127.0.0.1:4398/math-2026/?play=closed) begins at 10:59.530. Allow 3.86 seconds for the question and 0.64 for the turn. The English line starts half a second before the page arrives. The [short cut](http://127.0.0.1:4398/math-2026/short/?play=withdrawn) goes from the three withdrawals back to the needle. [Reading copy](src/lib/reading.ts) keeps the longer explanations with the source links. Preserve the full motion of the ruler, the manuscript pullback and the [two notebooks](src/film/notebooks.mjs).
 
 Recording filenames in the speech marks stay with their original words when the edit moves a paragraph. New pickups use descriptive filenames. Display numbers in the [screenplay](SCREENPLAY.md#voice-cues) follow the current scripts.
 
-[December 31](research/notes/december-31.md) enters at 18:06.710 in [full Play](http://127.0.0.1:4398/math-2026/?play=seven), 08:08.840 in [short Play](http://127.0.0.1:4398/math-2026/short/?play=seven) and 06:53.940 in the narrated short. From the ruler to the two notebooks, allow 110.620 seconds in the full cut and 50.600 in the short cut. Both languages share an edit. Scene holds and short overrides live in [the reading book](src/lib/scenes.json). [Joins and detail shots](src/director/projection.mjs) are independent of display height and sentence length.
+[December 31](research/notes/december-31.md) enters at 18:24.710 in [full Play](http://127.0.0.1:4398/math-2026/?play=seven), 08:08.840 in [short Play](http://127.0.0.1:4398/math-2026/short/?play=seven) and 06:53.940 in the narrated short. From the ruler to the two notebooks, allow 162.620 seconds in the full cut and 72.600 in the short cut. Both languages share an edit. Scene holds and short overrides live in [the reading book](narration/scenes.json). [Joins and detail shots](src/director/projection.mjs) are independent of display height and sentence length.
 
-The planned picture lengths for narration are 21:51.000 in the feature and 09:13.200 in the short. The short has a different opening from the web reader. The first line of the February callback is scheduled at 20:55.370 and 08:26.380 respectively. The final 25 seconds are shared.
+The planned picture lengths for narration are 23:15.000 in the feature and 09:49.200 in the short. The short has a different opening from the web reader. The first line of the February callback is scheduled at 22:09.370 and 08:52.380 respectively. The final 25 seconds are shared.
 
-The [page camera](src/reader.mjs) uses the same composition for reading, playback and recording. [The clock](src/director/clock.mjs) maps pinned holds and eased travel to reversible page positions. [Article illustrations](src/film/theatre.mjs) remain in the page during a handoff. The apple-pie example uses an editorial addition problem followed by a documented reversal of the quantities in a subtraction problem. Read [the source note](research/notes/2026-questions.md) and compare the label under 26 before and after the reveal. In the [year-end questions](http://127.0.0.1:4398/math-2026/?play=last-a) and [strong cosmic censorship](http://127.0.0.1:4398/math-2026/?play=censorship), follow the underlined dates to scope notes and sources. The [short version](http://127.0.0.1:4398/math-2026/short/?play=censorship) leaves on the tidal plot. The [paragraph entrances](src/reader/passages.mjs) use elapsed time on the illustration clock. Static and reduced-motion reading show the passage in order. Run `node checks/passages.cjs` for the four offline editions, or add `--dev` for the local site.
+The [page camera](src/reader.mjs) uses the same composition for reading, playback and recording. [The clock](src/director/clock.mjs) maps pinned holds and eased travel to reversible page positions. [Article illustrations](src/film/theatre.mjs) remain in the page during a handoff. The apple-pie example uses an editorial addition problem followed by a documented reversal of the quantities in a subtraction problem. Read [the source note](research/notes/2026-questions.md) and compare the label under 26 before and after the reveal. In the [year-end questions](http://127.0.0.1:4398/math-2026/?play=last-a) and [strong cosmic censorship](http://127.0.0.1:4398/math-2026/?play=censorship), follow the underlined dates to scope notes and sources. The [short version](http://127.0.0.1:4398/math-2026/short/?play=censorship) moves from the tidal plot to a question about a predetermined reply. The feature continues to Chen Zi’ang’s poem and the listener who came after him. The [paragraph entrances](src/reader/passages.mjs) use elapsed time on the illustration clock. Static and reduced-motion reading show the passage in order. Run `node checks/passages.cjs` for the four offline editions, or add `--dev` for the local site.
 
 [Theatre](src/film/theatre.mjs) draws the same camera view for automatic playback, reverse seeks and offline capture. Each take is a function of elapsed time. The two editions can use different routes across the same desk. [Screen copy](src/film/copy.mjs) pairs English and Chinese. The underlying [close-ups](src/lib/closeups.mjs) and [reading editions](src/edition.mjs) keep their own text.
 
 | Full film | Subject and cut |
 | --- | --- |
 | 00:00.000 | [Opening ledger](src/film/ledger.mjs). Start with the unfinished sum. |
-| 04:42.230 | [Unit distance](src/film/distance.mjs). Keep all four sides fixed in length. Follow the fifth edge as the grid grows around it. |
-| 08:27.480 | [Manuscripts](src/film/archive.mjs). Hold the positions of all 722 sheets, enter group 032 and come back out with three red stamps. The positions and the sign example are illustrative. |
-| 13:20.030 | [December](src/film/december.mjs). Interrupt the falling manuscripts with the institute statement, then hold the question. |
-| 15:50.430 | [The sound of a surface](src/film/year-end.mjs). Follow with a frame and a hundred-step walk. |
-| 17:23.630 | [The four-sphere](http://127.0.0.1:4398/math-2026/?play=last-f). First measure a meridian, then change the metric under a fixed Ricci condition. |
-| 18:06.710 | [The last release](src/film/returns.mjs). Bring back the ruler, flow and critical line. Follow a citation to the first volume. |
-| 18:30.710 | [Strong cosmic censorship](src/film/censorship.mjs). Keep the same observer and reference axis across both solutions. |
-| 19:57.330 | [Two notebooks](src/film/notebooks.mjs). Count the points, include the point at infinity and match the trace to the coefficient of q⁵. |
-| 20:55.010 | [Workbooks](src/film/desk.mjs). Start with Nelson grading the second problem in February. Turn the desk to reveal the two December workbooks. |
-| 21:26.000 | [Epilogue](src/film/epilogue.mjs). Let the blue iris fill the frame before 2027 moves into place. |
+| 04:51.230 | [Unit distance](src/film/distance.mjs). Keep all four sides fixed in length. Follow the fifth edge as the grid grows around it. |
+| 08:36.480 | [Manuscripts](src/film/archive.mjs). Hold the positions of all 722 sheets, enter group 032 and come back out with three red stamps. The positions and the sign example are illustrative. |
+| 13:29.030 | [December](src/film/december.mjs). Interrupt the falling manuscripts with the institute statement, then hold the question. |
+| 16:08.430 | [The sound of a surface](src/film/year-end.mjs). Follow with a frame and a hundred-step walk. |
+| 17:41.630 | [The four-sphere](http://127.0.0.1:4398/math-2026/?play=last-f). First measure a meridian, then change the metric under a fixed Ricci condition. |
+| 18:24.710 | [The last release](src/film/returns.mjs). Bring back the ruler, flow and critical line. Follow a citation to the first volume. |
+| 18:48.710 | [Strong cosmic censorship](src/film/censorship.mjs). Keep the same observer and reference axis across both solutions. |
+| 21:07.330 | [Two notebooks](src/film/notebooks.mjs). Count the points, include the point at infinity and match the trace to the coefficient of q⁵. |
+| 22:09.010 | [Workbooks](src/film/desk.mjs). Start with Nelson grading the second problem in February. Turn the desk to reveal the two December workbooks. |
+| 22:50.000 | [Epilogue](src/film/epilogue.mjs). Let the blue iris fill the frame before 2027 moves into place. |
 
 ## Frame review
 
@@ -186,7 +185,7 @@ await window.mathDirectorFrame(cut.ms)
 
 [Question sources](research/notes/2026-questions.md), [annual selections](research/notes/2026-longlist.md), [the final week](research/notes/2026-last-week.md), [386 manuscript groups](research/notes/2026-openai-index.md) and [December research](research/README.md) inform the [editions](src/edition.mjs). Each cut credits its own sources. Keep the 2027 calendar as a preview and distinguish publication, machine checking and scholarly acceptance. The two opening letters are editorial reconstructions. Bilibili entries retain titles and attribution without embedding videos.
 
-Timed shots keep their performed question, reply and hold in the [reader table](src/lib/scenes.json). The source table controls order, dates, names and citations. After storyboard changes run `python -X utf8 research/tools/question_cut.py`. Add `--fetch` for missing fixed catalogues or `--check` to verify 81 timeline entries, 38 year-end supplements and three catalogues. Regular builds use the stored records without research originals.
+The [scene list](narration/scenes.json) keeps the measured holds. Localized scripts own the questions and replies. The source table controls order, dates, names and citations. After storyboard changes run `python -X utf8 research/tools/question_cut.py`. Add `--fetch` for missing fixed catalogues or `--check` to verify 81 timeline entries, 38 year-end supplements and three catalogues. Regular builds use the stored records without research originals.
 
 For new characters install FontTools and Brotli and run `python scripts/type.py C:\Windows\Fonts\NotoSerifSC-VF.ttf` or supply another local path to the variable font. Rebuild and retain the [SIL OFL](public/press/OFL.txt). Paper comes from the first story's `public/press/paper.webp` and the signature from the Story brand. Generate diagrams locally from data and geometry.
 

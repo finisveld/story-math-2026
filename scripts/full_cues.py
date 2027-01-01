@@ -14,6 +14,8 @@ DECEMBER_QUESTIONS = {
 CENSORSHIP = [
     (300, 'censorship-1'), (8000, 'censorship-2'), (19000, 'censorship-3'),
     (31000, 'censorship-4'), (46000, 'censorship-5'), (52000, 'censorship-6'),
+    (56300, 'censorship-7'), (63000, 'censorship-8'), (79000, 'censorship-9'),
+    (93000, 'censorship-10'),
 ]
 
 # Each pair gives milliseconds from the shot and a stable recording stem.
@@ -40,7 +42,7 @@ MARKS = {
     'coefficients': [(220, 'cut-coefficients')],
     'fel': [(220, 'cut-fel')],
     'decline': [(590, '036')],
-    'exam': [(360, '037'), (6340, '038'), (13240, '039')],
+    'exam': [(360, '037'), (6340, '038'), (13240, '039'), (18200, 'exam-after-keys')],
     'runners': [(220, 'cut-runners')],
     'curve': [(210, 'cut-curve')],
     'party': [(340, '043'), (9190, '044')],
@@ -99,7 +101,7 @@ MARKS = {
     'powers-two': [(570, '126')],
     'rank': [(300, '127'), (8490, 'cut-rank-end')],
     'tate': [(740, '130')],
-    'avalanche': [(2230, '131')],
+    'avalanche': [(2230, '131'), (10800, 'avalanche-after-question')],
     'last-a': [(220, 'cut-last-a')],
     'last-b': [(220, 'cut-last-b')],
     'last-c': [(220, 'cut-last-c')],
@@ -117,7 +119,7 @@ MARKS = {
     'shtuka': [(330, '143'), (7150, '144-reading')],
     'last-j': [(450, 'cut-last-j')],
     'triple': [(1140, '147'), (7150, '148'), (11690, '149')],
-    'unity': [(360, '150-grader'), (6690, '151-workbooks')],
+    'unity': [(360, '150-grader'), (6690, '151-workbooks'), (14500, 'unity-problems')],
 }
 
 ENGLISH = {
@@ -141,7 +143,7 @@ ENGLISH = {
     'coefficients': [(220, 'cut-coefficients')],
     'fel': [(220, 'cut-fel')],
     'decline': [(560, '026')],
-    'exam': [(360, '027'), (9890, '028')],
+    'exam': [(360, '027'), (9890, '028'), (18200, 'exam-after-keys')],
     'runners': [(220, 'cut-runners')],
     'curve': [(210, 'cut-curve')],
     'party': [(340, '032'), (9190, '033')],
@@ -200,7 +202,7 @@ ENGLISH = {
     'powers-two': [(550, '094')],
     'rank': [(300, '095'), (10250, 'cut-rank-end')],
     'tate': [(700, '097')],
-    'avalanche': [(1740, '098')],
+    'avalanche': [(1740, '098'), (10800, 'avalanche-after-question')],
     'last-a': [(220, 'cut-last-a')],
     'last-b': [(220, 'cut-last-b')],
     'last-c': [(220, 'cut-last-c')],
@@ -218,7 +220,7 @@ ENGLISH = {
     'shtuka': [(340, '109'), (10820, '110')],
     'last-j': [(450, 'cut-last-j')],
     'triple': [(490, '113'), (7430, '114'), (11690, '115')],
-    'unity': [(360, '116-grader'), (6690, '117-workbooks')],
+    'unity': [(360, '116-grader'), (6690, '117-workbooks'), (14500, 'unity-problems')],
 }
 
 

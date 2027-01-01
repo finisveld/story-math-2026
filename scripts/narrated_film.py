@@ -114,7 +114,7 @@ def install(pairs, stage):
 def sound_inputs(folder, takes, at, duration):
     # A voice-only revision can reuse the picture. A changed score must invalidate the mix.
     dependencies = ['scripts/short_film.py', 'scripts/short_voice.py', 'scripts/ending-sound.mjs',
-                    'src/lib/keystrokes.mjs', 'src/lib/epilogue.mjs', 'src/lib/scenes.json', 'src/lib/scenes.en.json']
+                    'src/lib/keystrokes.mjs', 'src/lib/epilogue.mjs', 'narration/zh-Hans.json', 'narration/en.json']
     dependencies.extend(f'src/assets/{name}.mp3' for name in
                         ('fifth-line', 'workbooks', 'press', 'pressure', 'converge'))
     return dict(at=at, duration=duration, sources={p: digest(ROOT/p) for p in dependencies}, takes=[

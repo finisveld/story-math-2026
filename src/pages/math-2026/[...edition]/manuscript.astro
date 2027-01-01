@@ -1,0 +1,116 @@
+---
+import {edition, englishEdition} from '../../../lib/edition'
+import {reading} from '../../../lib/reading'
+import {route} from '../../../lib/routes.mjs'
+import {manuscript} from '../../../manuscript/edition.mjs'
+import {copy, chapters} from '../../../manuscript/interface'
+import css from '../../../manuscript/page.css?raw'
+import navigation from '../../../manuscript/navigation.js?raw'
+
+export function getStaticPaths() {
+  return [undefined, 'short', 'en', 'en/short'].map(edition => ({params: {edition}}))
+}
+
+const english = Astro.params.edition?.startsWith('en') ?? false
+const short = Astro.params.edition?.endsWith('short') ?? false
+const lang = english ? 'en' : 'zh-Hans'
+const other = english ? 'zh-Hans' : 'en'
+const text = copy[lang]
+const hosted = process.env.STORY_WEB === '1'
+const reader = route(english, short, false, hosted)
+const alternate = route(english, !short, true, hosted)
+const translated = route(!english, short, true, hosted)
+const canonical = (en:boolean) => new URL(route(en, short, true, true), Astro.site)
+const scenes = (english ? englishEdition : edition)(!short)
+const pages = manuscript(scenes.map(scene => reading(scene, english, !short)), english, !short)
+const contents = pages.filter(({id}) => chapters[id]).map(({id}) => ({id, name:chapters[id][english ? 0 : 1]}))
+const number = (index:number) => String(index + 1).padStart(2, '0')
+const cut = short ? text.short : text.full
+---
+<!doctype html>
+<html lang={lang} data-length={short ? 'short' : 'long'}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{text.title} · {cut} · {text.manuscript} · Finisveld Story</title>
+    <link rel="icon" href="data:,"/>
+    <link rel="canonical" href={canonical(english)}/>
+    <link rel="alternate" hreflang={other} href={canonical(!english)}/>
+    <style is:global set:html={css}></style>
+  </head>
+  <body id="top">
+    <header>
+      <div class="shell">
+        <a class="brand" href="#top"><span aria-hidden="true">=</span>{text.title}</a>
+        <nav aria-label={text.views}>
+          <button type="button" id="continuous" aria-pressed="false" hidden>{text.read}</button>
+          {([false, true] as const).map(isShort => isShort === short
+            ? <a id="current-cut" aria-current="page" href="#top">{cut}</a>
+            : <a id="other-cut" href={alternate}>{isShort ? text.short : text.full}</a>)}
+          <a id="back-to-reader" href={reader}>{text.back}<span aria-hidden="true"> ↗</span></a>
+          <a id="translation" lang={other} hreflang={other} href={translated}>{text.switch}</a>
+        </nav>
+      </div>
+    </header>
+    <div class="shell grid">
+      <aside aria-label={text.toc}>
+        <h2 class="kicker">Finisveld　·　{text.toc}</h2>
+        <ol>
+          {contents.map(({id, name}, i) => <li><a href={'#' + id}><i>{number(i)}</i>{name}</a></li>)}
+        </ol>
+        <a class="top-link" href="#top">{text.top} ↑</a>
+      </aside>
+      <main>
+        <div class="jump">
+          <select id="jump" aria-label={text.toc} hidden>
+            {contents.map(({id, name}, i) => <option value={id}>{number(i)}　{name}</option>)}
+          </select>
+        </div>
+        <div class="intro">
+          <div class="kicker">Finisveld Story　/　02　·　{text.manuscript}</div>
+          <h1><span>{cut}</span></h1>
+          <p>{pages.length} {text.scenes}　·　{text.intro}</p>
+        </div>
+        {pages.map(({id, label, heading, title, lines, voice, credit, note, links, shared, duration}, index) => (
+          <article id={id} tabindex="-1" data-shared={shared} data-chapter={chapters[id] ? true : undefined} class:list={{silent: !voice.length}}>
+            <div class="meta">
+              <a class="scene-link" href={'#' + id} aria-label={text.link + ' · ' + number(index) + ' ' + title}>
+                <i>{number(index)}</i>{label || (id === 'answer-line' ? text.prologue : text.end)}
+              </a>
+              <a class="return" href={reader+'#'+id} aria-label={text.moment + ' · ' + number(index)}>
+                <span>{duration / 1000} {text.seconds}</span><span aria-hidden="true"> ↗</span>
+              </a>
+            </div>
+            <h2>{heading && <span>{heading}</span>}{title}</h2>
+            <div class="body">
+              {lines.map(line => <p>{line}</p>)}
+            </div>
+            {id === 'year-2027' && <small>{text.no}</small>}
+            {voice.length ?
+              <div class="narration" aria-label={text.narration} role="group">
+                <strong class="kicker">{text.narration}</strong>
+                {voice.map(line => <p>{line}</p>)}
+                {credit && <cite>{credit}</cite>}
+              </div> : <small class="quiet">{text.silent}</small>}
+            {(note || links.length > 0) &&
+              <details>
+                <summary>{text.source}</summary>
+                {note && <p>{note}</p>}
+                <ol>
+                  {links.map(([name, url], i) => <li>
+                    <a href={url} target="_blank" rel="noopener noreferrer">{id === 'censorship' ? text.horizon[i] : name} ↗</a>
+                  </li>)}
+                </ol>
+              </details>}
+          </article>
+        ))}
+        <footer id="sources" tabindex="-1">
+          <p>{text.note}</p>
+          <a class="return" href={reader + '#sources'}>{text.credits} ↗</a>
+          <a href="#top">{text.top} ↑</a>
+        </footer>
+      </main>
+    </div>
+    <script is:inline set:html={navigation}></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {edition} from '../src/edition.mjs'
-import english from '../src/lib/scenes.en.json' with {type:'json'}
+import english from '../narration/en.json' with {type:'json'}
 import {exchange,keystrokes,noAt,finishAt,identAt,firstLength,lastLength,enter} from '../src/lib/epilogue.mjs'
 import {events,musicGain,fadeOut} from '../src/lib/keystrokes.mjs'
 import {shotLength} from '../src/director/projection.mjs'

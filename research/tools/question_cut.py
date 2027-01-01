@@ -143,29 +143,26 @@ def main():
     parser.add_argument('--check',action='store_true',help='Verify the committed metadata matches the evidence')
     args=parser.parse_args()
     data=contents(args.fetch)
-    # Once a shot is timed, the reader owns the performed question, reply
-    # and duration. The source table still owns order, editions and evidence.
-    reader=ROOT/'src/lib/scenes.json'
-    if reader.exists():
-        timed={r['id']:r for r in json.loads(read(reader)) if 'hold' in r}
-        for card in data['cards']:
-            take=timed.get(card['id'])
-            if take is None:
-                continue
-            assert take['q'] and isinstance(take['hold'],int) and take['hold']>0, card['id']
-            card.update(q=take['q'],reply=take['reply'],hold=take['hold'])
-            if 'shortHold' in take:
-                assert card['shared'] and take['shortHold'] > 0, card['id']
-                card['shortHold'] = take['shortHold']
+    # Evidence owns the order and links. Narration owns the wording and measured holds.
+    reader=ROOT/'narration/scenes.json'
+    timed={r['id']:r for r in json.loads(read(reader))}
+    for card in data['cards']:
+        take=timed[card['id']]
+        for name in ('when','name','q','reply'):
+            card.pop(name)
+        for name in ('hold','shortHold'):
+            if name in take:
+                assert take[name]>0 and (name=='hold' or card['shared']), card['id']
+                card[name]=take[name]
     def save(name,value):
-        path=ROOT/'src'/name
+        path=ROOT/name
         text='[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in value)+'\n]\n'
         if args.check:
             assert read(path)==text, f'Recompile {path.name}'
         else:
             path.write_text(text,encoding='utf-8')
-    save('lib/scenes.json',data['cards'])
-    save('catalog/manuscripts.json',[dict(url=e['url'],papers=e['papers']) for e in data['editions']])
+    save('narration/scenes.json',data['cards'])
+    save('src/catalog/manuscripts.json',[dict(url=e['url'],papers=e['papers']) for e in data['editions']])
 
 if __name__=='__main__':
     main()

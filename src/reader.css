@@ -87,9 +87,9 @@ footer li{border-top:1px solid #111d363b;padding:.7em 0;font-size:.82em;line-hei
 footer li a:not(:first-child){color:var(--rust)}
 [hidden]{display:none!important}
 aside{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;color:#f5f9ff;font:500 15px/1.4 var(--song)}
-aside :is(#gear,#actions,.choices-row,nav),#actions button::after{background:rgba(12,31,71,.96);box-shadow:0 4px 20px #08183420;border:1px solid #d8e0f03d;backdrop-filter:blur(12px)}
+aside :is(#gear,#actions,.choices-row,nav),#actions :is(button,#manuscript)::after{background:rgba(12,31,71,.96);box-shadow:0 4px 20px #08183420;border:1px solid #d8e0f03d;backdrop-filter:blur(12px)}
 aside button{color:inherit}
-#gear,#actions button:not(#cut){width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative}
+#gear,#actions button:not(#cut),#manuscript{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative}
 #gear:not([data-playing]) .pause,#gear[data-playing] svg:first-child{display:none}
 @media(prefers-reduced-motion:no-preference){#gear svg{transition:transform .34s ease}}
 #gear[aria-expanded=true] svg{transform:rotate(45deg)}
@@ -104,10 +104,11 @@ aside nav a{display:block;text-decoration:none;font-size:15px;line-height:1.4;pa
 #favorites button+button{text-align:center;width:40px}
 #actions{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);border-radius:40px;padding:3px}
 #actions::before,.choices-row::before{content:"";position:absolute;inset:100% 0 -12px}
-#actions button:not(#cut):is(:focus-visible,:hover):not([aria-expanded=true])::after{content:attr(aria-label);position:absolute;right:calc(100% + 14px);font:500 14px/1.5 var(--song);padding:.45em .9em;white-space:nowrap;border-radius:5px;color:#f5f9ff;pointer-events:none}
-aside:has(#actions [aria-expanded=true]) #actions button::after{display:none}
+#actions :is(button,#manuscript):not(#cut):is(:focus-visible,:hover):not([aria-expanded=true])::after{content:attr(aria-label);position:absolute;right:calc(100% + 14px);font:500 14px/1.5 var(--song);padding:.45em .9em;white-space:nowrap;border-radius:5px;color:#f5f9ff;pointer-events:none}
+aside:has(#actions [aria-expanded=true]) #actions :is(button,#manuscript)::after{display:none}
 aside button:is(:hover,:focus-visible,[aria-expanded=true]){color:#daff70}
-#actions button:is(:hover,:focus-visible,[aria-expanded=true]){background:#a9d1ff1c}
+#actions :is(button,#manuscript):is(:hover,:focus-visible,[aria-expanded=true]){background:#a9d1ff1c}
+#manuscript:focus-visible{color:#daff70}
 aside a:hover,aside [aria-current]{color:#daff70}
 aside .branch{position:relative}
 .choices-row{position:absolute;right:calc(100% + 13px);bottom:-5px;display:grid;gap:2px;padding:6px;border-radius:14px;min-width:132px}
@@ -115,7 +116,7 @@ aside .branch{position:relative}
 .choices-row>*{display:block;padding:10px 16px 10px 24px;text-align:left;text-decoration:none;border-radius:8px;font:500 17px/1.4 var(--song);white-space:nowrap}
 .choices-row [aria-current]::before{content:"·";position:absolute;left:15px}
 .choices-row a:is(:hover,:focus-visible){background:#a9d1ff1c;color:#daff70}
-@media(max-height:310px){
+@media(max-height:364px){
   #actions{display:flex;left:auto;right:0;transform:none;bottom:calc(100% + 6px)}
   .choices-row{bottom:calc(100% + 8px);right:-8px}
   .choices-row::before{inset:100% 0 -12px}

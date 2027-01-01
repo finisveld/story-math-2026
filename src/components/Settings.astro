@@ -1,7 +1,9 @@
 ---
 const en=Astro.url.pathname.includes('/en/')
 import {chapters,chaptersEnglish} from '../lib/edition'
-const {long,language}=Astro.props
+import {copy} from '../manuscript/interface'
+const {long,language,manuscript}=Astro.props
+const read=copy[en?'en':'zh-Hans'].open
 const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.15,10.35],[.25,8.15]].map(([a,r])=>{
   const theta=k*Math.PI/4+a
   return [12+r*Math.cos(theta),12+r*Math.sin(theta)].map(x=>x.toFixed(2)).join(' ')
@@ -38,6 +40,9 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
     </div>
     <button id="music" type="button" role="switch" aria-checked="true" aria-label={en?'Music':'背景音乐'} aria-describedby="music-state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17V5l12-2.5V15M8.5 9l12-2.5"/><ellipse cx="5.5" cy="18.5" rx="3.1" ry="2.6"/><ellipse cx="17.5" cy="16.5" rx="3.1" ry="2.6"/><path class="mute" d="M2 2l20 20"/></svg></button>
     <span id="music-state" role="status"></span>
+    <a id="manuscript" href={manuscript} aria-label={read}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>
+    </a>
   </div>
   <nav id="toc" data-chapters aria-label={en?'Contents':'目录'} hidden>
     <button id="remember" data-save>{en?'+ Bookmark':'＋ 加书签'}</button>
@@ -45,6 +50,7 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
     <output id="saved" aria-live="polite"></output>
     <div id="favorites"></div>
     <a id="language" href={language} lang={en?'zh-Hans':'en'}>{en?'中文':'English'} ↗</a>
+    <a id="read-manuscript" href={manuscript}>{read} ↗</a>
     <button id="browse">{en?'Research catalogue':'研究目录'}</button>
     {Object.entries(en?chaptersEnglish:chapters).filter(([id])=>long||!['title-roll','last-f'].includes(id)).map(([id,label])=><a href={'#'+id}>{label}</a>)}
   </nav>

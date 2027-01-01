@@ -5,6 +5,7 @@ import Scene from '../../components/Scene.astro'
 import Catalog from '../../components/Catalog.astro'
 import Settings from '../../components/Settings.astro'
 import {edition,englishEdition} from '../../lib/edition'
+import {route as storyRoute} from '../../lib/routes.mjs'
 import {readFileSync} from 'node:fs'
 import css from '../../reader.css?raw'
 import press from '../../press.css?raw'
@@ -24,9 +25,8 @@ const sourceLabels:Record<string,string[]>={
 const scenes=getEdition(long).map(scene=>reading(scene,en,long))
 const labels=Object.fromEntries(getEdition(true).map(({id,title,display})=>[id,display||title]))
 const hosted=process.env.STORY_WEB==='1'
-const route=(english:boolean,full:boolean)=>(hosted
-  ? (english?'/en/':'/zh-Hans/')+'math-2026/'
-  : '/math-2026/'+(english?'en/':''))+(full?'':'short/')
+const route=(english:boolean,full:boolean)=>storyRoute(english,!full,false,hosted)
+const manuscript=storyRoute(en,!long,true,hosted)
 const alternate=route(en,!long)
 const language=route(!en,long)
 const targets=getEdition(!long)
@@ -94,7 +94,7 @@ const sheet=`@font-face{font-family:StorySong;src:url(data:font/woff2;base64,${d
       </details>
       <a href="#answer-line">{en?'Back to the first question':'回到第一题'} ↑</a>
     </footer>
-    <Settings long={long} language={language}/>
+    <Settings long={long} language={language} manuscript={manuscript}/>
     <audio id="piano" preload="auto" src={'data:audio/mpeg;base64,'+data('src/assets/workbooks.mp3')}></audio>
     <audio id="score" preload="auto" loop src={'data:audio/mpeg;base64,'+data('src/assets/fifth-line.mp3')}></audio>
     {['press','pressure','converge'].map(name=><audio data-effect={name} preload="auto" src={'data:audio/mpeg;base64,'+data('src/assets/'+name+'.mp3')}></audio>)}
