@@ -12,13 +12,13 @@ Both editions replay the opening title at [inbox-return](http://127.0.0.1:4398/m
 
 ## Web release
 
-Use Node.js 26 and Yarn 4.18. Run `yarn install --immutable`, `yarn test` and `yarn build:web v1.0.2`. The last command writes four entries, versioned shared assets and their SHA-256 manifest to `.release/math-2026/v1.0.2/`. Choose a new version for changed files. Follow the [Story website release steps](https://github.com/finisveld/story-website#story-integration-contract) to test, upload or activate the directory. Git pushes do not deploy.
+Use Node.js 26 and Yarn 4.18. Run `yarn install --immutable`, `yarn test` and `yarn build:web v1.0.3`. The last command writes four entries, versioned shared assets and their SHA-256 manifest to `.release/math-2026/v1.0.3/`. Choose a new version for changed files. Follow the [Story website release steps](https://github.com/finisveld/story-website#story-integration-contract) to test, upload or activate the directory. Git pushes do not deploy.
 
 The web reader draws frames locally and requests music on interaction. It needs no private recordings, rendering tools or production credentials. The film sections below describe optional local production workflows. Run `yarn build:offline` with Python installed for portable reading files.
 
 ## Local development
 
-Use Node.js 26, Yarn 4.18, Astro 7.5.4 and Playwright Core 1.66.1 with this repository's own lockfile. After installation, run `yarn dev` and open the [full edition](http://127.0.0.1:4398/math-2026/) or [short edition](http://127.0.0.1:4398/math-2026/short/). The [English full edition](http://127.0.0.1:4398/math-2026/en/) and [English short edition](http://127.0.0.1:4398/math-2026/en/short/) share the same scene IDs and timing. Open the gear and choose Contents to change languages at the current scene. Run `yarn check:dev` in another terminal for transitions, playback, keyboard, pointer and layout checks. No offline build is needed for development.
+Use Node.js 26, Yarn 4.18, Astro 7.5.4 and Playwright Core 1.66.1 with this repository's own lockfile. After installation, run `yarn dev` and open the [full edition](http://127.0.0.1:4398/math-2026/) or [short edition](http://127.0.0.1:4398/math-2026/short/). The [English full edition](http://127.0.0.1:4398/math-2026/en/) and [English short edition](http://127.0.0.1:4398/math-2026/en/short/) share the same scene IDs and timing. Open the gear and select English or 中文 to change languages at the current scene. The same link is available in Contents. Run `yarn check:dev` in another terminal for transitions, playback, keyboard, pointer and layout checks. No offline build is needed for development.
 
 Open the [director preview](http://127.0.0.1:4398/math-2026/?play) to start the reader's Play control at the opening. Append `?play` to any edition or `?play=cohomology` to start at a named scene. An anchor or reduced motion keeps the page under manual control. Run `node checks/opening.cjs --dev` to verify the opening on the local server.
 

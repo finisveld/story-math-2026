@@ -25,6 +25,7 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
     </div>
     <button id="music" type="button" role="switch" aria-checked="true" aria-label={en?'Music':'背景音乐'} aria-describedby="music-state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17V5l12-2.5V15M8.5 9l12-2.5"/><ellipse cx="5.5" cy="18.5" rx="3.1" ry="2.6"/><ellipse cx="17.5" cy="16.5" rx="3.1" ry="2.6"/><path class="mute" d="M2 2l20 20"/></svg></button>
     <span id="music-state" role="status"></span>
+    <a id="switch-language" href={language} lang={en?'zh-Hans':'en'} hreflang={en?'zh-Hans':'en'}>{en?'中文':'English'}</a>
   </div>
   <nav id="toc" data-chapters aria-label={en?'Contents':'目录'} hidden>
     <button id="remember" data-save>{en?'+ Bookmark':'＋ 加书签'}</button>

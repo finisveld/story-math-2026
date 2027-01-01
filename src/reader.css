@@ -89,7 +89,11 @@ footer li a:not(:first-child){color:var(--rust)}
 aside{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;color:#f5f9ff;font:500 15px/1.4 var(--song)}
 aside :is(#gear,#actions,#edition-options,nav),#actions button::after{background:rgba(12,31,71,.96);box-shadow:0 4px 20px #08183420;border:1px solid #d8e0f03d;backdrop-filter:blur(12px)}
 aside button{color:inherit}
-#gear,#actions button:not(#cut){width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative}
+#gear,#actions button:not(#cut),#switch-language{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative}
+#switch-language{text-decoration:none;font:600 15px/1 var(--song)}
+#switch-language[lang=en]{font:600 12px/1 system-ui,sans-serif;letter-spacing:-.04em}
+#switch-language:is(:hover,:focus-visible){background:#a9d1ff1c;color:#daff70}
+@media(max-height:310px){#actions{display:flex;left:auto;right:0;transform:none;bottom:calc(100% + 6px)}}
 #gear:not([data-playing]) .pause,#gear[data-playing] svg:first-child{display:none}
 @media(prefers-reduced-motion:no-preference){#gear svg{transition:transform .34s ease}}
 #gear[aria-expanded=true] svg{transform:rotate(45deg)}

@@ -308,15 +308,16 @@ function changeEdition(mark,link=alternate){
 cut.onclick=()=>changeEdition(position())
 const translation=one('#translation')
 if(location.protocol!=='file:')translation.href=translation.dataset.route
-const language=one('#language')
-language.href=translation.href
-language.onclick=event=>{
-  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
-  event.preventDefault()
-  if(location.hostname==='story.finisveld.com'){
-    try{document.cookie='finisveld_locale='+language.lang+'; Path=/; Max-Age=31536000; SameSite=Lax; Domain=finisveld.com; Secure'}catch{}
+for(const language of [one('#language'),one('#switch-language')]){
+  language.href=translation.href
+  language.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    if(location.hostname==='story.finisveld.com'){
+      try{document.cookie='finisveld_locale='+language.lang+'; Path=/; Max-Age=31536000; SameSite=Lax; Domain=finisveld.com; Secure'}catch{}
+    }
+    changeEdition(position(),translation)
   }
-  changeEdition(position(),translation)
 }
 let storage
 try{storage=recording?null:window.localStorage}catch{storage=null}
