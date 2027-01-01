@@ -222,6 +222,10 @@ small .to-note{color:inherit;text-decoration:underline;text-decoration-color:cur
   .screening .passage{display:grid}
   .screening .passage p{grid-area:1 / 1;align-self:start}
   .screening .passage p:not(.present){opacity:0;pointer-events:none;user-select:none}
+  /* Keep the reflection in place as the question appears beneath it. */
+  .screening #censorship .passage p:nth-last-child(n+3){grid-row:1 / 3}
+  .screening #censorship .passage p:last-child{grid-row:2;margin-top:.65em;font-weight:600}
+  .screening #censorship .passage p:has(+ .present:last-child){opacity:1;pointer-events:auto;user-select:text}
 }
 @media (prefers-reduced-motion:reduce) and (max-width:700px){
   main section.engraved:has(.passage) article{padding-bottom:max(6svh,88px)}

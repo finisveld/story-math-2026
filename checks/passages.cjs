@@ -36,7 +36,10 @@ async function check(browser,en,short){
       await seek(at[id]+ms+5)
       const line=section.locator('.passage p.present')
       assert.equal(await line.count(),1,id)
-      assert.equal(await section.locator('.passage p').evaluateAll(ps=>ps.filter(p=>getComputedStyle(p).opacity==='1').length),1,id)
+      const ending=id==='censorship'&&ms===starts.at(-1)
+      const visible=await section.locator('.passage p').evaluateAll(ps=>ps
+        .filter(p=>getComputedStyle(p).opacity==='1').map(p=>Number(p.dataset.entrance)))
+      assert.deepEqual(visible,ending?starts.slice(-2):[ms],id)
       assert.equal(Number(await line.getAttribute('data-entrance')),ms,id)
       if(ms>0){
         await seek(at[id]+ms-5)
@@ -83,8 +86,10 @@ async function check(browser,en,short){
   assert.equal(await page.locator('nav a[href="#last-f"]').count(),short?0:1)
   const manuscriptFile='math-2026-'+(short?'short-':'')+'manuscript'+(en?'-en':'')+'.html'
   const manuscript=live?url+'manuscript/':pathToFileURL(path.join(root,'.renders',manuscriptFile)).href
+  const ending=(await scene.locator('.passage p').allTextContents()).slice(-2)
   await page.goto(manuscript+'?read=1#everything')
   await page.locator('body.continuous').waitFor()
+  assert.deepEqual((await page.locator('#censorship .body p').allTextContents()).slice(-2),ending)
   for(const viewport of [desktop,phone]){
     await page.setViewportSize(viewport)
     await page.locator('#everything').evaluate(el=>el.scrollIntoView())

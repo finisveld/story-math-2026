@@ -76,6 +76,10 @@ for (const full of [true, false]) {
         assert.match(proof.lines.join(' '), /FunSearch.*512.*513/)
         assert.match(proof.voice.join(' '), english ? /machine.*twelve.*one more/ : /机器.*五百一十二.*多摆一个/)
       }
+      const ending = (english ? en : zh).censorship.caption.split('\n').slice(-2)
+      assert.deepEqual(passage.lines.slice(-2), ending)
+      assert.match(ending[0], english ? /mathematics.*universe/ : /^生命由确定的过去渲染，通向拥有无数可能的未来。而在此时此刻，意识通过数学，窥视整个宇宙。$/)
+      assert.equal(ending[1], english ? 'Does Laplace’s demon really exist?' : '拉普拉斯妖，到底存不存在？')
       assert.equal(passage.links.length, 3)
       assert.match(passage.lines.join(' '), english ? /Cauchy horizon/i : /柯西视界/)
     }
