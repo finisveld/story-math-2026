@@ -3,6 +3,7 @@ import {dialogue,isClosing,firstLength,lastLength} from './lib/epilogue.mjs'
 import {epilogue} from './film/epilogue.mjs'
 import {endingSound} from './reader/ending-sound.mjs'
 import {endingPages} from './reader/ending.mjs'
+import {passages} from './reader/passages.mjs'
 import {theatre} from './film/theatre.mjs'
 import {pianoCues} from './reader/piano.mjs'
 import {shotLength} from './director/projection.mjs'
@@ -45,6 +46,7 @@ if(!en)setCopy(page)
 const exchange=dialogue(document)
 const closing=epilogue(exchange)
 const house=theatre(en,page)
+const showPassage=passages(page)
 const ending=endingPages(closing)
 let directedEnding=null
 const render=createRenderer(board,one('.keys output'))
@@ -105,6 +107,7 @@ function projectCue(cursor){
   document.documentElement.classList.toggle('title-view',quiet)
   if(cursor.id!=='title-roll')readingTitles=false
   titleRoll.update(cursor,readingTitles?'read':'auto')
+  showPassage(cursor)
   house.draw(cursor)
   if(isClosing(cursor.id)){
     const ms=cursor.fraction*(cursor.id==='last-line'?firstLength:lastLength)
@@ -167,7 +170,9 @@ function measure(keep=null){
     if(isClosing(s.id)||s.id==='answer-line')continue
     const dwell=Number(s.dataset.hold)
     const motion=s.matches('.engraved,.illustrated,[data-beat],[data-focus-end],.year,#title-roll,#unity,#tensor,#powers')
-    const length=s.hasAttribute('data-detail')?215:motion?Math.min(135,Math.max(36,Math.round(dwell/170))):0
+    // Leave at least half a screen of scroll per change of paragraph.
+    const reading=s.querySelectorAll('[data-entrance]').length*55
+    const length=s.hasAttribute('data-detail')?215:motion?Math.max(reading,Math.min(135,Math.max(36,Math.round(dwell/170)))):0
     s.style.minHeight=reduce.matches?'':(100+length)+'svh'
   }
   lens.measure(reduce.matches)
@@ -252,7 +257,7 @@ function pause(){
   player?.pause()
   running=false;cancelAnimationFrame(frame)
   play.setAttribute('aria-pressed','false')
-  gear.removeAttribute('data-playing');gear.setAttribute('aria-label',(en?'Settings':'阅读设置'))
+  gear.removeAttribute('data-playing');gear.setAttribute('aria-label',(en?'Reader settings':'阅读设置'))
 }
 function closeNav(){
   disclosure.close()
@@ -279,7 +284,7 @@ function start(){
   printer.frame(state.cursor)
   update()
   gear.setAttribute('data-playing','');play.setAttribute('aria-pressed','true')
-  gear.setAttribute('aria-label',(en?'Pause':'暂停放映'))
+  gear.setAttribute('aria-label',(en?'Pause playback':'暂停自动播放'))
   frame=requestAnimationFrame(advance)
 }
 function takeControl(){
@@ -353,7 +358,7 @@ function refreshMarks(){
     jump.dataset.jump=''
     const target=resolve(mark)
     jump.disabled=!target
-    jump.textContent=(mark.long?(en?'Full · ':'长 · '):(en?'Short · ':'短 · '))+(target?markTitle(target.id):(en?'Scene removed':'原章节已移除'))
+    jump.textContent=(mark.long?(en?'Full · ':'完整 · '):(en?'Short · ':'短 · '))+(target?markTitle(target.id):(en?'Scene removed':'原章节已移除'))
     if(target&&target.id!==mark.id)jump.textContent+=(en?' (nearby scene)':'（相邻章节）')
     jump.onclick=()=>revisit(target)
     remove.textContent='×'
@@ -362,14 +367,14 @@ function refreshMarks(){
       const durable=book.remove(mark.id)
       one('#remember').focus({preventScroll:true})
       refreshMarks()
-      one('#saved').textContent=durable?(en?'Removed':'书签已移除'):(en?'Removed here':'仅在本页移除')
+      one('#saved').textContent=durable?(en?'Bookmark removed':'书签已移除'):(en?'Removed from this page':'仅从本页移除')
     }
     row.append(jump,remove)
     holder.append(row)
   }
 }
 one('#remember').onclick=()=>{
-  one('#saved').textContent=book.save(position())?(en?'Saved':'已存到本机'):(en?'Saved for this visit':'仅本次阅读有效')
+  one('#saved').textContent=book.save(position())?(en?'Saved on this device':'已存至本机'):(en?'Kept on this page only':'仅留在本页')
   refreshMarks()
 }
 one('#book').addEventListener('click',()=>{

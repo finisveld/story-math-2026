@@ -248,10 +248,16 @@ def main(cut, argv=None):
     lang = args.lang
     folder = full_voice.work(lang) if cut == 'full' else short_voice.WORK/lang
     plan = (full_voice if cut == 'full' else short_voice).prepare(lang)
-    missing = [folder/t['file'] for t in plan[0] if not (folder/t['file']).is_file()]
+    takes, at, _ = plan
+    missing = [folder/t['file'] for t in takes if not (folder/t['file']).is_file()]
+    if args.prepare or (args.record and missing):
+        short_voice.check_recordings(folder, takes, at, cut == 'short')
     if args.prepare:
-        for wav in missing:
-            print(wav.with_suffix('.txt'))
+        print(f'{lang} {cut}: {len(takes)} takes, {len(missing)} missing recordings')
+        for n, take in enumerate(takes, 1):
+            wav = folder/take['file']
+            if wav in missing:
+                print(f"{n:03} {take['scene']} {stamp(take['start'])} {wav.with_suffix('.txt')}")
         return
     if missing and not args.record:
         parser.error(f'{len(missing)} missing recordings. Use --prepare to list them or --record to use MOSS.')

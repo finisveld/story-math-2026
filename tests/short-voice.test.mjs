@@ -37,7 +37,7 @@ test('the correct answer precedes the wrong explanation in the short recording',
   assert.ok(sourceTime(at,38300)-at.library>5130)
 })
 
-for (const [lang,count] of [['zh',57],['en',52]]) {
+for (const [lang,count,censorship] of [['zh',60,48],['en',55,44]]) {
   test(lang+' uses nine opening takes and resumes with the January proof', () => {
     const copy=readFileSync(new URL('../narration/'+lang+'-short.txt',import.meta.url),'utf8').trim()
     const paragraphs=copy.split(/\r?\n\r?\n/u)
@@ -46,6 +46,9 @@ for (const [lang,count] of [['zh',57],['en',52]]) {
     assert.match(paragraphs[7],lang==='zh'?/九岁/:/nine years old/)
     assert.match(paragraphs[9],lang==='zh'?/一月四日/:/January the fourth/)
     assert.match(paragraphs[11],lang==='zh'?/二月.*保罗·纳尔逊/:/February.*Paul Nelson/)
+    assert.match(paragraphs[censorship],lang==='zh'?/未来/:/future/)
+    assert.match(paragraphs[censorship+1],lang==='zh'?/强宇宙监督猜想/:/Strong cosmic censorship/)
+    assert.match(paragraphs[censorship+2],lang==='zh'?/柯西视界.*拉伸/:/tidal forces.*Cauchy horizon/)
     assert.match(paragraphs.at(-2),lang==='zh'?/二月.*万能钥匙.*纳尔逊/:/master key.*February.*Nelson/)
     assert.match(paragraphs.at(-1),lang==='zh'?/十二月.*机器给他出题/:/December.*machine gave him homework/)
     assert.doesNotMatch(copy,/-->|^\d\d:\d\d/m)

@@ -82,7 +82,6 @@ html:lang(zh) .words :is(p,small,blockquote,h2,.entry,.foot){line-break:strict;t
 .desk{height:31svh;gap:4cqw}
 .desk .book{display:grid;place-items:center;padding:0 0 0 .3em;font-size:min(4.5cqw,3.7svh);width:min(30cqw,21svh);background:#123ba3;color:#f5f9ff;box-shadow:inset .32em 0 #ffffff36,.11em .12em 0 #b5c3de,.12em .17em #112040;rotate:-5deg}
 .desk .book+.book{background:#132344;color:#e4f1ff;rotate:5deg}
-[data-form=glimpse]{padding-left:5cqw;border-left:2px solid var(--cue)}
 /* A readable transcript remains in the page for print and reduced motion. */
 .closing canvas,.closing h2::after{display:none!important}
 /* A scrolling section must not paint over the pinned paper or its iris. */
@@ -214,8 +213,18 @@ main #everything .words h2{font:500 min(6.3vw,10.8svh)/1.18 var(--song);letter-s
 }
 @media print{.name-take{display:none}.naming :is(.display,.prompt,.answer,small,figure){visibility:visible!important;opacity:1!important}.product-study svg{transform:none!important}}
 
-/* Keep the five questions on one baseline, even across line wraps. */
-main section.quick .words{width:min(82vw,52em)}
-main section.quick .words h2{min-height:2.8em;text-wrap:balance;font-size:clamp(30px,4.6vw,88px)}
+/* Reserve the tallest paragraph so heading and plate stay put during a seek.
+   Static and reduced-motion readers see the whole argument in source order. */
+#censorship .prompt{white-space:pre-line}
+small .to-note{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.28em;text-decoration-thickness:1px}
+.recording .to-note{pointer-events:none;text-decoration:none}
+@media screen{
+  .screening .passage{display:grid}
+  .screening .passage p{grid-area:1 / 1;align-self:start}
+  .screening .passage p:not(.present){opacity:0;pointer-events:none;user-select:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:700px){
+  main section.engraved:has(.passage) article{padding-bottom:max(6svh,88px)}
+}
 footer li .reading-note{line-height:1.65;margin-block:.4em;color:var(--ink)}
 .screening #seven .verdict{opacity:var(--answer-ink,0)}

@@ -49,23 +49,23 @@ for(const long of [true,false])test((long?'full':'short')+' keeps the questions,
     }
   }
   const span=(a,b)=>starts.get(b)-starts.get(a)
-  assert.equal(elapsed,long?1197400:607500)
+  assert.equal(elapsed,long?1311000:628100)
   // The 30 fps reader, the splice and both muxers must use the same frame boundary.
   assert.equal(elapsed*30%1000,0)
   assert.equal(starts.get('arithmetic'),4700)
   assert.equal(elapsed-starts.get('last-line'),25000)
-  assert.equal(span('seven','reciprocity'),long?60000:30000)
+  assert.equal(span('seven','reciprocity'),long?110620:50600)
   assert.equal(span('everything',long?'last-j':'triple'),3020)
   if(long){
     assert.equal(span('closed','penalty'),4500)
-    assert.equal(span('last-d','seven'),20000)
+    assert.equal(span('last-d','seven'),66800)
     assert.equal(span('reciprocity','check-gln'),lengths.get('reciprocity'))
     assert.equal(span('check-gln','shtuka'),lengths.get('check-gln'))
   }else{
     for(const id of ['aime','spheres','closed'])assert.ok(!starts.has(id),id)
     assert.equal(span('withdrawn','kakeya'),lengths.get('withdrawn'))
     assert.equal(starts.get('first-pages')*30%1000,0)
-    assert.equal(elapsed-starts.get('first-pages')+opening.length,532600)
+    assert.equal(elapsed-starts.get('first-pages')+opening.length,553200)
     for(const [,id,...marks] of opening.edit){
       assert.ok(marks.every(([,local])=>local<=lengths.get(id)),id)
     }

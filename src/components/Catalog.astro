@@ -13,9 +13,9 @@ for(const [id,,name] of papers[3].papers)if(!firstTitle.has(String(id)))firstTit
 <dialog aria-labelledby="index-title">
   <div class="finder">
     <button id="close">{en?'Close ×':'收起 ×'}</button>
-    <h2 id="index-title">{en?'Research index':'研究目录'}</h2>
+    <h2 id="index-title">{en?'Research catalogue':'研究目录'}</h2>
     <div class="filters">
-      <input aria-label={en?'Search papers':'检索研究'} type="search" placeholder={en?'Title, group or π':'输入短题、编号或 π'}/>
+      <input aria-label={en?'Search papers':'检索研究'} type="search" placeholder={en?'Group or first paper title':'组号、中文短题或英文题名'}/>
       <select id="division" aria-label={en?'Subject area':'选材分区'}>
         <option value="">{en?'All areas':'全部分区'}</option>
         {groups.map((name,i)=><option value={i}>{en?areas[i]:name}</option>)}
@@ -34,7 +34,7 @@ for(const [id,,name] of papers[3].papers)if(!firstTitle.has(String(id)))firstTit
       <output aria-live="polite"></output>
     </div>
   </div>
-  <p id="catalog-note">{en?'OpenAI · 31 December. Groups show their first title. Subject labels are editorial. Inclusion does not imply peer review. ':'OpenAI 数学稿件库 · 12 月 31 日版本。中文短题便于检索，分区由本篇编排，组别并不代表通过评审。'}<a href={history.href} target="_blank" rel="noopener noreferrer">{en?'Revisions ↗':'版本记录 ↗'}</a></p>
+  <p id="catalog-note">{en?'OpenAI manuscripts as of 31 December. Each group shows the title of its first paper. We assigned the subject labels. Inclusion does not imply peer review. ':'OpenAI 数学稿件库，12 月 31 日版本。中文短题与学科分区由编者整理。列入目录不代表稿件已通过同行评审。'}<a href={history.href} target="_blank" rel="noopener noreferrer">{en?'Revisions ↗':'版本记录 ↗'}</a></p>
   <ul>
     {records.map(({id,title,count,href,group})=><li data-group={group} data-count={count}>
       <i>{id}</i><a target="_blank" rel="noopener noreferrer" href={href}>{en?firstTitle.get(id):title}</a><small>{count} {en?(count===1?'paper':'papers'):'篇'}</small>

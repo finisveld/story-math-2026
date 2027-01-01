@@ -94,7 +94,7 @@ try{
   },long)
   console.log(result,errors)
   assert.deepEqual(errors,[])
-  assert.equal(result.count,long?112:53)
+  assert.equal(result.count,long?112:54)
   assert.deepEqual(result.bad,[])
   assert.ok(Math.abs(result.end)<=1)
   assert.equal(result.paused,'false')

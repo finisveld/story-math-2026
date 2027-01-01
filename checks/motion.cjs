@@ -78,7 +78,7 @@ async function inspect(browser,width,height,short){
   console.log(width,height,report)
   assert.deepEqual(report.problems,[])
   assert.ok(report.drift<1)
-  assert.equal(report.samples,(short?52:111)*5)
+  assert.equal(report.samples,(short?53:111)*5)
   assert.ok(report.kinds.includes('six'))
   assert.equal(report.kinds.includes('medal'),!short)
   await page.mouse.move(100,100)

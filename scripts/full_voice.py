@@ -1,8 +1,8 @@
 """Prepare feature narration against the full reader projection."""
-import re
+from pathlib import Path
 
-from full_cues import schedule
-from short_voice import ROOT
+from full_cues import ROOT
+from voice_plan import plan, recording
 
 # Pronunciation variants affect the recording input alone. Retain the author's
 # spelling in the listening script, captions and film metadata.
@@ -31,26 +31,16 @@ def reading(lang, words):
 
 
 def prepare(lang='zh'):
+    takes, at, duration = plan('full', lang)
     folder = work(lang)
     folder.mkdir(parents=True, exist_ok=True)
-    script = (ROOT / f'narration/{lang}-full.txt').read_text(encoding='utf-8')
-    paragraphs = re.split(r'\n\s*\n', script.strip())
-    cues, at, duration = schedule(lang)
-    if len(cues) != len(paragraphs):
-        raise ValueError('Review full-script paragraph breaks against full_cues.py')
-    takes = []
-    for n, ((scene, start, stem), words) in enumerate(zip(cues, paragraphs, strict=True), 1):
+    for take in takes:
+        words = take['text']
         spoken = reading(lang, words)
-        pickup = PICKUPS.get(scene) if lang == 'en' else None
+        pickup = PICKUPS.get(take['scene']) if lang == 'en' else None
         if pickup and pickup[0] in words:
             spoken = words.replace(*pickup)
-        source = folder / (stem + '.txt')
-        if source.exists():
-            if source.read_text(encoding='utf-8-sig').strip() != spoken:
-                raise ValueError(f'Review the existing full recording before replacing take {stem}')
-        else:
-            source.write_text(spoken, encoding='utf-8')
-        takes.append(dict(id=f'{n:03}', scene=scene, start=start, text=words, file=stem + '.wav'))
+        take['file'] = recording(folder, Path(take['file']).stem, spoken)
     return takes, at, duration
 
 

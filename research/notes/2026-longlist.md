@@ -2,7 +2,7 @@
 
 合成算术上同调与 Shtuka　／　Finisveld Story　／　核读至 2026 年 12 月 31 日
 
-[提问分镜与出处](2026-questions.md) · [年末补页](2026-last-week.md) · [一月到四月](#spring) · [五月到七月](#summer) · [八月到十月](#autumn) · [十一月](#nov) · [十二月](#dec) · [2027](#next) · [另查 386 组索引](2026-openai-index.md)
+[提问分镜与出处](2026-questions.md) · [年末选题](2026-last-week.md) · [一月到四月](#spring) · [五月到七月](#summer) · [八月到十月](#autumn) · [十一月](#nov) · [十二月](#dec) · [2027](#next) · [另查 386 组索引](2026-openai-index.md)
 
 先讨论选什么、怎样连起来。开场十条，2026 年内八十一条，十月另选六条细看路线，片尾留四个回访点。暂不定片长。每行是一条能进镜头的材料，一行可能是一个发现、一次重写、一场评审或几项相关工作。一个结果在两处出现，表示故事有了后续。日期取论文首发、公告或明确注明的报道时间。原件链接供内部核读，成片集中署名。
 
@@ -311,4 +311,6 @@
 [family-388]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/388.md
 [family-389]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md
 [family-390]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/390.md
+[collapse-i]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf
+[strong-background]: https://web.math.princeton.edu/~dafermos/research/structure-of-singularities/strong-cosmic-censorship.html
 [family-391]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/391.md

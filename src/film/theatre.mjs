@@ -11,6 +11,7 @@ import {pies} from './pies.mjs'
 import {returns} from './returns.mjs'
 import {capSet} from './cap-set.mjs'
 import {notebooks} from './notebooks.mjs'
+import {yearEnd} from './year-end.mjs'
 
 const directions=new Map()
 function track(render,ids){
@@ -20,6 +21,7 @@ track(pies,'words steps')
 track(capSet,'cap')
 track(returns,'seven stability censorship escape tensor-curve')
 track(notebooks,'reciprocity')
+track(yearEnd,'last-a last-b last-c last-d last-e last-f last-g last-h')
 track(pointTables,'cohomology')
 track(exams,'aime gold-review library beyond')
 track(desk,'exam unity')

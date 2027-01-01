@@ -20,7 +20,7 @@ async function navigate(browser,url,js){
     await page.waitForURL(u=>route(u.href)===route(target))
     await page.waitForLoadState()
     assert.equal(await page.locator('html').getAttribute('lang'),en?'en':'zh-Hans')
-    assert.equal(await page.locator('main section').count(),long?112:53)
+    assert.equal(await page.locator('main section').count(),long?112:54)
     if(!js)return
     await page.locator('#gear').waitFor({state:'visible'})
     if(restored)await page.waitForFunction(()=>{

@@ -31,7 +31,7 @@ test('the two rewrites keep the date and the curve off the opening plate',()=>{
 })
 
 test('the annual index, the last week and every shared scene are accounted for',()=>{
-  assert.equal(scenes.length,53)
+  assert.equal(scenes.length,54)
   assert.equal(all.length,112)
   assert.equal(all.length,scenes.length+inserts.length)
   assert.equal(new Set(all.map(row=>row.id)).size,all.length)

@@ -10,7 +10,7 @@ export function catalogue(dialog){
   const groups=Array.from(list.children)
   const labels=new Map(groups.map(el=>[el.querySelector('i').textContent,el.querySelector('a').textContent]))
   const groupsView=connectFilter(dialog,({groups,total})=>{
-    if(view.value==='groups')output.textContent=groups?groups+(en?' groups · ':' 组 · ')+total+(en?' papers':' 篇'):(en?'No matches':'没有匹配项')
+    if(view.value==='groups')output.textContent=groups?groups+(en?' groups · ':' 组 · ')+total+(en?' papers':' 篇'):(en?'No matches in this view':'当前视图无匹配项')
   })
   let detach=connectResults(dialog),data,rows=[],composing=false,shown=0
   q('#close').onclick=()=>dialog.close()
@@ -60,19 +60,19 @@ export function catalogue(dialog){
       return
     }
     const hex=mode==='month'
-    input.placeholder=hex?(en?'ID or title':'编号或英文题名'):(en?'Group or title':'组号、中文短题或英文题名')
+    input.placeholder=hex?(en?'ID or title':'编号或英文题名'):(en?'Group or manuscript title':'组号、中文短题或英文题名')
     if(mode==='annual'){
       input.placeholder=(en?'Date or problem':'日期或英文题面')
-      info.textContent=(en?'Selected Post-Cutoff entries. Follow a problem for sources and review status.':'Post-Cutoff 年度题面节选，日期按原目录，点击题面查看原出处与核验进度。')
+      info.textContent=(en?'Selected 2026 problems from Post-Cutoff, retaining the original dates. Follow a problem for sources and review status.':'Post-Cutoff 年度题面节选，日期按原目录，点击题面查看原出处与核验进度。')
       data=JSON.parse(q('#year-index').textContent).map(([date,title,url])=>({id:date.slice(5).replace('-','.'),text:fold([date,date.replaceAll('-','.'),title].join(' ')),title,url}))
     }else if(hex){
-      info.textContent=(en?'December on Hexagon. These records include different subjects and review stages.':'Hexagon 十二月公开题录，按编号倒序。包含不同学科和核读状态，仅供查找原稿，不计入已证成果。')
+      info.textContent=(en?'December listings on Hexagon, in reverse ID order. Review stages vary. Follow a title to the original manuscript.':'Hexagon 十二月公开题录，按编号倒序。包含不同学科和核读状态，仅供查找原稿，不计入已证成果。')
       data=JSON.parse(q('#month-index').textContent).map(([id,title])=>{
         const flag=id.startsWith('2612.09648')?(en?'Withdrawn':'已撤回'):''
         return {id,title,flag,text:fold([id,title,flag].join(' ')),url:'https://hexagonmath.org/'+id}
       })
     }else{
-      info.textContent=(en?'The first list keeps the three withdrawn manuscripts in place. Each link opens its original line.':'OpenAI 稿件目录，链接定位到所选版本的原行。首日三篇撤回稿保留在原位。')
+      info.textContent=(en?'OpenAI manuscripts by original title. Follow a title to its entry in the selected edition. The 6 October list keeps all three withdrawn papers in place.':'OpenAI 稿件按英文原题列出，点击题名可查看对应版本的原始条目。10 月 6 日的清单保留了三篇撤回稿。')
       const {url,papers}=JSON.parse(q('#paper-index').textContent)[Number(mode)]
       data=papers.map(([id,line,title,flag])=>{
         const label=id==='032'&&mode==='0'?'K3 曲面与霍奇猜想':id==='079'&&Number(mode)<2?'三维局部光滑性':

@@ -6,8 +6,8 @@ const cuts={
   routes:'从这儿回家，','unit-again':'尺子两头，',dots:'正五边形，画上对角线。',gas:'从两颗球相撞，',
   'half-plane':'一个「拟」字，',withdrawn:'第二天，',why:'老师，',tensor:'乘两个大数，',riemann:'非平凡零点，',
   december:'总有一块地方，','sphere-four':'两份反例，',periods:'隔了五天，',beal:'两个高次幂的和，',
-  rank:'在椭圆曲线上，',avalanche:'明天上课，','last-a':'闭上眼，','last-c':'走过的格点，',coefficient:'六天前，',
-  'last-d':'这次，','last-f':'同一个四维球面，','last-h':'只许平移，',reciprocity:'两本笔记，',
+  rank:'在椭圆曲线上，',avalanche:'明天上课，','last-a':'闭上眼，','last-c':'走了一百步，',coefficient:'六天前，',
+  'last-e':'从 1 到 n，','last-f':'最远的两点，','last-g':'边上的数越走越大，','last-h':'只许平移，',censorship:'同样的过去，',reciprocity:'两本笔记，',
   'last-j':'读完标题，',letter:'十七页信纸，'
 }
 const terms=/含空行|公布了命题|说不准|还剩多少|仍然未知|算术上同调|乘了个数|这个系数|Gemini Deep Think|AlphaGeometry 2|GPT-5\.2 Pro|DeepSeek|AlphaProof|GPT-4o|[0-9.]+ \/ [0-9.]+|[0-9.]+ [题年行维项个组篇次页]|≥ 593|第 [0-9]+ [组题页]|千禧年难题|费马大定理|从静止出发|临界渗流|问题|怎么|一个符号|第一个|正确率|最后一个/g

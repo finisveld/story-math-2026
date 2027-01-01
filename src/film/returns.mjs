@@ -1,4 +1,5 @@
 import {paper,navy,midnight,pale,soft,rule,red,gold,cobalt,lemon,ease,mix,tau} from './lens.mjs'
+import {censorship} from './censorship.mjs'
 
 // Axial coordinates, hexagon side 0.45 units. Same-colour centres are at
 // least sqrt(21) sides apart. Both the diameter and the gap matter here.
@@ -81,24 +82,6 @@ function stability(v,t,short){
     })
   }
 }
-function light(v,t){
-  v.start(midnight)
-  const a=ease(t,.23,3.52)
-  for(let k=0;k<8;k++)v.path(Array.from({length:80},(_,i)=>{
-    const u=i/79
-    return [-636+u*1280,280-u*(295+k*47)+95*Math.sin(u*4)]
-  }),'#416795',3)
-  v.dot(-546,215,59,gold,3)
-  v.dot(-546,215,16,gold)
-  const points=Array.from({length:80},(_,i)=>{
-    const u=a*i/79
-    return [-546+1160*u,215-497*u-85*Math.sin(tau*u/2)]
-  })
-  v.path(points,lemon,8)
-  v.dot(...points.at(-1),16,paper)
-  v.text(v.word('light'),-651,-295,64,pale,980,'left')
-  v.text(v.word('schematic'),658,313,52,pale,1080,'right')
-}
 function escape(v,t){
   v.start(paper)
   const p=ease(t,.48,1.56),q=ease(t,1.46,3.99)
@@ -161,7 +144,7 @@ function curve(v,t,short){
     })
   })
 }
-const painters={seven,stability,censorship:light,escape,'tensor-curve':curve}
+const painters={seven,stability,censorship,escape,'tensor-curve':curve}
 export function returns(v,{id,local,short}){
   painters[id](v,local,short)
 }

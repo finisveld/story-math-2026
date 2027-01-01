@@ -1,5 +1,6 @@
 ---
 import type { Shot } from '../lib/edition'
+import { passageStarts } from '../reader/passages.mjs'
 import { illustration } from '../figures.mjs'
 import manuscripts from '../catalog/manuscripts.json'
 import Press from './Press.astro'
@@ -16,7 +17,9 @@ const captions:Record<string,string>={
   rank:'Three points on the curve where y = 1',cohomology:'Three intersections on the curve where y = 1'
 }
 const diagram=illustration(id).replace(/<figcaption>(.*?)<\/figcaption>/,(_m:string,text:string)=>'<figcaption>'+(en?captions[id]:text)+'</figcaption>')
-const quick=/^last-[d-h]$/.test(id)
+const entrances=passageStarts(id,Astro.url.pathname.includes('/short'))
+const paragraphs=entrances?body.split('\n'):[]
+if(entrances && paragraphs.length!==entrances.length)throw Error('Caption timing mismatch in '+id)
 const year=id.startsWith('year-')
 const closing=id==='last-line'||id==='year-2027'
 const products=id==='tensor'||id==='powers'
@@ -24,7 +27,7 @@ const direct=year||id.endsWith('-line')||['mail','inbox-return','everything'].in
 const blue=id==='everything'||(!!display&&!year&&!products&&id!=='why')
 const prompt=id==='unit-distance'?title.replace('，','，\n'):title
 const verdict=id==='seven'?body.search(en?/The (?:authors now|new claim)/:/这次的新稿称|新稿称/):-1
-const lines=body?body.split('／'):[]
+const lines=body&&!entrances?body.split('／'):[]
 const impact=id==='current'||id==='riemann'
 const sweep=['unit-reveal','unforced','papers','kakeya'].includes(id)
 const burst=lines.length>1 && ((/^(10\.06|08\.01|12\.)/.test(label)||en&&!['inbox','kakeya'].includes(id))||id==='more-awards')
@@ -32,7 +35,7 @@ const beat=id==='inbox-return'?'reprise':impact?'wave':sweep?'strike':burst?'bat
 ---
 <section id={id} tabindex="-1" aria-labelledby={'title-'+id} data-long={extra||undefined} data-hold={duration} data-beat={beat}
   data-detail={id==='unit-distance'||id==='papers'?true:undefined}
-  class:list={[{quick,closing,illustrated:!!diagram,year,blue,mail:['mail','inbox-return'].includes(id),board:id==='unit-distance',wall:id==='papers',gold:['gold','perfect'].includes(id)}]}>
+  class:list={[{closing,illustrated:!!diagram,year,blue,mail:['mail','inbox-return'].includes(id),board:id==='unit-distance',wall:id==='papers',gold:['gold','perfect'].includes(id)}]}>
   <article>
     <div class="words">
       {closing ? <>
@@ -49,13 +52,18 @@ const beat=id==='inbox-return'?'reprise':impact?'wave':sweep?'strike':burst?'bat
       {id==='inbox-return' && <Press mode="reprise"/>}
       {impact && <div class="impact" aria-hidden="true">{id==='current'?(en?<>Finite-time<br/>blow-up.</>:<>有限时间<br/>爆破。</>):<><em>167</em> {en?'years.':'年。'}</>}</div>}
       <div class={beat?"lead":"plain"}>
-      {label && <small>{label}</small>}
+      {label && <small>{entrances
+        ? <a class="to-note" href={'#ref-'+id} aria-label={label+(en?' · Notes and sources':' · 详解和出处')}>{label}</a>
+        : label}</small>}
       <h2 id={'title-'+id}>{direct?title:<>{display && <span class:list={['display',{latin:['Unit Distance','Shtuka'].includes(display)}]}>{display}</span>}<span class="prompt">{id==='unit-reveal'&&en?<>Just <strong>luck?</strong></>:id==='unit-reveal'?<>{prompt.slice(0,2)}<strong>{prompt.slice(2)}</strong></>:prompt}</span></>}</h2>
       {id==='unforced' && <div class="force-ledger">
         <div><time>09.08</time><span>{en?'From rest':'从静止出发'}</span><b>{en?'Forced':'有外力'}</b></div>
         <div><time>11.20</time><span>{en?'In motion':'初速度非零'}</span><b>{en?'Unforced':'无外力'}</b></div>
       </div>}
       {id==='papers' && <div class="number" aria-hidden="true">722</div>}
+      {entrances && <div class="passage">
+        {paragraphs.map((text,i)=><p class:list={['answer',{present:i===0}]} data-entrance={entrances[i]}>{text}</p>)}
+      </div>}
       {lines.map(line=><p class={lines.length>1?'entry':'answer'}>{
         verdict>=0?<>{line.slice(0,verdict)}<span class="verdict">{line.slice(verdict)}</span></>:
         id==='gold'?<>{line.split('35 / 42')[0]}<span class="result">35 / 42</span>{line.split('35 / 42')[1]}</>:

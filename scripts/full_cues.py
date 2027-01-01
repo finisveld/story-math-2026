@@ -4,6 +4,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+DECEMBER_QUESTIONS = {
+    'last-d': [(220, 'cut-last-d')],
+    'last-e': [(220, 'cut-last-e')],
+    'last-f': [(220, 'cut-last-f')],
+    'last-g': [(220, 'cut-last-g')],
+    'last-h': [(220, 'cut-last-h')],
+}
+CENSORSHIP = [
+    (300, 'censorship-1'), (8000, 'censorship-2'), (19000, 'censorship-3'),
+    (31000, 'censorship-4'), (46000, 'censorship-5'), (52000, 'censorship-6'),
+]
+
 # Each pair gives milliseconds from the shot and a stable recording stem.
 # A negative mark starts over the incoming transition. The unit and archive
 # close-ups keep running on their parent shot's clock.
@@ -94,9 +106,10 @@ MARKS = {
     'cohomology': [(7140, '135'), (16080, '136'), (20590, '137')],
     'coefficient': [(120, 'cut-coefficient')],
     'bsd-check': [(80, 'cut-bsd-check')],
+    **DECEMBER_QUESTIONS,
     'seven': [(180, 'dec31-seven-1'), (5420, 'dec31-seven-2')],
     'stability': [(830, 'dec31-stability-1')],
-    'censorship': [(480, 'dec31-censorship-1')],
+    'censorship': CENSORSHIP,
     'escape': [(270, 'dec31-escape-1')],
     'tensor-curve': [(380, 'dec31-tensor-curve-1'), (6900, 'dec31-tensor-curve-2'), (14500, 'dec31-tensor-curve-3-volume'), (20050, 'dec31-tensor-curve-4')],
     'reciprocity': [(270, 'cut-reciprocity')],
@@ -194,9 +207,10 @@ ENGLISH = {
     'cohomology': [(7030, '102'), (15730, '103'), (20690, '104')],
     'coefficient': [(120, 'cut-coefficient')],
     'bsd-check': [(80, 'cut-bsd-check')],
+    **DECEMBER_QUESTIONS,
     'seven': [(180, 'dec31-seven-1'), (5420, 'dec31-seven-2')],
     'stability': [(830, 'dec31-stability-1')],
-    'censorship': [(480, 'dec31-censorship-1')],
+    'censorship': CENSORSHIP,
     'escape': [(270, 'dec31-escape-1')],
     'tensor-curve': [(380, 'dec31-tensor-curve-1'), (7580, 'dec31-tensor-curve-2-line'), (14120, 'dec31-tensor-curve-3-volume'), (19940, 'dec31-tensor-curve-4')],
     'reciprocity': [(270, 'cut-reciprocity')],

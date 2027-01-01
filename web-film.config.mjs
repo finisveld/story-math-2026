@@ -14,8 +14,8 @@ const root = fileURLToPath(new URL('.',import.meta.url))
 const still = new Set(`variants mail spheres year-2026 first-pages shelves coefficients
 fel runners curve party other-desk product test-two jacobian volume volume-two
 volume-three lattice century routes closed penalty collatz october shorter
-denominator small-rh polytope fourth rank last-a last-b last-c coefficient
-bsd-check last-d last-e last-f last-g last-h everything check-gln
+denominator small-rh polytope fourth rank coefficient
+bsd-check everything check-gln
 last-j letter calendar`.split(/\s+/))
 
 async function measure(entry, viewport) {

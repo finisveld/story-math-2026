@@ -20,7 +20,7 @@ async function main(){
    const seek=ms=>p.evaluate(t=>window.mathDirectorFrame(t),ms)
    await seek(0)
    const {duration,cues}=await p.evaluate(()=>window.mathTiming())
-   assert.equal(cues.length,edition==='reader'?114:55)
+   assert.equal(cues.length,edition==='reader'?114:56)
    assert.equal(await p.locator('aside').isVisible(),false)
    const times=Object.fromEntries(cues.map(c=>[c.id,c.ms]))
    const letters=async ms=>{

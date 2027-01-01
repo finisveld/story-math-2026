@@ -1,12 +1,12 @@
-# 最后八天，先让题目留下来
+# 12 月 23 至 30 日的数学问题
 
 [回到分镜试读](2026-questions.md)　／　12 月 23 至 30 日，按画面分组
 
-与[年度清单](2026-longlist.md)已列的克雷声明、BSD、合成算术上同调和整数上的 Shtuka 合看。以下另选 38 条。前八页同页点名，十二月末三条回到摘要核对条件。同色勾股数这一题，两版都停。也补看了 [12 月 11 日的枚举组合学形式化](https://axiommath.ai/research/enumerative-combinatorics-formalized-in-lean/)和 [14 日的 p 局部稳定 Adams 猜想](https://axiommath.ai/research/a-50-year-tangle-in-topology-is-resolved/)。
+与[年度清单](2026-longlist.md)已列的克雷声明、BSD、合成算术上同调和整数上的 Shtuka 合看。以下另选 38 条。前八组各选一道题展开，首条列出这道题的原稿，十二月末三条回到摘要核对条件。同色勾股数这一题，两版都停。也补看了 [12 月 11 日的枚举组合学形式化](https://axiommath.ai/research/enumerative-combinatorics-formalized-in-lean/)和 [14 日的 p 局部稳定 Adams 猜想](https://axiommath.ai/research/a-50-year-tangle-in-topology-is-resolved/)。
 
 从[社区线索表](https://github.com/icyklop/ai-math-catalogue)找候选，回到原始摘要、提交页或项目声明核对题意。arXiv 用首投日。Hexagon 用所读版本页日期及贡献人。项目使用说明页或收录日。中文是编者短题。条目代表文稿、作者主张或工具发布，核读止于题面和摘要。没有逐一复核证明、原创性或模型贡献。投稿者自评只描述他提交时填的栏位。排除了[已撤回的条目](https://hexagonmath.org/2612.09648)。没有把重复索引、代码仓库日更或整个平台的全部新稿计作成果。
 
-| 页 | 日期 | 署名或贡献者 | 中文题意 | 原件 |
+| 组 | 日期 | 署名或贡献者 | 中文题意 | 原件 |
 | --- | --- | --- | --- | --- |
 | a | 12.23 | Oksanen、Salo、Ylinen | 一般闭曲面的谱能否认出度量 | [Hexagon v1](https://hexagonmath.org/2612.06799v1) |
 | a | 12.23 | Shinohara | 闭曲面上的 Smale 稠密性研究公告 | [arXiv 2612.38885](https://arxiv.org/abs/2612.38885) |
@@ -21,8 +21,8 @@
 | c | 12.24 | Granville | 多个加数的 abc 型问题 | [Hexagon v2](https://hexagonmath.org/2612.06917v2) |
 | c | 12.24 | Møller | Calabi 的极小超曲面猜想 | [arXiv 2612.41446](https://arxiv.org/abs/2612.41446) |
 | c | 12.25 | Shao | 中心截面与 Busemann–Petty 第五问 | [arXiv 2612.41854](https://arxiv.org/abs/2612.41854) |
-| d | 12.27 | Zhao、Ma、Wang、Dai | Erdős–Hajnal 猜想的反例稿 | [Hexagon v1](https://hexagonmath.org/2612.09547v1) |
 | d | 12.27 | Jiang、Ma、Shi | Seymour 的平面 r 图边染色猜想 | [arXiv 2612.43924](https://arxiv.org/abs/2612.43924) |
+| d | 12.27 | Zhao、Ma、Wang、Dai | Erdős–Hajnal 猜想的反例稿 | [Hexagon v1](https://hexagonmath.org/2612.09547v1) |
 | d | 12.27 | Wang、Yang | 五元域上的 Alon–Jaeger–Tarsi 猜想 | [Hexagon v2](https://hexagonmath.org/2612.08926v2) |
 | d | 12.27 | Wang | 五顶点完全四一致超图的 Turán 密度 | [Hexagon v2](https://hexagonmath.org/2612.09073v2) |
 | e | 12.27 | Morikawa | 每种边长各一块正方形，拼成一个矩形 | [Hexagon v1](https://hexagonmath.org/2612.09192v1) |

@@ -3,14 +3,131 @@ from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+import wave
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+import full_cues
 import narrated_film as film
+import short_cues
+import voice_plan
+import voice_windows
+
+
+class VoicePlan(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def test_changed_reading_gets_a_reusable_pickup_and_preserves_the_old_take(self):
+        original = self.root / 'first.wav'
+        original.write_bytes(b'earlier take')
+        original.with_suffix('.txt').write_text('First.', encoding='utf-8-sig')
+        original.with_suffix('.request').write_text('Legacy receipt')
+        pickup = self.root / voice_plan.recording(self.root, 'first', 'Second.')
+        self.assertNotEqual(original, pickup)
+        self.assertFalse(pickup.exists())
+        self.assertEqual(pickup.with_suffix('.txt').read_text(), 'Second.')
+        pickup.write_bytes(b'new take')
+        self.assertEqual(voice_plan.recording(self.root, 'first', 'Second.'), pickup.name)
+        self.assertEqual(voice_plan.recording(self.root, 'first', 'First.'), original.name)
+        self.assertEqual(original.read_bytes(), b'earlier take')
+        self.assertEqual(pickup.read_bytes(), b'new take')
+        self.assertEqual(original.with_suffix('.txt').read_text(encoding='utf-8-sig'), 'First.')
+
+    def test_unidentified_audio_and_uncertain_requests_cannot_be_relabelled(self):
+        (self.root/'take.wav').touch()
+        with self.assertRaisesRegex(ValueError, 'Missing recording input'):
+            voice_plan.recording(self.root, 'take', 'New words.')
+        self.assertFalse((self.root/'take.txt').exists())
+        (self.root/'take.request').touch()
+        with self.assertRaisesRegex(RuntimeError, 'previous request'):
+            voice_plan.recording(self.root, 'take', 'New words.')
+
+    def test_retained_audio_cannot_overlap_a_missing_pickup(self):
+        with wave.open(str(self.root/'first.wav'), 'wb') as audio:
+            audio.setparams((1, 2, 8000, 0, 'NONE', ''))
+            audio.writeframes(bytes(16000))
+        takes = [dict(scene='a', start=500, file='first.wav', id='01'),
+                 dict(scene='a', start=1649, file='missing.wav', id='02')]
+        at = {'a': 0, 'letter': 5000}
+        with self.assertRaisesRegex(ValueError, 'limit 1499 ms'):
+            film.short_voice.check_recordings(self.root, takes, at, False)
+        takes[1]['start'] = 1650
+        film.short_voice.check_recordings(self.root, takes, at, False)
+
+    def projection(self):
+        # Use the real scripts and a spacious test clock. No local builds or voice assets required.
+        (self.root/'.checks').mkdir()
+        shutil.copytree(film.ROOT/'narration', self.root/'narration')
+        for cut, marks, module in (('full', full_cues.MARKS, full_cues),
+                                   ('short', short_cues.MANDARIN, short_cues)):
+            self.enterContext(patch.object(module, 'ROOT', self.root))
+            cues = [dict(id=scene, ms=n*60000) for n, scene in enumerate([*marks, 'letter'], 1)]
+            projection = dict(cues=cues, duration=cues[-1]['ms']+20000)
+            (self.root/f'.checks/projection-{cut}.json').write_text(json.dumps(projection))
+        self.enterContext(patch.object(voice_windows, 'ROOT', self.root))
+        self.enterContext(patch.object(film.full_voice, 'ROOT', self.root))
+        self.enterContext(patch.object(film.short_voice, 'WORK', self.root/'.cache/moss-short-48'))
+
+    def test_scripts_use_their_own_clocks_and_preserve_the_opening_edit(self):
+        self.projection()
+        for cut, voice, counts, offsets in [
+                ('full', film.full_voice, (151, 133), [300, 8000, 19000, 31000, 46000, 52000]),
+                ('short', film.short_voice, (60, 55), [200, 5000, 10000])]:
+            for lang, count in zip(('zh', 'en'), counts):
+                takes, at, duration = voice.prepare(lang)
+                self.assertEqual(count, len(takes))
+                self.assertEqual(len({t['file'] for t in takes}), count)
+                self.assertEqual([t['start']-at['censorship'] for t in takes if t['scene']=='censorship'], offsets)
+                if cut == 'short':
+                    self.assertEqual(at['first-pages'], 48000)
+                    self.assertEqual(takes[9]['start'], 48100)
+                self.assertGreater(duration, at['letter'])
+                for take in takes:
+                    if lang == 'en' and take['scene'] in ('censorship', 'last-h'):
+                        text = take['text']
+                        # A silent test buffer exercises phrase splitting, not speech synthesis.
+                        length = 10000
+                        clip = np.zeros(length * 48)
+                        captions = list(film.short_voice.subtitles(clip, lang, dict(take, end=take['start']+length)))
+                        self.assertEqual(' '.join(c[2].replace('\n', ' ') for c in captions), text)
+                        self.assertTrue(all(len(line) <= 42 for c in captions for line in c[2].splitlines()))
+
+    def test_planned_sheet_needs_no_audio_and_measured_windows_reject_stale_starts(self):
+        self.projection()
+        original = 'Notes\n\n| Camera cue | Old | Old |\n| --- | --- | --- |\n\nAfterword\n'
+        planned = voice_windows.refresh(original, planned=True)
+        self.assertEqual(voice_windows.refresh(planned, planned=True), planned)
+        self.assertIn('Full · planned start', planned)
+        self.assertTrue(planned.endswith('\n\nAfterword\n'))
+        rows = [s for s in planned.splitlines() if s.startswith('| `censorship`')]
+        self.assertEqual(len(rows), 6)
+        self.assertEqual([n for n, r in enumerate(rows, 1) if '—' not in r], [1, 2, 4])
+        self.assertFalse((self.root/'.cache').exists())
+        for cut in ('full', 'short'):
+            for lang in ('zh', 'en'):
+                takes, at, duration = voice_plan.plan(cut, lang)
+                directory = film.full_voice.work(lang) if cut == 'full' else film.short_voice.WORK/lang
+                directory.mkdir(parents=True)
+                path = directory/'timing.json'
+                clock = dict(takes=[dict(t, end=t['start']+500) for t in takes], at=at, duration=duration)
+                path.write_text(json.dumps(clock))
+        measured = voice_windows.refresh(planned)
+        self.assertIn('Full · recorded window', measured)
+        self.assertRegex(measured, r'\d\d:\d\d\.\d–\d\d:\d\d\.\d')
+        clock['takes'][0]['start'] += 1
+        path.write_text(json.dumps(clock))
+        with self.assertRaisesRegex(ValueError, 'Refresh the en short mix'):
+            voice_windows.refresh(planned)
 
 
 class NarratedFilm(unittest.TestCase):
@@ -24,12 +141,13 @@ class NarratedFilm(unittest.TestCase):
         self.folder.mkdir()
         self.wav = self.folder/'001.wav'
         self.wav.with_suffix('.txt').write_text('One.')
-        self.plan = ([dict(file=self.wav.name, text='One.')], {'letter': 2300}, 3000)
+        self.plan = ([dict(file=self.wav.name, text='One.', scene='words', start=250)], {'letter': 2300}, 3000)
         self.enterContext(patch.object(film, 'OUT', self.out))
         self.enterContext(patch.object(film.short_voice, 'WORK', self.root))
         self.enterContext(patch.object(film.full_voice, 'work', return_value=self.folder))
         for voice in (film.short_voice, film.full_voice):
             self.enterContext(patch.object(voice, 'prepare', return_value=self.plan))
+        self.preflight = self.enterContext(patch.object(film.short_voice, 'check_recordings'))
         self.run_command = self.enterContext(patch.object(film.subprocess, 'run'))
         self.log = self.enterContext(redirect_stdout(StringIO()))
         self.enterContext(redirect_stderr(StringIO()))
@@ -39,7 +157,15 @@ class NarratedFilm(unittest.TestCase):
             film.main(cut, ['en', '--prepare'])
             with self.assertRaises(SystemExit):
                 film.main(cut, ['en'])
+        self.assertIn('001 words 00:00:00,250', self.log.getvalue())
         self.assertIn('001.txt', self.log.getvalue())
+        self.assertEqual(self.preflight.call_count, 2)
+        self.run_command.assert_not_called()
+
+    def test_bad_spacing_of_retained_audio_stops_synthesis_before_spending(self):
+        self.preflight.side_effect = ValueError('Review the retained take')
+        with self.assertRaisesRegex(ValueError, 'retained take'):
+            film.main('full', ['en', '--record'])
         self.run_command.assert_not_called()
 
     def test_last_take_starts_correct_film_and_existing_wavs_are_kept(self):

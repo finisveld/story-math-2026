@@ -228,19 +228,19 @@
     "body": "A unit needle has to fit in every direction. You can move it somewhere new each time. Could all those needles fit into a set of dimension less than three? Hong Wang and Joshua Zahl proved that in three-dimensional space, they can’t. Yu Deng and his colleagues derived an equation for a gas from collisions between its particles."
   },
   "volume": {
-    "label": "1 Aug · Results 1–4 of 10",
+    "label": "1 Aug · Sphere packing",
     "display": "",
     "title": "How much space goes to waste?",
     "body": "In May we counted the neighbours touching one sphere. Now fill the whole box. What fraction can the spheres occupy? The first four papers in an August collection also covered codes, groups and rigidity."
   },
   "volume-two": {
-    "label": "1 Aug · Results 5–8",
+    "label": "1 Aug · Lattice points and volume",
     "display": "",
-    "title": "How big can you draw it?",
+    "title": "Just one lattice point inside.",
     "body": "Draw a convex polygon on graph paper, with a dot at every vertex. It may enclose just one lattice point, right at its centre of mass. How much area can you get? In higher dimensions this becomes a question about volume."
   },
   "volume-three": {
-    "label": "1–7 Aug · Results 9 and 10",
+    "label": "1–7 Aug · Multicolour Ramsey numbers",
     "display": "",
     "title": "We’ll need a bigger table",
     "body": "Remember the triangle on the napkin? With two colours, six guests are enough. Add a third colour and you can draw all fifteen lines without a single matching triangle. The last two projects returned to questions in graph theory."
@@ -308,7 +308,7 @@
   "needle-again": {
     "label": "6 Oct · July’s needle",
     "display": "",
-    "title": "One more dimension",
+    "title": "Can the needle save a dimension?",
     "body": "Hong Wang and Joshua Zahl’s needles needed all three dimensions. Give them a fourth to move around in. Could you still squeeze them into three? Group 074 says you need all four."
   },
   "dots": {
@@ -414,7 +414,7 @@
     "body": "There are 25 primes up to 100. How many up to a hundred million? We can estimate the count. A zero far from the centre line could make the error much larger. That’s why a single stray zero matters. The verified Lean files ran to 17,374,215 lines, blanks included."
   },
   "small-rh": {
-    "label": "From 25 Nov · Another check",
+    "label": "From 25 Nov · Dirichlet L-functions",
     "display": "",
     "title": "What if we sort the primes first?",
     "body": "Group primes by the remainder they leave after division. Estimating each group brings in Dirichlet L-functions. Their version of the Riemann hypothesis went in for checking too. Luke Sernau later supplied two shorter proofs."
@@ -498,10 +498,10 @@
     "body": "Set aside the points that eventually cycle back to zero. How many independent points do you need to generate the rest? That number is the rank.\nA December 19 paper says to expand the L-function near 1 and read off the first nonzero term’s exponent. Keep an eye on the number in front of it."
   },
   "tate": {
-    "label": "19 Dec · Three companion papers",
+    "label": "19 Dec · Local and global",
     "display": "",
-    "title": "What all the local tests missed",
-    "body": "Something can work at each place you test and fail when you put the pieces together. The Tate–Shafarevich group keeps track of those obstacles. One of three companion papers concerned whether that group is finite."
+    "title": "What can a local test miss?",
+    "body": "An equation may have a real solution and a p-adic solution for every prime p, yet have no rational solution. For elliptic curves the Tate–Shafarevich group records obstructions of this kind. One paper asks whether this group is finite."
   },
   "avalanche": {
     "label": "23 Dec · Clay Mathematics Institute",
@@ -510,22 +510,22 @@
     "body": "On December 23 the Clay Mathematics Institute addressed the Riemann and BSD announcements. A checker can follow the steps as written. Halfway through a lecture, a student is liable to ask how anyone thought of taking that step in the first place."
   },
   "last-a": {
-    "label": "23 Dec · Notebook 1",
+    "label": "23 Dec · The sound of a surface",
     "display": "",
-    "title": "Can you hear the shape?",
-    "body": "Imagine knowing every frequency at which a surface vibrates. Could a different surface sound exactly the same? A December 23 manuscript studied spectral rigidity for closed surfaces."
+    "title": "Can you hear a surface’s shape?",
+    "body": "Oksanen, Salo and Ylinen report that a generic smooth metric on a closed connected surface is determined up to isometry by its full Laplace spectrum, including multiplicities. The result allows exceptional metrics."
   },
   "last-b": {
-    "label": "23 Dec · Notebook 2",
+    "label": "23 Dec · Rigidity in space",
     "display": "",
-    "title": "Will the frame wobble?",
-    "body": "The rods can’t stretch, but the joints can turn, just like the square in May. Given only a list of which joints are connected, can you tell whether a typical frame in three dimensions will hold its shape?"
+    "title": "Will a frame in space hold firm?",
+    "body": "Rods keep their lengths and joints can turn. Moving or rotating the whole frame does not count as flexing. Van Dobben de Bruyn and Tyomkyn give a deterministic polynomial-time test of generic rigidity in three dimensions from the graph. Special placements can behave differently."
   },
   "last-c": {
-    "label": "24–25 Dec · Notebook 3",
+    "label": "25 Dec · Self-avoiding walks",
     "display": "",
-    "title": "Don’t step on your own trail",
-    "body": "Walk one edge at a time on a square grid. Never revisit a point. Four choices on the first step, three on the next. Before long, the whole route you’ve taken matters."
+    "title": "A hundred steps. How far from home?",
+    "body": "Choose uniformly among all n-step self-avoiding walks on the square lattice from one origin. Korsky reports a lower bound of c√n on the mean end-to-end distance for a fixed positive c. The exact growth rate is a separate question."
   },
   "cohomology": {
     "label": "Dated 25 Dec · OpenAI group 387",
@@ -536,44 +536,44 @@
   "coefficient": {
     "label": "25 Dec · Abelian varieties over number fields",
     "display": "",
-    "title": "The number we left in front",
+    "title": "What multiplies the first power?",
     "body": "On the nineteenth we got the exponent. Six days later a new manuscript gave a formula for the coefficient too. It also reached beyond elliptic curves to abelian varieties over number fields."
   },
   "bsd-check": {
     "label": "31 Dec · 387 · Sutherland",
     "display": "",
     "title": "Eighty-eight ticks. How many claims?",
-    "body": "Eleven statements, eight checks apiece. The authors’ patches used for nine of the statements were merged on 31 December."
+    "body": "Sutherland recorded eight passes for each of eleven statements in group 387. Patches to nine solutions were merged on 31 December. The statements themselves did not change."
   },
   "last-d": {
-    "label": "27 Dec · Notebook 4",
+    "label": "27 Dec · Colouring the edges",
     "display": "",
-    "title": "Colour the edges this time",
-    "body": "Edges meeting at a point need different colours. Count the edges at the busiest point and you know the minimum number of pens to bring. Will they be enough?"
+    "title": "How many colours for the edges?",
+    "body": "Jiang, Ma and Shi consider planar r-graphs. Every vertex has degree r and every odd cut has size at least r. Select all three vertices of the triangle. No edge leads out, so the triangle fails the second test."
   },
   "last-e": {
-    "label": "27–28 Dec · Notebook 5",
+    "label": "27 Dec · Tiling a rectangle",
     "display": "",
-    "title": "One square of each size",
-    "body": "Side lengths one, two, three, all the way to n. Use every square once. No gaps, no overlaps. Can you make a rectangle?"
+    "title": "One square of each size, from 1 to n.",
+    "body": "Morikawa’s construction takes n = 3 × 2²⁰⁰⁰⁰⁰⁰, three times two to the power of two million. This is an existence result. Finding the smallest nontrivial example is a separate question."
   },
   "last-f": {
-    "label": "28 Dec · Notebook 6",
+    "label": "28 Dec · Einstein metrics on the four-sphere",
     "display": "",
-    "title": "Same sphere, different ruler",
-    "body": "Earlier in December the question was about smoothness. Now keep the usual smooth structure on the four-dimensional sphere. How else could you measure distance and still satisfy the Einstein condition?"
+    "title": "How close can the farthest points be?",
+    "body": "The earlier smooth Poincaré question concerned smooth structures. Here the standard smooth structure on the four-sphere stays fixed. The Riemannian metric g varies subject to Ric(g) = 3g. Diameter is the greatest of the shortest distances between pairs of points. It is π for the round metric. See Li and Sun, Corollaries 1.2 and 1.4, including infinitely many connected components in the moduli space. The globe illustrates intrinsic distance."
   },
   "last-g": {
-    "label": "28–29 Dec · Notebook 7",
+    "label": "28 Dec · Increasing paths",
     "display": "",
-    "title": "Every step must take you higher",
-    "body": "Join every pair of dots and number the edges in any order. Each edge you follow must have a larger number than the last. How long a path can you guarantee, even if somebody else picks the numbering?"
+    "title": "How far can the edge labels keep rising?",
+    "body": "Someone else orders all edges of the complete graph. You can choose the starting vertex and path afterwards. Graham reports that no fixed positive fraction of the vertices is guaranteed on an increasing simple path for all large sizes."
   },
   "last-h": {
-    "label": "29–30 Dec · Notebook 8",
+    "label": "29 Dec · Tiling by translation",
     "display": "",
-    "title": "No turning the tile",
-    "body": "Slide copies of a tile across the plane. Can they cover it in such a way that no periodic tiling is possible? This time even rotation is off the table."
+    "title": "Must a tiling repeat in two directions?",
+    "body": "A period is a nonzero translation that carries the entire tiling onto itself. This planar example rules out two linearly independent periods. The earlier three-dimensional Chair44 example has a different conclusion."
   },
   "seven": {
     "label": "31 Dec · 22:34 UTC · OpenAI",
@@ -584,20 +584,20 @@
   "stability": {
     "label": "31 Dec · 388 · 3D · No forcing",
     "display": "",
-    "title": "Nudge the starting flow.",
+    "title": "Nudge the starting flow. Still a blow-up?",
     "body": "The authors report that near a particular initial velocity, small divergence-free changes still lead to blowup in finite time. The time and place can shift."
   },
   "censorship": {
-    "label": "31 Dec · 390 · Four-dimensional vacuum",
+    "label": "31 Dec · Strong Cosmic Censorship Conjecture",
     "display": "",
-    "title": "Can light escape a singularity?",
-    "body": "The papers claim that both weak and strong cosmic censorship fail on the same open set of initial data."
+    "title": "One past.\nOnly one future?",
+    "body": "Group 390, Vacuum gravitational collapse I, Theorem A. The maximal Cauchy development for fixed initial data is still unique. For a nonempty open set of smooth, asymptotically flat vacuum data in 3+1 dimensions, the authors report a continuum of inequivalent smooth vacuum extensions of that development. Compare two of them. For almost every freely falling observer crossing the Cauchy horizon, the one-axis tidal readings and all their derivatives agree at the crossing, yet distinguish the extensions in arbitrarily short intervals afterwards. The curves are illustrative. Weak cosmic censorship concerns visibility at infinity. In the same examples, the preprint reports that light from regions of arbitrarily high curvature reaches future null infinity in every direction before a finite final Bondi time."
   },
   "escape": {
     "label": "31 Dec · 391 · Newtonian gravity",
     "display": "",
     "title": "Infinity in finite time?",
-    "body": "For six or more positive masses in two or three dimensions, the authors find a positive volume of initial states in phase space that lead to escape in finite time."
+    "body": "Six or more bodies move under Newtonian gravity. The authors report a positive volume of initial states in phase space that lead to escape in finite time. The masses are positive, in two or three dimensions."
   },
   "tensor-curve": {
     "label": "31 Dec · 389 · The arithmetic tensor curve",
@@ -609,13 +609,13 @@
     "label": "27–30 Dec · A separate project · constantterm/gln",
     "display": "Langlands reciprocity",
     "title": "Two notebooks, the same numbers",
-    "body": "One book starts with equations, the other with symmetries. At each prime, Langlands predicts the numbers will match.\nAn anonymous project also posted a formal proof for GLₙ over number fields. Do the definitions capture the intended mathematics?"
+    "body": "For y² = x³ − x modulo 5 there are seven affine points and one at infinity. The trace 5 + 1 − 8 = −2 agrees with the coefficient of q⁵ in the corresponding modular form. This is a known example. A separate anonymous project, constantterm/gln, submitted a formal proof of Langlands reciprocity for GLₙ over number fields. Its definitions still need review."
   },
   "check-gln": {
     "label": "31 Dec · 23:42 UTC · constantterm/gln",
     "display": "",
-    "title": "Two boxes left blank",
-    "body": "Sutherland checked the anonymous project. Six checks passed. Two exports were too large to finish checking. Neither received a verdict."
+    "title": "Six checks out of eight passed.",
+    "body": "Sutherland’s record for constantterm/gln at 23:42 UTC shows six passes. Two exports were too large to check to completion. These eight checks are separate from the 88 for group 387."
   },
   "shtuka": {
     "label": "29 Dec · Back to page 46",

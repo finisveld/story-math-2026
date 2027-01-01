@@ -1,30 +1,36 @@
-"""Check or refresh the bilingual recording windows from the four measured mixes."""
+"""Check or refresh bilingual cue groups from the projection or four measured mixes."""
 import argparse
+from itertools import groupby
 import json
 from pathlib import Path
-import re
+
+from voice_plan import check_timing, plan
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'SCREENPLAY.md'
 HEADING = '## Voice cues\n'
 
 
-def measured(cut, lang, audition=False):
+def track(cut, lang, planned, audition):
+    expected, at, duration = plan(cut, lang)
+    if planned:
+        return expected
     folder = f'moss-full-{lang}' if cut == 'full' else f'moss-short-48/{lang}'
     directory = ROOT/'.cache'/folder
     if audition:
         directory /= 'audio'
     clock = json.loads((directory/'timing.json').read_bytes())
     takes = clock['takes']
-    projection = json.loads((ROOT/'.checks'/f'projection-{cut}.json').read_bytes())
-    at = {r['id']:r['ms'] for r in projection['cues']}
-    trim = at['first-pages'] - 48000 if cut == 'short' else 0
-    expected = {k:v-trim for k,v in at.items() if cut == 'full' or v >= at['first-pages']}
-    if clock['duration'] != projection['duration']-trim or clock['at'] != expected:
+    if clock['duration'] != duration or clock['at'] != at:
         raise ValueError(f'Refresh the {lang} {cut} mix against this reader clock')
-    script = (ROOT/f'narration/{lang}-{cut}.txt').read_text(encoding='utf-8')
-    if [t['text'] for t in takes] != re.split(r'\n\s*\n', script.strip()):
+
+    def identity(take):
+        return take['scene'], take['start'], take['text']
+
+    if list(map(identity, takes)) != list(map(identity, expected)):
         raise ValueError(f'Refresh the {lang} {cut} mix before timing the cue sheet')
+    for i, take in enumerate(takes):
+        check_timing(takes, at, cut == 'short', i, take['end'])
     return takes
 
 
@@ -33,57 +39,81 @@ def stamp(ms):
     return f'{minutes:02}:{tenths//10:02}.{tenths%10}'
 
 
-def refresh(sheet, audition=False):
-    # Keep the director's paragraph groups, including individual reveals in one shot.
-    tracks = {(cut, lang): measured(cut, lang, audition) for cut in ('full', 'short') for lang in ('zh', 'en')}
-    position = dict.fromkeys(tracks, 0)
+# Keep these reveals on separate lines, even when the shot does not change.
+REVEALS = {'inbox', 'unit-distance', 'philadelphia', 'papers', 'riemann',
+           'censorship', 'tensor-curve', 'triple'}
+# Each number assigns a paragraph to its corresponding reveal in the full cut.
+REVEAL_ORDER = {
+    ('full', 'tensor-curve'): (1, 1, 2, 3),
+    ('short', 'triple'): (1, 3),
+    ('short', 'censorship'): (1, 2, 4),
+}
 
-    def cell(scene, cut, value):
-        if value == '—':
-            return value
-        _, numbers = value.split(' · ')
-        group = []
-        for lang, part in zip(('zh', 'en'), numbers.split(' / '), strict=True):
-            key = (cut, lang)
-            bounds = [int(n) for n in part.split('–')]
-            start, stop = bounds[0]-1, bounds[-1]
-            rows = tracks[key][start:stop]
-            if (start != position[key] or stop <= start or stop > len(tracks[key])
-                    or any(row['scene'] != scene for row in rows)):
-                raise ValueError(f'Check {scene} in {lang} {cut} at paragraph {part}')
-            group.extend(rows)
-            position[key] = stop
-        a = stamp(min(t['start'] for t in group))
-        b = stamp(max(t['end'] for t in group))
-        return f'{a}–{b} · {numbers}'
 
-    lines = sheet.splitlines()
-    for i, line in enumerate(lines):
-        if line.startswith('| `'):
-            name, full, short = line[2:-2].split(' | ')
-            scene = name.strip('`')
-            lines[i] = f"| {name} | {cell(scene, 'full', full)} | {cell(scene, 'short', short)} |"
-    for key, track in tracks.items():
-        if position[key] != len(track):
-            raise ValueError(f'Incomplete voice cues for {key}')
-    return '\n'.join(lines)+'\n'
+def groups(cut, takes):
+    rows = {}
+    for scene, group in groupby(enumerate(takes, 1), key=lambda pair: pair[1]['scene']):
+        entries = list(group)
+        separate = range(1, len(entries)+1) if scene in REVEALS else [1]*len(entries)
+        keys = REVEAL_ORDER.get((cut, scene), separate)
+        for key, entry in zip(keys, entries, strict=True):
+            rows.setdefault((scene, key), []).append(entry)
+    return rows
+
+
+def refresh(sheet, audition=False, planned=False):
+    tracks = {(cut, lang): groups(cut, track(cut, lang, planned, audition))
+              for cut in ('full', 'short') for lang in ('zh', 'en')}
+    rows = tracks['full', 'zh']
+    for cut in ('full', 'short'):
+        if list(tracks[cut, 'zh']) != list(tracks[cut, 'en']):
+            raise ValueError(f'Check the bilingual {cut} recording cues')
+    short_rows = tracks['short', 'zh']
+    if list(short_rows) != [row for row in rows if row in short_rows]:
+        raise ValueError('Check the order of the short recording cues')
+
+    def cell(row, cut):
+        group, numbers = [], []
+        for lang in ('zh', 'en'):
+            entries = tracks[cut, lang].get(row)
+            if not entries:
+                return '—'
+            start, stop = entries[0][0], entries[-1][0]
+            numbers.append(str(start) if start == stop else f'{start}–{stop}')
+            group.extend(take for _, take in entries)
+        time = stamp(min(t['start'] for t in group))
+        if not planned:
+            time += '–' + stamp(max(t['end'] for t in group))
+        return time + ' · ' + ' / '.join(numbers)
+
+    prefix, table = sheet.split('| Camera cue |')
+    _, separator, suffix = table.partition('\n\n')
+    label = 'planned start' if planned else 'recorded window'
+    lines = [f'| Camera cue | Full · {label} · ZH / EN | Short · {label} · ZH / EN |', '| --- | --- | --- |']
+    for row in rows:
+        lines.append(f"| `{row[0]}` | {cell(row, 'full')} | {cell(row, 'short')} |")
+    return prefix+'\n'.join(lines)+(separator+suffix if separator else '\n')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='Update the screenplay and local recording sheet')
-    parser.add_argument('--audition', action='store_true',
-                        help='Read listen-only clocks and keep any edits in the screenplay')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--planned', action='store_true',
+                      help='Use planned starts without private recordings. Only update the screenplay.')
+    mode.add_argument('--audition', action='store_true',
+                      help='Read listen-only clocks and keep any edits in the screenplay')
     args = parser.parse_args()
     prefix, sheet = SCRIPT.read_text(encoding='utf-8').split(HEADING)
-    updated = refresh(sheet, args.audition)
+    updated = refresh(sheet, args.audition, args.planned)
     if updated != sheet:
         if not args.write:
-            parser.error('The recording windows changed. Run with --write to refresh them.')
+            parser.error('The cue sheet changed. Run with --write to refresh it.')
         SCRIPT.write_text(prefix+HEADING+updated, encoding='utf-8')
-    if args.write and not args.audition:
+    if args.write and not (args.audition or args.planned):
         copy = ROOT/'.renders/math-2026-voice-cues.md'
         copy.parent.mkdir(exist_ok=True)
         copy.write_text('# Mathematics in 2026 · Recording windows\n\n'+HEADING+
                         updated.replace('](README.md#', '](../README.md#'), encoding='utf-8')
-    print('Verified all four scripts and their measured recording windows.')
+    label = 'planned starts' if args.planned else 'measured recording windows'
+    print(f'Verified all four scripts and their {label}.')

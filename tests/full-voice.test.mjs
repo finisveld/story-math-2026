@@ -7,11 +7,11 @@ const copy = readFileSync(new URL('../narration/zh-full.txt',import.meta.url),'u
 const paragraphs = copy.trim().split(/\r?\n\r?\n/u)
 
 test('the Mandarin feature retains the full prologue and ends before the letters', () => {
-  assert.equal(paragraphs.length,141)
+  assert.equal(paragraphs.length,151)
   assert.match(paragraphs[0],/二〇二〇年/)
   assert.match(paragraphs[17],/五百九十三个球.*再也塞不进一个/)
   assert.match(paragraphs[25],/一月四日/)
-  assert.match(paragraphs[134],/什图卡/)
+  assert.match(paragraphs[144],/什图卡/)
   assert.match(paragraphs[33],/保罗·纳尔逊负责评第二题/)
   assert.match(paragraphs.at(-2),/二月.*万能钥匙.*保罗·纳尔逊给机器改卷/)
   assert.match(paragraphs.at(-1),/十二月.*机器给他出题/)
@@ -22,7 +22,7 @@ test('the Mandarin feature retains the full prologue and ends before the letters
 test('the English feature introduces Nelson before the callback and keeps the reveals separate', () => {
   const script = readFileSync(new URL('../narration/en-full.txt',import.meta.url),'utf8')
   const takes = script.trim().split(/\r?\n\r?\n/u)
-  assert.equal(takes.length,123)
+  assert.equal(takes.length,133)
   assert.match(takes[0],/In 2020.*GPT-3/)
   assert.match(takes[1],/How many did you start with\? Nobody told you to add\./)
   assert.match(takes[16],/special case.*2016/)
@@ -30,10 +30,20 @@ test('the English feature introduces Nelson before the callback and keeps the re
   assert.match(takes[26],/master key/)
   assert.match(takes[55],/a little light reading/)
   assert.equal(takes[56],'Seven hundred and twenty-two papers.')
-  assert.match(takes[115],/Shtuka\.$/)
+  assert.match(takes[125],/Shtuka\.$/)
   assert.match(takes.at(-2),/master key.*February.*Paul Nelson/)
   assert.equal(takes.at(-1),'In December, the machine gave him homework.')
   assert.doesNotMatch(script,/-->|^\d\d:\d\d/m)
+})
+
+test('December questions and the observer have their own bilingual recording cues', () => {
+  const english=readFileSync(new URL('../narration/en-full.txt',import.meta.url),'utf8').trim().split(/\r?\n\r?\n/u)
+  for (const [takes, start, cues] of [
+    [paragraphs,122,[/三角形/,/正方形/,/四维球面/,/号码/,/拼片/,/五十七篇/,/七种/,/爆破/,
+      /未来/,/强宇宙监督猜想/,/柯西视界/,/拉伸/,/不唯一/,/弱猜想/,/六个天体/]],
+    [english,104,[/triangle/,/rectangle/,/four-sphere/,/number/,/tile/,/Fifty-seven/,/Seven/,/blowup/,
+      /future/,/Strong cosmic censorship/,/Cauchy horizon/,/tidal stretch/,/ambiguity/,/weak conjecture/,/six bodies/]],
+  ]) cues.forEach((pattern,i) => assert.match(takes[start+i],pattern))
 })
 
 function drawing(seconds) {
