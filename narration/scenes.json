@@ -4,7 +4,7 @@
 {"shared":true,"id":"words","links":[["openai.com","https://openai.com/index/solving-math-word-problems/"]],"annual":[],"hold":15440},
 {"shared":true,"id":"steps","links":[["arxiv.org","https://arxiv.org/pdf/2201.11903#page=26"]],"annual":[],"hold":20440,"shortHold":18870},
 {"shared":true,"id":"cap","links":[["deepmind.google","https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/"]],"annual":[],"hold":16600,"shortHold":8360},
-{"shared":false,"id":"cap-limit","links":[["deepmind.google","https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/"]],"annual":[],"hold":8640},
+{"shared":false,"id":"cap-limit","links":[["nature.com","https://www.nature.com/articles/s41586-023-06924-6"],["deepmind.google","https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/"]],"annual":[],"hold":8640},
 {"shared":true,"id":"silver","links":[["deepmind.google","https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"]],"annual":[],"hold":13380,"shortHold":9480},
 {"shared":false,"id":"aime","links":[["openai.com","https://openai.com/index/learning-to-reason-with-llms/"]],"annual":[],"hold":10990},
 {"shared":false,"id":"variants","links":[["arxiv.org","https://arxiv.org/abs/2410.05229"]],"annual":[],"hold":4840},

@@ -54,11 +54,10 @@
   "cap": {
     "label": "2023 · FunSearch",
     "display": "",
-    "title": "A test you can run after every move",
-    "body": "Try to fit as many dots as possible on a grid without putting three in a line. A program can spot a bad move at once. Given a way to score each attempt, FunSearch kept rewriting the program that placed the dots. It found a larger cap set.",
+    "title": "AI places the dots. Code checks them.",
+    "body": "Fit as many dots as possible on a grid. No three may lie on a line. The researchers wrote a program to check each attempt. FunSearch kept revising its strategy until it broke the record.",
     "shortCaption": "A program can spot three dots in a line at once.",
-    "readingTitle": "A rule that marks every move",
-    "readingText": "Try fitting dots on a grid with no three in a line. If you slip up, a program can point to the three at once. With a score for every attempt, FunSearch kept rewriting its dot-placing program and found a larger cap set.",
+    "readingText": "Fit as many dots as you can on a grid without putting three in a line.\nResearchers wrote a program to check each arrangement that FunSearch tried. If it passed, the score was simply the number of dots.",
     "shortReadingText": "Place dots with no three in a line. Code catches any fault at once, letting FunSearch rewrite its program to find a larger cap set.",
     "voice": [
       "Here’s a problem a machine can mark for itself. Put down as many dots as you can, but never three in a line. Every time the machine changes its strategy, it can check the result on the spot."
@@ -66,23 +65,22 @@
     "shortVoice": []
   },
   "cap-limit": {
-    "label": "2023 · Reading a proof",
+    "label": "2023 · FunSearch",
     "display": "",
-    "title": "“It follows immediately.”",
-    "body": "A program can circle three dots in a line. In a proof, you may understand both lines perfectly. How did the author get from one to the other?",
-    "readingTitle": "What happened in between?",
-    "readingText": "When three dots fall on a line, the program can circle them. You see the mistake at once.\nNow try reading a proof. You understand the first line. You understand the next one, too. What you can’t see is how the first leads to the second.\nYou go back to look for the missing step. The author has given you three words.\n“It follows immediately.”",
+    "title": "At least 512. How many at most?",
+    "body": "FunSearch found a set of 512 points in eight dimensions with no three on a line. This gave a lower bound. An upper bound of 512 would require ruling out every possible arrangement of 513 points.",
+    "caption": "On an eight-dimensional grid, AI placed 512 dots. No three lined up.\nTo prove 512 is the limit, show that every arrangement of 513 dots has three in a line.",
+    "readingText": "On an eight-dimensional grid, FunSearch placed 512 dots without putting three on a line.\nThat one arrangement proves you can fit at least 512.\nWhat would it take to say “at most”? You’d have to prove that however you arrange 513 dots, three of them always fall on a line.",
     "voice": [
-      "“It follows immediately.”",
-      "Allow an afternoon."
+      "The machine fit five hundred and twelve dots.",
+      "Could a different arrangement fit one more?"
     ]
   },
   "silver": {
     "label": "July 2024 · IMO",
     "display": "",
-    "title": "Show your work",
+    "title": "At the Olympiad, AI has to give a proof",
     "body": "At the International Mathematical Olympiad, each of six proofs is worth seven points. People first translated the problems into formal language. Google’s two systems earned 28 / 42, a silver-medal score. One solution took three days.",
-    "readingTitle": "Show your working",
     "readingText": "At the International Mathematical Olympiad, six problems ask for full proofs at seven marks each. Humans first translated the paper into formal language. Google’s two systems earned 28 / 42, a silver-medal score, though one solution took three days.",
     "shortReadingText": "Six Olympiad problems, seven marks each. People translated the questions into formal language. Google’s two systems earned 28 out of 42, enough for silver. One problem took three days.",
     "voice": [

@@ -70,10 +70,11 @@ for (const full of [true, false]) {
         assert.equal(afterTitle.id, 'last-j')
         assert.match(afterTitle.voice[0], english ? /consecutive integers/ : /相邻整数/)
       }
-      if (full && !english) {
+      if (full) {
         const proof = pages.find(p => p.id === 'cap-limit')
-        assert.match(proof.lines.at(-1), /显然可得/)
-        assert.match(proof.voice.join(''), /两秒.*一个下午/)
+        assert.match(proof.title, english ? /At least 512.*most/ : /至少 512.*最多/)
+        assert.match(proof.lines.join(' '), /FunSearch.*512.*513/)
+        assert.match(proof.voice.join(' '), english ? /machine.*twelve.*one more/ : /机器.*五百一十二.*多摆一个/)
       }
       assert.equal(passage.links.length, 3)
       assert.match(passage.lines.join(' '), english ? /Cauchy horizon/i : /柯西视界/)

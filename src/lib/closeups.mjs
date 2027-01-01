@@ -13,7 +13,7 @@ export const closeups={
  words:[[pie.heading,'~2021','~2021','year']],
  steps:[[working.pies,'~2022','~2022','year']],
  cap:[[1150,'~2023','~2023','year'],[3700,'2023   /   Cap sets~FunSearch~A new arrangement','2023   /   帽集~FunSearch~机器找到了新摆法。','model'],[5300,'2023   /   FunSearch~How do you score it?~People wrote the scoring program.','2023   /   FunSearch~谁来打分？~人写好了评分程序。']],
- 'cap-limit':[[3150,'Reading a proof~It follows immediately.','读证明~显然可得']],
+ 'cap-limit':[[3150,'FunSearch   /   Eight dimensions~512 dots~No three in a line.','FunSearch   /   八维格子~512 个点~没有三个排成一条直线。']],
  silver:[[silver.team,'~2024','~2024','year'],[silver.marks,'2024.07   /   IMO~AlphaProof|AlphaGeometry 2','2024.07   /   IMO~AlphaProof|AlphaGeometry 2','team'],[silver.days,'2024.07   /   IMO~28 / 42~Silver standard','2024.07   /   IMO~28 / 42~银牌水平','number'],[silver.title,'2024.07   /   IMO~Three days~For a single problem.','2024.07   /   IMO~三天~光这一道题。']],
  aime:[[1650,'2024.09   /   AIME~GPT-4o   /   o1~15 questions, numerical answers only','2024.09   /   AIME~GPT-4o   /   o1~十五道题，每题只填一个数。','compare'],[4620,'2024.09   /   AIME~1.8   /   11.1~Average score out of 15','2024.09   /   AIME~1.8   /   11.1~GPT-4o 和 o1 平均答对的题数。','compare']],
  variants:[[2900,'2024.10   /   Benchmark~GSM-Symbolic~Change the numbers. Keep the wording.','2024.10   /   测试集~GSM-Symbolic~题目不变，只换数字。','model']],
