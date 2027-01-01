@@ -6,6 +6,9 @@
   "packageManager": "yarn@4.18.0",
   "scripts": {
     "build": "astro build && node scripts/portable.mjs",
+    "film:prepare": "astro build --outDir .web-film/dist && node scripts/portable.mjs .web-film/dist .web-film/editions",
+    "film:picture": "MATH_READERS=.web-film/editions node ../../tools/web-film/dist/cli.js",
+    "film:check": "MATH_READERS=.web-film/editions node checks/web-film.mjs",
     "build:web": "node scripts/web.mjs",
     "build:offline": "yarn build && python scripts/package_reader.py",
     "dev": "astro dev",

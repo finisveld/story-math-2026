@@ -1,17 +1,17 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
-const output = '.renders'
+const [site = 'dist', output = '.renders'] = process.argv.slice(2)
 mkdirSync(output,{recursive:true})
 const filename=(en,long)=>'math-2026-'+(long?'reader':'short')+(en?'-en':'')+'.html'
 for(const en of [false,true])for(const long of [true,false]){
   const route=(en?'en/':'')+(long?'':'short/')
-  const path='dist/math-2026/'+route+'index.html'
+  const path=site+'/math-2026/'+route+'index.html'
   const sibling=filename(en,!long)
   const nested=long?'./short/index.html':'../index.html'
   const alternate='href="/math-2026/'+(en?'en/':'')+(long?'short/':'')+'"'
   const language='href="/math-2026/'+(en?'':'en/')+(long?'':'short/')+'"'
   const other=(en?(long?'../':'../../short/'):(long?'en/':'../en/short/'))+'index.html'
   const html=readFileSync(path,'utf8').replace(/<script type="module" src="(\/_astro\/[\w.-]+\.js)"><\/script>/g,(_,src)=>{
-    const js=readFileSync('dist'+src,'utf8')
+    const js=readFileSync(site+src,'utf8')
     return '<script type="module">'+js.replace(/<\/script/ig,'<\\/script')+'</script>'
   })
   if(!html.includes('<script type="module">') || /<(script|img|video|iframe)\b[^>]*\bsrc=|rel="(modulepreload|stylesheet)"/i.test(html))

@@ -148,6 +148,8 @@ The [page camera](src/reader.mjs) uses the same composition for reading, playbac
 
 ## Frame review
 
+For silent MP4 and PNG exports from current source, run `yarn film:prepare`, then `yarn film:picture render --variant zh-full --shot rank --incremental`. See [Web Film](WEB-FILM.md) for setup, verification and the separate 48-second narrated opening.
+
 Run `yarn check:studio` for key frames and `.checks/reader-timing.json` and `.checks/short-timing.json`. The schedules include two interaction close-ups each, for 109 and 55 holds. Compare forward and reverse samples, including two instants in the unit-distance and manuscript overview transitions. Use the same Chrome, viewport and software rendering.
 
 Append `?studio` to a local file for frame rehearsal. The legacy `?studio&film` URL uses the same timeline and composed page. `yarn check:projection` writes both `.checks/projection-*.json` schedules, compares language editions and checks diagram continuity, the fixed-length rotation, score reveals and reverse seeks. `yarn check:typesetting` measures Mandarin line breaks at six sizes after font loading. Studio hides the transport and leaves personal bookmarks alone. Ordinary reading retains continuous scrolling.

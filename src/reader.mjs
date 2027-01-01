@@ -450,16 +450,17 @@ document.fonts.ready.then(()=>measure())
 if(recording){
   const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
   window.mathTiming=()=>({duration:rehearsal.duration,cues:rehearsal.cues.map(c=>({...c}))})
-  window.mathDirectorFrame=async ms=>{
+  // Immediate seeks leave the final paint to the capture compositor.
+  window.mathDirectorFrame=async (ms,immediate=false)=>{
     await document.fonts.ready
-    await nextFrame()
+    if(!immediate)await nextFrame()
     free=false
     const {cursor,y}=rehearsal.frame(ms)
     printer.frame(cursor)
     document.documentElement.style.setProperty('--caret',cursor.ms%1240<620?'1':'0')
     scrollTo(0,y)
     update()
-    await nextFrame()
+    if(!immediate)await nextFrame()
     return {...cursor,y:scrollY}
   }
 }else if(!entry&&address.searchParams.has('play')&&!address.hash){

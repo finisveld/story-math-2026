@@ -23,6 +23,8 @@ const edit = [
 ]
 const length = 48000
 const fps = 30
+const auditAt = 14400
+const questionEnd = {zh:2,en:3}
 function sourceTime(at, t) {
   const [start,id,...marks] = edit.findLast(row => row[0] <= t)
   const x = t-start
@@ -70,23 +72,20 @@ async function record(lang, inspect) {
       await p.goto(pathToFileURL(file).href+'?studio&film')
       await p.waitForFunction(()=>!!window.mathTiming)
       await p.addStyleTag({content:treatment})
-      const at=await p.evaluate(async()=>{
+      const at=await p.evaluate(async end=>{
         await window.mathDirectorFrame(0)
         const phrases=Array.from(document.querySelectorAll('#steps .answer .phrase-cue'))
-        const end=document.documentElement.lang==='en'?3:2
         document.querySelector('#steps .prompt').dataset.ask=phrases.slice(1,end).map(p=>p.textContent).join('').trim()
         return Object.fromEntries(window.mathTiming().cues.map(row=>[row.id,row.ms]))
-      })
+      },questionEnd[lang])
       assert.equal(sourceTime(at,length),at['first-pages'])
       const cdp=await p.context().newCDPSession(p)
       while (index<times.length) {
         const n=index++, t=times[n], ms=sourceTime(at,t)
-        await p.evaluate(async ([ms,t])=>{
-          document.getElementById('steps').classList.toggle('audited',t>=14400)
-          const raf=window.requestAnimationFrame
-          window.requestAnimationFrame=fn=>queueMicrotask(()=>fn(performance.now()))
-          try {await window.mathDirectorFrame(ms)} finally {window.requestAnimationFrame=raf}
-        },[ms,t])
+        await p.evaluate(async ([ms,audited])=>{
+          document.getElementById('steps').classList.toggle('audited',audited)
+          await window.mathDirectorFrame(ms,true)
+        },[ms,t>=auditAt])
         const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:96,fromSurface:true,optimizeForSpeed:true})
         fs.writeFileSync(path.join(out,(inspect?t:n)+'.jpg'),checkFrame(Buffer.from(data,'base64')))
       }
@@ -100,7 +99,7 @@ async function record(lang, inspect) {
     console.log(lang, times.length, 'opening frames')
   } finally {await browser.close()}
 }
-module.exports={edit,sourceTime,length}
+module.exports={edit,sourceTime,length,treatment,auditAt,questionEnd}
 if(require.main===module) {
   process.chdir(path.resolve(__dirname,'..'))
   record(process.argv[2],process.argv.includes('--inspect')).catch(err=>{console.error(err);process.exitCode=1})

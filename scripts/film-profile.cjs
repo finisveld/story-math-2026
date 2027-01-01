@@ -4,6 +4,8 @@ const assert = require('node:assert/strict')
 const {createHash} = require('node:crypto')
 const fs = require('node:fs')
 const settings = require('./film-profile.json')
+// Both capture backends remove the same reading controls without altering layout.
+const filmStyle = '.recording .past-sources,.recording .voices-label a,.recording a[href="#riemann-press"]{visibility:hidden!important} .recording #titles{scrollbar-width:none}'
 
 function profile(preview = process.argv.includes('--preview')) {
   const {viewport} = settings
@@ -35,6 +37,6 @@ function profile(preview = process.argv.includes('--preview')) {
     }
     throw Error('Missing JPEG dimensions')
   }
-  return {width, height, pageOptions, scaleArg, cache, revision, preview, checkFrame}
+  return {width, height, pageOptions, scaleArg, cache, revision, preview, checkFrame, filmStyle}
 }
 module.exports = profile

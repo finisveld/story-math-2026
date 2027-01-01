@@ -1,7 +1,7 @@
 // Capture both complete readers and the shared body of each narrated short.
 const {chromium} = require('playwright-core')
 const {pathToFileURL} = require('node:url')
-const {pageOptions,scaleArg,cache,revision,width,height,checkFrame} = require('./film-profile.cjs')()
+const {pageOptions,scaleArg,cache,revision,width,height,checkFrame,filmStyle} = require('./film-profile.cjs')()
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -51,16 +51,9 @@ async function capture(slots) {
     page.on('pageerror', e => errors.push(e.message))
     await page.goto(href, {timeout: 90000})
     assert.equal(await page.evaluate(() => document.documentElement.lang.split('-')[0]), lang)
-    await page.addStyleTag({content: '.recording .past-sources,.recording .voices-label a,.recording a[href="#riemann-press"]{visibility:hidden!important} .recording #titles{scrollbar-width:none}'})
+    await page.addStyleTag({content: filmStyle})
     const clock = await page.evaluate(async () => {
       await window.mathDirectorFrame(0)
-      // The screenshot command flushes layout and paint on each deterministic seek.
-      window.seekFilm = async ms => {
-        const raf = window.requestAnimationFrame
-        window.requestAnimationFrame = fn => queueMicrotask(() => fn(performance.now()))
-        try { return await window.mathDirectorFrame(ms) }
-        finally { window.requestAnimationFrame = raf }
-      }
       return window.mathTiming()
     })
     assert.deepEqual(clock, timing)
@@ -71,7 +64,7 @@ async function capture(slots) {
       const frames = []
       let previous
       for (let n = a; n < b; n++) {
-        await page.evaluate(t => window.seekFilm(t), n * 1000 / 30)
+        await page.evaluate(t => window.mathDirectorFrame(t, true), n * 1000 / 30)
         const {data} = await session.send('Page.captureScreenshot', {
           format: 'jpeg', quality: 96, fromSurface: true, optimizeForSpeed: true
         })

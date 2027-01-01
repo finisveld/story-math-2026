@@ -9,7 +9,7 @@ if(process.argv[2]==='--narrated'){
 const cut=process.env.FILM_CUT||'full'
 assert.ok(['short','full'].includes(cut))
 const lesson=process.argv.includes('--lesson')
-const {pageOptions,scaleArg,cache,checkFrame,revision,width,height}=require('./film-profile.cjs')(lesson)
+const {pageOptions,scaleArg,cache,checkFrame,revision,width,height,filmStyle}=require('./film-profile.cjs')(lesson)
 const out=lesson?'.cache/lesson-'+cut:cache('.cache/takes-'+cut)
 const fps=30,src='.renders/math-2026-'+(cut==='short'?'short':'reader')+'.html'
 fs.mkdirSync(out,{recursive:true})
@@ -36,18 +36,12 @@ async function main(){
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   await p.goto(href,{timeout:90000})
-  await p.addStyleTag({content:'.recording .past-sources,.recording .voices-label a,.recording a[href="#riemann-press"]{visibility:hidden!important} .recording #titles{scrollbar-width:none}'})
+  await p.addStyleTag({content:filmStyle})
   const meta=await p.evaluate(async()=>{
    await window.mathDirectorFrame(0)
    const schedule=window.mathTiming()
    const sections=Object.fromEntries([...document.querySelectorAll('main section')].map(s=>[s.id,{hold:Number(s.dataset.hold),beat:s.dataset.beat,focus:Number(s.dataset.focusEnd)||0}]))
-   // Studio seeks write a complete frame. CDP capture flushes layout and painting.
-   window.seekFilm=async(ms)=>{
-    const raf=window.requestAnimationFrame
-    window.requestAnimationFrame=fn=>queueMicrotask(()=>fn(performance.now()))
-    try {return await window.mathDirectorFrame(ms)}
-    finally {window.requestAnimationFrame=raf}
-   }
+   window.seekFilm=ms=>window.mathDirectorFrame(ms,true)
    return {schedule,sections,takes:[...document.querySelectorAll('main section:is(.engraved,[data-lesson])')].map(s=>s.id)}
   })
   assert.deepEqual(meta.schedule,timing)

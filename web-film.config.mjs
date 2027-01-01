@@ -5,6 +5,7 @@ import {resolve} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import profile from './scripts/film-profile.cjs'
+import opening from './scripts/short-opening.cjs'
 
 const root = fileURLToPath(new URL('.',import.meta.url))
 // These pages hold a single illustration. Typing, active figures, scrolling text,
@@ -41,11 +42,12 @@ async function measure(entry, viewport) {
 }
 
 export default async function film({variant = 'zh-full', quality = 'master'} = {}) {
-  if (!/^(zh|en)-(short|full)$/.test(variant)) throw Error('Use zh-full, en-full, zh-short or en-short')
+  if (!/^(zh|en)-(short|full|narrated-short)$/.test(variant))
+    throw Error('Choose zh or en with -full, -short or -narrated-short')
   const [lang, cut] = variant.split('-')
   const filename = 'math-2026-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '') + '.html'
   const entry = resolve(root,process.env.MATH_READERS || '.renders',filename)
-  const {width,height,pageOptions} = profile(quality === 'preview')
+  const {width,height,pageOptions,filmStyle} = profile(quality === 'preview')
   const {viewport} = pageOptions
   // A parallel rehearsal may already have written a new projection. Bind the
   // picture clock and dwell lengths to the exact portable page being filmed.
@@ -63,21 +65,43 @@ export default async function film({variant = 'zh-full', quality = 'master'} = {
     } finally { rmSync(temp,{force:true}) }
   }
   const {clock,dwell} = JSON.parse(readFileSync(sheet,'utf8'))
-  const fps = 30
-  const frame = ms => Math.ceil(ms*fps/1000)
-  const frameCount = frame(clock.duration)
-  const shots = clock.cues.map(({id,ms},i) => ({
-    id, start:frame(ms), end:frame(clock.cues[i+1]?.ms ?? clock.duration)
-  }))
-  const holds = []
-  for (const [i,shot] of shots.entries()) {
-    if (!still.has(shot.id) || !(dwell[shot.id]>0)) continue
-    const end = Math.min(shot.end, frame(clock.cues[i].ms + dwell[shot.id]))
-    if (end > shot.start) holds.push({start:shot.start,end})
-  }
+  const {intro,...timeline} = pictureTimeline(clock,dwell,cut === 'narrated')
   return {
     name:'math-2026', entry, query:'studio&film', adapter:'scripts/web-film.browser.js',
-    inputs:[sheet,'scripts/film-profile.json'], width,height,viewport, fps,frameCount,shots,holds,
-    data:{lang,clock}
+    inputs:[sheet,'scripts/film-profile.json'], width,height,viewport,...timeline,
+    data:{lang,clock,filmStyle,intro}
   }
+}
+
+// Match the existing recorder's absolute source frame grid. Only the narrated
+// opening uses a time remap. The reader's normal short cut remains untouched.
+export function pictureTimeline(clock,dwell,narrated=false) {
+  const fps = 30
+  const frame = ms => Math.ceil(ms*fps/1000)
+  let shift = 0, intro
+  const shots = []
+  if (narrated) {
+    const at = Object.fromEntries(clock.cues.map(({id,ms}) => [id,ms]))
+    if (!Number.isFinite(at['first-pages']) || opening.sourceTime(at,opening.length) !== at['first-pages'])
+      throw Error('Narrated opening no longer meets the reader at first-pages')
+    const times = Array.from({length:frame(opening.length)},(_,i)=>opening.sourceTime(at,i*1000/fps))
+    if (!times.every(t=>Number.isFinite(t) && t>=0 && t<at['first-pages']))
+      throw Error('Missing or out-of-range narrated opening cue')
+    shift = frame(at['first-pages']) - times.length
+    if (frame(clock.duration)-shift !== frame(clock.duration-at['first-pages']+opening.length))
+      throw Error('Narrated picture and soundtrack differ by a frame')
+    intro = {times,shift,style:opening.treatment,auditAt:opening.auditAt,questionEnd:opening.questionEnd}
+    for (const [i,[ms,id]] of opening.edit.entries())
+      shots.push({id,start:frame(ms),end:frame(opening.edit[i+1]?.[0] ?? opening.length)})
+  }
+  const holds = []
+  const first = narrated ? clock.cues.findIndex(c=>c.id==='first-pages') : 0
+  for (let i=first;i<clock.cues.length;i++) {
+    const {id,ms} = clock.cues[i]
+    const start = frame(ms)-shift, end = frame(clock.cues[i+1]?.ms ?? clock.duration)-shift
+    shots.push({id,start,end})
+    if (still.has(id) && dwell[id]>0)
+      holds.push({start,end:Math.min(end,frame(ms+dwell[id])-shift)})
+  }
+  return {fps,frameCount:frame(clock.duration)-shift,shots,holds,intro}
 }
