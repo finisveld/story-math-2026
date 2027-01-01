@@ -81,6 +81,22 @@ async function check(browser,en,short){
   assert.equal(await scene.locator('.passage p').evaluateAll(ps=>ps.filter(p=>getComputedStyle(p).opacity==='1').length),5)
   assert.equal(await page.locator('nav a[href="#censorship"]').count(),1)
   assert.equal(await page.locator('nav a[href="#last-f"]').count(),short?0:1)
+  const manuscriptFile='math-2026-'+(short?'short-':'')+'manuscript'+(en?'-en':'')+'.html'
+  const manuscript=live?url+'manuscript/':pathToFileURL(path.join(root,'.renders',manuscriptFile)).href
+  await page.goto(manuscript+'?read=1#everything')
+  await page.locator('body.continuous').waitFor()
+  for(const viewport of [desktop,phone]){
+    await page.setViewportSize(viewport)
+    await page.locator('#everything').evaluate(el=>el.scrollIntoView())
+    await page.evaluate(()=>document.fonts.ready)
+    assert.equal(await page.locator('#everything .narration').count(),0)
+    assert.match(await page.locator('#everything .scene-link').innerText(),en?/On screen/:/画面文字/)
+    const next=short?'triple':'last-j'
+    assert.equal(await page.locator('#everything + #'+next+' .meta:visible').count(),1)
+    assert.equal(await page.locator('.silent .quiet:not(:visible)').count(),0)
+    assert.equal(await page.locator('.silent + article:not(.silent) .kicker:not(:visible)').count(),0)
+    await page.screenshot({path:path.join(output,variant+'-read-'+viewport.width+'.png')})
+  }
   assert.deepEqual(errors,[])
   await page.close()
   console.log(variant,'caption boundaries, seeks, pause, manual scroll and reduced motion OK')

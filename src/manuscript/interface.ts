@@ -11,7 +11,7 @@ export const copy = {
     intro: 'Read the text and narration scene by scene, or follow the narration on its own. The narration follows the recording script. Times refer to the scenes on screen.',
     note: 'The letters at the start and the two closing exchanges are fictional. Research claims and checks reflect the records available at the time. Follow the source links for the original wording.',
     no: 'The reply pauses at “No” before the last letters appear.',
-    credits: 'Sources and credits', prologue: 'Prologue', end: 'Epilogue',
+    credits: 'Sources and credits', prologue: 'Prologue', end: 'Epilogue', onScreen: 'On screen',
     horizon: ['Group 390', 'Vacuum gravitational collapse I · PDF', 'Dafermos on the conjecture']
   },
   'zh-Hans': {
@@ -23,7 +23,7 @@ export const copy = {
     intro: '逐场读正文和旁白，也可以连着读完旁白。旁白与录音稿一致，时长为画面停留时间。',
     note: '开篇的两封来信和片尾的两段问答为虚构。论文主张与核验进度按当时的记录叙述，原文可从各场出处查阅。',
     no: '打到「No」时停顿，再补完最后几个字。',
-    credits: '资料出处与致谢', prologue: '序幕', end: '尾声',
+    credits: '资料出处与致谢', prologue: '序幕', end: '尾声', onScreen: '画面文字',
     horizon: ['第 390 组', '《真空引力坍缩 I》原文 · PDF', 'Dafermos 讲强宇宙监督猜想']
   }
 }

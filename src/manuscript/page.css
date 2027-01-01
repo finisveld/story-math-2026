@@ -77,11 +77,18 @@ footer a:last-child { float:right }
 .continuous main { max-width:730px }
 .continuous article { border:none;margin:0;padding:0 }
 .continuous article[data-chapter] { border-top:1px solid var(--line);padding-top:20px;margin-top:34px }
-.continuous article:not(.silent) :is(.meta,h2,.body), .continuous main :is(.kicker,details,.quiet) { display:none }
+.continuous article:not(.silent) :is(.meta,h2,.body), .continuous main :is(.kicker,details) { display:none }
 .continuous .narration { background:none;border:none;padding:0;margin:0;line-height:2 }
 .continuous .narration p { margin:1em 0 }
-.continuous .silent { margin:32px 0 }
+.continuous .silent { margin:30px 0 22px;break-inside:avoid }
+.continuous .silent .meta { margin-bottom:10px }
+.continuous .quiet { margin-top:8px }
 .continuous .silent h2 { color:var(--blue) }
+/* A screen-only title must never introduce the next scene’s spoken words. */
+.continuous .silent + article:not(.silent) { border-top:1px solid #a8b4ce;padding-top:18px }
+.continuous .silent + article:not(.silent) .meta { display:flex;margin-bottom:10px;break-after:avoid }
+.continuous .silent + article:not(.silent) .narration > .kicker { display:block;color:var(--soft) }
+.continuous .silent + article:not(.silent) .narration p:first-of-type { margin-top:.25em }
 @media(max-width:940px) {
   .shell { width:min(92%,740px) }
   .grid { display:block;padding-top:0 }

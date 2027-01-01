@@ -75,7 +75,8 @@ const cut = short ? text.short : text.full
           <article id={id} tabindex="-1" data-shared={shared} data-chapter={chapters[id] ? true : undefined} class:list={{silent: !voice.length}}>
             <div class="meta">
               <a class="scene-link" href={'#' + id} aria-label={text.link + ' · ' + number(index) + ' ' + title}>
-                <i>{number(index)}</i>{label || (id === 'answer-line' ? text.prologue : text.end)}
+                <i>{number(index)}</i>{label || (id === 'answer-line' ? text.prologue :
+                  id === 'last-line' || id === 'year-2027' ? text.end : text.onScreen)}
               </a>
               <a class="return" href={reader+'#'+id} aria-label={text.moment + ' · ' + number(index)}>
                 <span>{duration / 1000} {text.seconds}</span><span aria-hidden="true"> ↗</span>
