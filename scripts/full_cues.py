@@ -55,8 +55,10 @@ MARKS = {
     # Wait for the three titles to settle. Compare the last two plots only
     # after p = 7 is visible. Hold the five inserts after the checks in silence.
     'cohomology': (8480, 18000, 22380), 'coefficient': (540,),
-    'bsd-check': (400,), 'reciprocity': (530, 5260, 12580),
-    'shtuka': (330, 7150), 'check-gln': (650,), 'last-j': (1330,),
+    'bsd-check': (400,),
+    'seven': (180, 5420), 'stability': (830,), 'censorship': (480,), 'escape': (270,),
+    'tensor-curve': (380, 6900, 14500, 20050),
+    'reciprocity': (530, 5260, 12580), 'check-gln': (650,), 'shtuka': (330, 7150), 'last-j': (1330,),
     'triple': (1140, 7150, 11690), 'unity': (360, 6690),
 }
 
@@ -95,7 +97,9 @@ ENGLISH = {
     'last-a': (470,), 'last-b': (570,), 'last-c': (510,),
 
     'cohomology': (8340, 17820, 22920), 'coefficient': (530,), 'bsd-check': (540,),
-    'reciprocity': (380, 13200), 'shtuka': (340, 10820), 'check-gln': (650,),
+    'seven': (180, 5420), 'stability': (830,), 'censorship': (480,), 'escape': (270,),
+    'tensor-curve': (380, 7580, 14120, 19940),
+    'reciprocity': (380, 13200), 'check-gln': (650,), 'shtuka': (340, 10820),
     'last-j': (1130,), 'triple': (490, 7430, 11690), 'unity': (360, 6690),
 }
 

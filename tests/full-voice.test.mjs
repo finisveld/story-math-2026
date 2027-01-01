@@ -7,11 +7,11 @@ const copy = readFileSync(new URL('../narration/zh-full.txt',import.meta.url),'u
 const paragraphs = copy.trim().split(/\r?\n\r?\n/u)
 
 test('the Mandarin feature retains the full prologue and ends before the letters', () => {
-  assert.equal(paragraphs.length,151)
+  assert.equal(paragraphs.length,160)
   assert.match(paragraphs[0],/二〇二〇年/)
   assert.match(paragraphs[19],/第五百九十四个/)
   assert.match(paragraphs[27],/一月四日/)
-  assert.match(paragraphs[143],/什图卡/)
+  assert.match(paragraphs[153],/什图卡/)
   assert.match(paragraphs[37],/保罗·纳尔逊负责评第二题/)
   assert.match(paragraphs.at(-2),/二月.*万能钥匙.*保罗·纳尔逊给机器改卷/)
   assert.match(paragraphs.at(-1),/十二月.*机器给他出题/)
@@ -22,7 +22,7 @@ test('the Mandarin feature retains the full prologue and ends before the letters
 test('the English feature introduces Nelson before the callback and keeps the reveals separate', () => {
   const script = readFileSync(new URL('../narration/en-full.txt',import.meta.url),'utf8')
   const takes = script.trim().split(/\r?\n\r?\n/u)
-  assert.equal(takes.length,117)
+  assert.equal(takes.length,126)
   assert.match(takes[0],/In 2020.*GPT-3/)
   assert.match(takes[1],/How many did you start with\? Nobody told you to add\./)
   assert.match(takes[16],/special case.*2016/)
@@ -30,7 +30,7 @@ test('the English feature introduces Nelson before the callback and keeps the re
   assert.match(takes[27],/master key/)
   assert.match(takes[57],/a little light reading/)
   assert.equal(takes[58],'Seven hundred and twenty-two papers.')
-  assert.match(takes[108],/Shtuka\.$/)
+  assert.match(takes[118],/Shtuka\.$/)
   assert.match(takes.at(-2),/master key.*February.*Paul Nelson/)
   assert.equal(takes.at(-1),'In December, the machine gave him homework.')
   assert.doesNotMatch(script,/-->|^\d\d:\d\d/m)

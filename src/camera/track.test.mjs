@@ -58,7 +58,7 @@ test('both editions land on the same page and equation after optional inserts',(
 
 // Expected public cuts and painter ownership, independent of the track registry.
 const named={
-  'answer-line':'six',inbox:'phrase',spheres:'medal',gold:'archive',library:'year','year-2026':'date',
+  'answer-line':'six',inbox:'phrase',shelves:'margin',spheres:'medal',gold:'archive',library:'year','year-2026':'date',
   'unit-distance':'lattice',routes:'sheet',papers:'stamp','inbox-return':'phrase',riemann:'prime',
   avalanche:'intertitle',cohomology:'curve',calendar:'sum','last-line':'year'
 }
@@ -88,8 +88,8 @@ for(const [edition,ids,count] of [['long',long,60],['short',short,34]]){
       assert.equal(reelFor(hit.row),kind===id||kind==='six'?owners.get(id):undefined,id)
       // The same eligible nudge must never finish an ordinary reel, even
       // for sources named curve and lattice. Named cuts keep their timings.
-      const ms=['six','medal'].includes(kind)?2350:1680
-      assert.deepEqual(departure(hit,top,y),kind===id||id==='last-line'?null:{from:y,to:next.top,ms:ms*(1-hit.t)},id)
+      const ms=kind==='intertitle'?460:['six','medal'].includes(kind)?2350:1680
+      assert.deepEqual(departure(hit,top,y),kind===id||kind==='margin'||id==='last-line'?null:{from:y,to:next.top,ms:ms*(1-hit.t)},id)
     }
   })
 }

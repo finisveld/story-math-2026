@@ -1,6 +1,6 @@
 # 十二月的两项压轴工作 · 研究资料
 
-[提问分镜与原件](notes/2026-questions.md)　·　[年末补页](notes/2026-last-week.md)　·　[网页导演稿](../SCREENPLAY.md)　·　[年度选材清单](notes/2026-longlist.md)　·　[研究目录](notes/2026-openai-index.md)　·　[早期技术算例](notes/examples.md)　·　[两条路在哪里相遇](notes/connections.md)
+[12 月 31 日的 57 篇增补](notes/december-31.md)　·　[提问分镜与原件](notes/2026-questions.md)　·　[年末补页](notes/2026-last-week.md)　·　[网页导演稿](../SCREENPLAY.md)　·　[年度选材清单](notes/2026-longlist.md)　·　[研究目录](notes/2026-openai-index.md)　·　[早期技术算例](notes/examples.md)　·　[两条路在哪里相遇](notes/connections.md)
 
 这里保留 **2026 年 12 月 29 日** 形成的专题核读资料，核验页时间按 UTC。12 月 30 日改为全年叙事后，下列实验与技术笔记供深入阅读。旧笔记中的场次设想不再代表当前剪辑。表中“通过”的主语是检查程序。新镜头的来源与日期在[年度选材清单](notes/2026-longlist.md)。[早期采编记录](YEAR.md)保留上一版提案的核对过程。
 

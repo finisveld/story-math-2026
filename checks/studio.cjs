@@ -4,6 +4,7 @@ const path=require('node:path'),assert=require('node:assert/strict')
 const fs=require('node:fs')
 process.chdir(path.resolve(__dirname,'..'))
 fs.mkdirSync('.checks',{recursive:true})
+const live=process.argv.includes('--dev')
 const chrome=process.env.BROWSER_PATH||process.env.CHROME_PATH
 async function main(){
  // Keep the capture compositor deterministic across large reverse seeks.
@@ -11,15 +12,15 @@ async function main(){
  const browser=await chromium.launch({headless:true,args,executablePath:chrome,channel:chrome?undefined:'chrome'})
  try{
   for(const [edition,width,height] of [['reader',1366,768],['short',390,844]]){
-   const p=await browser.newPage({viewport:{width,height},offline:true})
+   const p=await browser.newPage({viewport:{width,height},offline:!live})
    const errors=[]
    p.on('pageerror',e=>errors.push(e.message))
-   const url=pathToFileURL(path.resolve('.renders/math-2026-'+edition+'.html')).href
+   const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(edition==='reader'?'':'short/'):pathToFileURL(path.resolve('.renders/math-2026-'+edition+'.html')).href
    await p.goto(url+'?studio')
    const seek=ms=>p.evaluate(t=>window.mathDirectorFrame(t),ms)
    await seek(0)
    const {duration,cues}=await p.evaluate(()=>window.mathTiming())
-   assert.equal(cues.length,edition==='reader'?109:55)
+   assert.equal(cues.length,edition==='reader'?114:58)
    assert.equal(await p.locator('aside').isVisible(),false)
    const times=Object.fromEntries(cues.map(c=>[c.id,c.ms]))
    const letters=async ms=>{
@@ -33,11 +34,11 @@ async function main(){
        return p.locator('#titles').evaluate(list=>list.scrollTop/(list.scrollHeight-list.clientHeight))
      }
      assert.equal(await offset(0),0)
-     const middle=await offset(10200)
-     const marked=await offset(16400)
+     const middle=await offset(5700)
+     const marked=await offset(9500)
      assert.ok(middle>0&&middle<marked)
      assert.equal(await p.locator('#titles .focus-paper').count(),3)
-     assert.equal(await offset(10200),middle)
+     assert.equal(await offset(5700),middle)
    }
    fs.writeFileSync('.checks/'+edition+'-timing.json',JSON.stringify({duration,cues},null,2))
    const stops=['answer-line','year-2026','unit-distance','unit-distance-detail','papers','papers-detail','inbox-return','shtuka','year-2027']

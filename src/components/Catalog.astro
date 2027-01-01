@@ -5,10 +5,10 @@ import papers from '../catalog/manuscripts.json'
 import year from '../catalog/annual.json'
 import month from '../catalog/december.json'
 const safe=(rows:unknown)=>JSON.stringify(rows).replaceAll('<','\\u003c')
-const history=source('history')
+const history=source('year-end')
 const areas=['Number theory and arithmetic geometry','Algebraic and complex geometry','Analysis, distance and waves','Convexity and coverings','Computation and optimization','Dynamical systems','Combinatorics and graphs','Algebra and representations','Probability and statistical physics','Logic and foundations','Groups and geometry','Mathematical physics','Operator algebras','Topology and homotopy','Analysis and metric spaces','Geometry and curvature','Equations and transport','Later additions']
 const firstTitle=new Map<string,string>()
-for(const [id,,name] of papers[2].papers)if(!firstTitle.has(String(id)))firstTitle.set(String(id),String(name))
+for(const [id,,name] of papers[3].papers)if(!firstTitle.has(String(id)))firstTitle.set(String(id),String(name))
 ---
 <dialog aria-labelledby="index-title">
   <div class="finder">
@@ -26,14 +26,15 @@ for(const [id,,name] of papers[2].papers)if(!firstTitle.has(String(id)))firstTit
         <option value="groups">{en?'December · Groups':'年末 · 按组'}</option>
         <option value="0">{en?'6 Oct · 722 manuscripts':'10.06 · 首日 722 篇'}</option>
         <option value="1">{en?'7 Oct · 719 after withdrawals':'10.07 · 撤回后 719 篇'}</option>
-        <option value="2">{en?'27 Dec · 764 manuscripts':'12.27 · 年末 764 篇'}</option>
+        <option value="2">{en?'27 Dec · 764 manuscripts':'12.27 · 764 篇'}</option>
+        <option value="3">{en?'31 Dec · 821 manuscripts':'12.31 · 年末 821 篇'}</option>
         <option value="annual">{en?'2026 · Problems':'全年 · 研究题面'}</option>
         <option value="month">{en?'December · Hexagon':'十二月 · Hexagon 题录'}</option>
       </select>
       <output aria-live="polite"></output>
     </div>
   </div>
-  <p id="catalog-note">{en?'OpenAI · 27 December. Groups show their first title. Subject labels are editorial. Inclusion does not imply peer review. ':'OpenAI 数学稿件库 · 12 月 27 日版本。中文短题便于检索，分区由本篇编排，组别并不代表通过评审。'}<a href={history.href} target="_blank" rel="noopener noreferrer">{en?'Revisions ↗':'版本记录 ↗'}</a></p>
+  <p id="catalog-note">{en?'OpenAI · 31 December. Groups show their first title. Subject labels are editorial. Inclusion does not imply peer review. ':'OpenAI 数学稿件库 · 12 月 31 日版本。中文短题便于检索，分区由本篇编排，组别并不代表通过评审。'}<a href={history.href} target="_blank" rel="noopener noreferrer">{en?'Revisions ↗':'版本记录 ↗'}</a></p>
   <ul>
     {records.map(({id,title,count,href,group})=><li data-group={group} data-count={count}>
       <i>{id}</i><a target="_blank" rel="noopener noreferrer" href={href}>{en?firstTitle.get(id):title}</a><small>{count} {en?(count===1?'paper':'papers'):'篇'}</small>

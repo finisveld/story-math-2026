@@ -62,7 +62,7 @@ export const closeups={
  reciprocity:[[4200,'Numbers and symmetry~The same list','数论与对称性~同一串数']],
  shtuka:[[2030,'January   /   p. 46~IMO Gold~§ 6.2.1   ·   Passage guide','一月   /   第 46 页~IMO Gold~式 6.2.1 下方   ·   位置示意','folio'],[5180,'From curves to integers?~Shtuka','从曲线到整数？~Shtuka','model'],[9850,'12.29   /   An open question~Proposal   /   Lectures~How do the definitions fit together?','12.29   /   关系待解~候选定义与讲义~和朔尔策的讲义，怎么接得上？']],
  'check-gln':[[4900,'8 checks~6   +   2~Six passed, two inconclusive.','八项检查~6   +   2~六项通过，两项没有判定。','compare']],
- triple:[[3400,'A familiar triple~3   4   5','一组勾股数~3   4   5','compare'],[5500,'Try another~5   12   13','再试一组~5   12   13','compare'],[11450,'Submission form   /   Paraphrase~How much of the proof|had people understood?','投稿表   /   问题大意~人读懂了证明的|哪一部分？']],
+ triple:[[3400,'A familiar triple~3   4   5','一组勾股数~3   4   5','compare'],[5500,'Try another~5   12   13','再试一组~5   12   13','compare'],[11450,'30 Dec   /   James Leng’s submission~How much of the proof|had people understood?','12.30   /   James Leng 的投稿表~人读懂了证明的|哪一部分？']],
  unity:[[3390,'December   /   Reconstructed desk~Two workbooks','十二月   /   桌面示意~两本练习册','books'],[7900,'February’s grader~Paul Nelson has homework.','保罗·纳尔逊~轮到他做题了。','books']],
  letter:[[3700,'January 1967   /   Archival dating~17 pages~Langlands to Weil','1967 年 1 月   /   档案考订~十七页~朗兰兹写给韦伊。','folio'],[6100,'Weil never wrote back.~He did ask for a typed copy.','韦伊没有回信。~他倒是请人把信打了一份。','blank']]
 }

@@ -20,7 +20,7 @@ try{
     window.cancelAnimationFrame=()=>callback=null
     window.step=n=>{ms+=n;callback?.(ms);dispatchEvent(new Event('scroll'))}
   })
-  await p.goto(live?'http://127.0.0.1:4398/math-2026/'+(long?'':'short/'):long?url.replace('-short.html','-reader.html'):url)
+  await p.goto(live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(long?'':'short/'):long?url.replace('-short.html','-reader.html'):url)
   await p.evaluate(()=>document.fonts.ready)
   const result=await p.evaluate(long=>{
     const q=s=>document.querySelector(s)
@@ -94,7 +94,7 @@ try{
   },long)
   console.log(result,errors)
   assert.deepEqual(errors,[])
-  assert.equal(result.count,long?107:53)
+  assert.equal(result.count,long?112:56)
   assert.deepEqual(result.bad,[])
   assert.ok(Math.abs(result.end)<=1)
   assert.equal(result.paused,'false')

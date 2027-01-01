@@ -6,9 +6,11 @@ const path = require('node:path')
 const {pathToFileURL} = require('node:url')
 
 async function check(browser, edition, viewport) {
-  const url = pathToFileURL(path.resolve(__dirname, '../.renders/math-2026-'+edition+'.html'))
+  const live = process.argv.includes('--dev')
+  const route = '/math-2026/'+(edition.endsWith('-en')?'en/':'')+(edition.startsWith('short')?'short/':'')
+  const url = live ? new URL(route,process.env.STORY_PREVIEW||'http://127.0.0.1:4398') : pathToFileURL(path.resolve(__dirname, '../.renders/math-2026-'+edition+'.html'))
   url.search = '?studio&film'
-  const page = await browser.newPage({viewport, offline:true, deviceScaleFactor:1})
+  const page = await browser.newPage({viewport, offline:!live, deviceScaleFactor:1})
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto(url.href)

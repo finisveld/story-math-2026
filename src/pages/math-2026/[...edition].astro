@@ -1,5 +1,6 @@
 ---
 import Press from '../../components/Press.astro'
+import {reading} from '../../lib/reading'
 import Scene from '../../components/Scene.astro'
 import Catalog from '../../components/Catalog.astro'
 import Settings from '../../components/Settings.astro'
@@ -17,7 +18,7 @@ export function getStaticPaths(){
 const en=Astro.params.edition?.startsWith('en')??false
 const long=!Astro.params.edition?.endsWith('short')
 const getEdition=en?englishEdition:edition
-const scenes=getEdition(long)
+const scenes=getEdition(long).map(scene=>reading(scene,en,long))
 const labels=Object.fromEntries(getEdition(true).map(({id,title,display})=>[id,display||title]))
 const hosted=process.env.STORY_WEB==='1'
 const route=(english:boolean,full:boolean)=>(hosted
@@ -61,7 +62,7 @@ const sheet=`@font-face{font-family:StorySong;src:url(data:font/woff2;base64,${d
         <p>The questions draw on the cited material and our own interpretation. The opening messages and the conversations set in 1967 and 2027 are fictional. The video title is translated. Those early submissions were unrelated to the November announcement. The story follows claims and checks as they appeared. Scholarly review can continue after machine verification.</p>
         <p>The figures are schematic. The three red pages represent withdrawals. Their positions are illustrative. The original score combines The Fifth Line with the solo piano piece Workbooks. Sound generated the music and transitions. The closing keystrokes are synthesized locally. Follow each credit for the original discussion.</p>
         <h2>Sources</h2>
-        <p>Selected 2026 dates, problems and links come from the <a href="https://github.com/icyklop/ai-math-catalogue" target="_blank" rel="noopener noreferrer">public catalogue</a> by <a href="https://postcutoff.com/" target="_blank" rel="noopener noreferrer">Post-Cutoff</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. December titles come from <a href="https://hexagonmath.org/list/2612" target="_blank" rel="noopener noreferrer">Hexagon</a>. These collections overlap. Cutoff 30 December 2026 UTC.</p>
+        <p>Selected 2026 dates, problems and links come from the <a href="https://github.com/icyklop/ai-math-catalogue/tree/589685e0232041a86eeb84c009888274ed3abc81" target="_blank" rel="noopener noreferrer">public catalogue</a> by <a href="https://postcutoff.com/" target="_blank" rel="noopener noreferrer">Post-Cutoff</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. December titles come from <a href="https://hexagonmath.org/list/2612" target="_blank" rel="noopener noreferrer">Hexagon</a>. These collections overlap. Hexagon through 30 December. Post-Cutoff snapshot at 13:08 UTC on 31 December. OpenAI’s final merge followed at 22:34 UTC.</p>
       </Fragment>:<Fragment>
       <h1>2026 年的数学</h1>
       <p>合成算术上同调与 Shtuka　／　中文{long?'完整版':'短版'}</p>
@@ -69,12 +70,13 @@ const sheet=`@font-face{font-family:StorySong;src:url(data:font/woff2;base64,${d
       <p>问句按原始材料改写，部分是本片提出的问题。开头两封来信和片尾两段问答由编者拟写。开头的视频保留原题名，旧投稿与十一月的研究无关。新研究按公布与核验时的进度叙述。稿件题名与机器核验记录不能代替对数学结论的评议。图形为演示。十月三张红纸表示三篇撤稿，位置仅作示意。</p>
       <p>原创配乐《第五条线》与钢琴独奏《练习册》　／　Sound　·　纯器乐　／　转场音效由 Sound 生成，片尾按键声为本地合成。讨论摘选为中文转述，点击署名可回到原文。</p>
       <h2>资料出处</h2>
-      <p>年度目录节选自 <a href="https://postcutoff.com/" target="_blank" rel="noopener noreferrer">Post-Cutoff</a> 的<a href="https://github.com/icyklop/ai-math-catalogue" target="_blank" rel="noopener noreferrer">公开资料</a>，依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 保留 2026 年日期、题面及链接。十二月题名见 <a href="https://hexagonmath.org/list/2612" target="_blank" rel="noopener noreferrer">Hexagon 月表</a>。截至 12 月 30 日 UTC，各目录有重合。</p>
+      <p>年度目录节选自 <a href="https://postcutoff.com/" target="_blank" rel="noopener noreferrer">Post-Cutoff</a> 的<a href="https://github.com/icyklop/ai-math-catalogue/tree/589685e0232041a86eeb84c009888274ed3abc81" target="_blank" rel="noopener noreferrer">公开资料</a>，依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 保留 2026 年日期、题面及链接。十二月题名见 <a href="https://hexagonmath.org/list/2612" target="_blank" rel="noopener noreferrer">Hexagon 月表</a>。Hexagon 截至 12 月 30 日。Post-Cutoff 取 31 日 13:08 UTC 的版本。OpenAI 于 22:34 UTC 合入最后一批稿件。各目录有重合。</p>
       </Fragment>}
       <a id="translation" href={language} data-route={language} lang={en?'zh-Hans':'en'}>{en?'中文版':'English edition'}</a>
       <ol>
-        {scenes.filter(s=>s.links.length).map(({id,label,links,extra})=><li id={'ref-'+id} data-extra={extra||undefined}>
+        {scenes.filter(s=>s.links.length).map(({id,label,links,extra,note})=><li id={'ref-'+id} data-extra={extra||undefined}>
           <a href={'#'+id}>{label}</a>
+          {note && <p class="reading-note">{note}</p>}
           {links.map(([host,href])=><Fragment>　<a target="_blank" rel="noopener noreferrer" href={href}>{host} ↗</a></Fragment>)}
         </li>)}
       </ol>

@@ -13,6 +13,7 @@ export function catalogue(dialog){
     if(view.value==='groups')output.textContent=groups?groups+(en?' groups · ':' 组 · ')+total+(en?' papers':' 篇'):(en?'No matches':'没有匹配项')
   })
   let detach=connectResults(dialog),data,rows=[],composing=false,shown=0
+  q('#close').onclick=()=>dialog.close()
   const more=q('#show-more')
   function render(append=false){
     detach()
@@ -74,7 +75,8 @@ export function catalogue(dialog){
       info.textContent=(en?'The first list keeps the three withdrawn manuscripts in place. Each link opens its original line.':'OpenAI 稿件目录，链接定位到所选版本的原行。首日三篇撤回稿保留在原位。')
       const {url,papers}=JSON.parse(q('#paper-index').textContent)[Number(mode)]
       data=papers.map(([id,line,title,flag])=>{
-        const label=id==='032'&&mode==='0'?'K3 曲面与霍奇猜想':id==='079'&&mode!=='2'?'三维局部光滑性':labels.get(id)
+        const label=id==='032'&&mode==='0'?'K3 曲面与霍奇猜想':id==='079'&&Number(mode)<2?'三维局部光滑性':
+          id==='158'&&mode!=='3'?(en?'Five colors':'平面五色不够'):labels.get(id)
         return {id,title,flag,text:fold([id,label,title,flag].join(' ')),url:url+line}
       })
     }

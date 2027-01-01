@@ -119,7 +119,7 @@ test('only unquoted group syntax selects manuscripts, not years or short numbers
   const b = row('032', 'Counting', '2024-03-01')
   const c = row('007', 'Reference 032 for 32 cases', '2023-02-01')
   const data = Object.freeze([a, c, row('024', '12024 and 20240'), b])
-  for (const mode of [0, 1, 2]) {
+  for (const mode of [0, 1, 2, 3, '3']) {
     check(data, '#32', mode, [a, b])
     check(data, '０３２', mode, [a, b])
     check(data, '＃０３２ counting', mode, [a, b])

@@ -34,7 +34,7 @@ async function checkWideYear(page,year,seek,start,viewport){
 
 async function check(browser,short,en){
   const file='math-2026-'+(short?'short':'reader')+(en?'-en':'')+'.html'
-  const url=live?'http://127.0.0.1:4398/math-2026/'+(en?'en/':'')+(short?'short/':''):
+  const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(en?'en/':'')+(short?'short/':''):
     pathToFileURL(path.resolve(__dirname,'../.renders',file)).href
   const page=await browser.newPage({offline:!live,viewport:short?{width:390,height:844}:{width:1366,height:768}})
   const errors=[]
@@ -62,7 +62,10 @@ async function check(browser,short,en){
       })
       assert.notEqual(await play.getAttribute('aria-pressed'),'true',file+' '+suffix)
     }
-  }else{
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.goto(url+'?studio')
+  }
+  {
     const seek=ms=>page.evaluate(t=>window.mathDirectorFrame(t),ms)
     await seek(0)
     const at=await page.evaluate(()=>Object.fromEntries(window.mathTiming().cues.map(c=>[c.id,c.ms])))
@@ -125,7 +128,7 @@ async function check(browser,short,en){
     await checkWideYear(page,year,seek,at.arithmetic,short?{width:3440,height:1440}:{width:2580,height:1260})
   }
   assert.deepEqual(errors,[])
-  console.log(file,live?'Play and reader control':'opening, years and reverse')
+  console.log(file,live?'Play, pause, years and reverse':'opening, years and reverse')
   await page.close()
 }
 ;(async()=>{

@@ -36,7 +36,7 @@ def mixdown(folder, lang, clock, full=False):
     dip(at['unit-reveal']-1550, at['unit-reveal']+210, 22, 650, 1040)
     dip(at['withdrawn']+3650, at['withdrawn']+6950, 23, 530, 1750)
     dip(at['avalanche']-130, at['avalanche']+2350, 19, 1150, 2600)
-    dip(at['everything'], at['check-gln' if full else 'triple']-160, 21, 530, 1180)
+    dip(at['everything'], at['last-j' if full else 'triple']-160, 21, 530, 1180)
     gain = 10**((-1.4-envelope)/20)
     bed = read_clip(ASSETS/'fifth-line.mp3')
     piano = read_clip(ASSETS/'workbooks.mp3')
@@ -127,7 +127,7 @@ def frames(folder, lang, clock, full=False, preview=False):
 
 def chapter_file(folder, clock, lang, full=False):
     ids = ['first-pages','exam','unit-distance','philadelphia','critical','current','papers',
-           'kakeya','inbox-return','riemann','tensor','december','cohomology','shtuka','triple','unity','last-line']
+           'kakeya','inbox-return','riemann','tensor','december','cohomology','seven','tensor-curve','shtuka','triple','unity','last-line']
     zh = {row['id']:row for row in json.loads((ROOT/'src/lib/scenes.json').read_bytes())}
     en = json.loads((ROOT/'src/lib/scenes.en.json').read_bytes())
     at = clock['at']

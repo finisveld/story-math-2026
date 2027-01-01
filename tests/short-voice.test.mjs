@@ -12,7 +12,7 @@ const at = Object.fromEntries(scenes.map(({id},i) => [id,i*30000]))
 test('the voice edit covers all 1,440 opening frames and keeps the reader in order', () => {
   assert.equal(length,48000)
   assert.equal(sourceTime(at,1500),1500)
-  assert.equal(sourceTime(at,length)-at['year-2026'],7900)
+  assert.equal(sourceTime(at,length)-at['year-2026'],5500)
   for (const [i,row] of edit.entries()) {
     const [start,scene,...marks] = row
     assert.ok(Object.hasOwn(at,scene))
@@ -37,7 +37,7 @@ test('the correct answer precedes the wrong explanation in the short recording',
   assert.ok(sourceTime(at,38300)-at.library>5130)
 })
 
-for (const [lang,count] of [['zh',55],['en',49]]) {
+for (const [lang,count] of [['zh',59],['en',53]]) {
   test(lang+' uses nine opening takes and resumes with the January proof', () => {
     const copy=readFileSync(new URL('../narration/'+lang+'-short.txt',import.meta.url),'utf8').trim()
     const paragraphs=copy.split(/\r?\n\r?\n/u)

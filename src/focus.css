@@ -213,3 +213,9 @@ main #everything .words h2{font:500 min(6.3vw,10.8svh)/1.18 var(--song);letter-s
   :root:lang(en) main #everything .words h2{font-size:7.45vw}
 }
 @media print{.name-take{display:none}.naming :is(.display,.prompt,.answer,small,figure){visibility:visible!important;opacity:1!important}.product-study svg{transform:none!important}}
+
+/* Keep the five questions on one baseline, even across line wraps. */
+main section.quick .words{width:min(82vw,52em)}
+main section.quick .words h2{min-height:2.8em;text-wrap:balance;font-size:clamp(30px,4.6vw,88px)}
+footer li .reading-note{line-height:1.65;margin-block:.4em;color:var(--ink)}
+.screening #seven .verdict{opacity:var(--answer-ink,0)}

@@ -22,7 +22,7 @@ for (const cut of [all, scenes]) {
         assert.ok(group.at(-1).at + settle <= s.duration - 1500, s.id)
       }
       if (s.id === 'words') {
-        assert.equal(s.duration, 17000)
+        assert.equal(s.duration, 15440)
         assert.match(parts.body.at(-2).value, /60%/)
         assert.match(parts.body.at(-1).value, /55%/)
         assert.ok(parts.body.at(-1).at + settle <= 13710, 'both comparisons precede the end of the take')

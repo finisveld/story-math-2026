@@ -33,6 +33,8 @@ const originalPairs=new Map(Object.entries({
 }))
 export function passage(from,to){
   if(from==='answer-line')return 'six'
+  if(from==='shelves')return 'margin'
+  if(/^last-[d-h]$/.test(from))return 'intertitle'
   if(to==='gold')return 'medal'
   if(from==='gold')return 'archive'
   if(to==='mail'||to==='riemann')return 'phrase'

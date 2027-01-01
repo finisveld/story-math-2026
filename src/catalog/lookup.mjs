@@ -72,7 +72,7 @@ function idTest(key, allowVersion = false) {
 }
 
 export function lookup(data, query, mode) {
-  const manuscript = [0, 1, 2, '0', '1', '2'].includes(mode)
+  const manuscript = [0, 1, 2, 3, '0', '1', '2', '3'].includes(mode)
   const external = mode === 'month' ? monthId : mode === 'annual' ? annualId : null
   const tokens = [...fold(query).matchAll(/"([^"]*)"?|([^\s"]+)/gu)]
   const tests = []

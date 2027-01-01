@@ -158,6 +158,11 @@ export function folio(v,{id,local:t}){
       })
     }
     v.text('?',2075,-911,188,red)
-    v.text(v.word('question'),2075,-475,59,cobalt,1553)
+    v.text(v.word('question'),2075,-502,52,cobalt,1553)
+    v.fade(ease(t,11.94,12.71),()=>{
+      for(let j=0;j<14;j++)v.line(1330+j*90,-433,1380+j*90,-433,red,4)
+      v.text('?',2620,-432,53,red)
+      v.text(v.word('localQuestion'),2075,-378,48,navy,1506)
+    })
   }
 }

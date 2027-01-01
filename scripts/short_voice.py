@@ -33,7 +33,8 @@ BODY = {
     'riemann': ([120, 6830, 13720], [120, 6530, 13700]),
     'why': 860, 'december': 640, 'sphere-four': 720, 'abc': 620, 'beal': 530,
     'rank': ([400, 8350], [400]), 'avalanche': 1640, 'cohomology': 15950,
-    'coefficient': 540, 'reciprocity': 630, 'shtuka': ([550, 7950], [500]),
+    'coefficient': 540, 'seven': 160, 'stability': 240, 'tensor-curve': ([300, 7540], [300, 6650]),
+    'reciprocity': 630, 'shtuka': ([550, 7950], [500]),
     'triple': [2130, 11690], 'unity': [360, 6690],
 }
 # Preserve spelling in the recording book and subtitles.
@@ -43,6 +44,34 @@ READINGS = {
     '21-kinetic': ('Wang and Zahl', 'Wong and Zahl'),
     '32-riemann': ('Alpöge', 'Alp-uh-gay'),
 }
+
+
+# A recording is independent of its location in the edit. Keep the original
+# take numbers on disk and give the December pickups descriptive names.
+def recording_names(cues, lang, full=False):
+    index = 0
+    pickups = {}
+    for scene, _ in cues:
+        if scene in ('seven', 'stability', 'censorship', 'escape', 'tensor-curve'):
+            pickups[scene] = pickups.get(scene, 0) + 1
+            number = pickups[scene]
+            stem = f'dec31-{scene}-{number}'
+            if scene == 'tensor-curve':
+                # Both cuts refer to a volume of the research series, distinct
+                # from the exercise books on Nelson's desk.
+                if number == (3 if full else 2):
+                    stem += '-volume'
+                elif lang == 'en' and number == (2 if full else 1):
+                    stem += '-line'
+            yield stem
+            continue
+        index += 1
+        if not full:
+            yield f'{index:02}-{scene}'
+            continue
+        # The original library check followed the two takes on shtukas.
+        offset = {'check-gln': 2, 'shtuka': -1}.get(scene, 0)
+        yield f'{index + offset:03}'
 
 
 def schedule():
@@ -70,11 +99,12 @@ def prepare(lang):
     if len(cues) != len(paragraphs):
         raise ValueError('Review short-script paragraph breaks')
     result = []
+    recordings = recording_names(cues, lang)
     for n, ((scene, start), words) in enumerate(zip(cues, paragraphs), 1):
         key = f'{n:02}-{scene}'
         reading = lang == 'en' and key in READINGS
         spoken = words.replace(*READINGS[key]) if reading else words
-        stem = key + ('-reading' if reading else '')
+        stem = next(recordings) + ('-reading' if reading else '')
         if reading and key == '32-riemann':
             stem += '-name'
         if scene == 'unity':

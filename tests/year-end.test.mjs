@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {edition} from '../src/edition.mjs'
+import {shotLength} from '../src/director/projection.mjs'
+import {colour, side} from '../src/film/returns.mjs'
+import books from '../src/catalog/manuscripts.json' with {type:'json'}
+import opening from '../scripts/short-opening.cjs'
+
+test('the seven-colour tiling separates unit pairs, including points on edges',()=>{
+  assert.ok(2*side<1)
+  // Two cells with a unit pair have centres at most 1 + 2s apart.
+  // A step in either axial coordinate projects onto a normal by 3s/2.
+  const limit=Math.ceil((1+2*side)/(1.5*side))
+  const colours=new Set()
+  for(let q=-limit;q<=limit;q++)for(let r=-limit;r<=limit;r++){
+    colours.add(colour(q,r))
+    if((q||r)&&colour(q,r)===0){
+      const separation=side*Math.sqrt(3*(q*q+q*r+r*r))
+      assert.ok(separation-2*side>1)
+    }
+  }
+  assert.equal(colours.size,7)
+})
+
+test('changes in the manuscript list preserve both dated claims about colour',()=>{
+  const totals=book=>book.papers.reduce((m,[id])=>m.set(id,(m.get(id)??0)+1),new Map())
+  const before=totals(books[2]),after=totals(books[3])
+  const delta=[...after].map(([id,n])=>[id,n-(before.get(id)??0)]).filter(([,n])=>n)
+  assert.deepEqual(Object.fromEntries(delta),{'158':2,'388':5,'389':39,'390':6,'391':5})
+  assert.equal(before.get('158'),1)
+  assert.equal(after.get('158'),3)
+  assert.ok(books[2].papers.some(([id,,title])=>id==='158'&&title.includes('five-colorable')))
+  assert.ok(books[3].papers.some(([id,,title])=>id==='158'&&title.includes('is seven')))
+})
+
+for(const long of [true,false])test((long?'full':'short')+' keeps the questions, sources and spoken body on one clock',()=>{
+  const starts=new Map(),lengths=new Map()
+  let elapsed=0
+  for(const scene of edition(long)){
+    const {id,duration}=scene
+    starts.set(id,elapsed)
+    const {hold,travel}=shotLength(id,duration)
+    lengths.set(id,hold+travel)
+    elapsed+=hold+travel
+    if(id==='unit-distance'||id==='papers'){
+      const close=shotLength(id+'-detail')
+      assert.equal(travel,4200)
+      elapsed+=close.hold+close.travel
+    }
+  }
+  const span=(a,b)=>starts.get(b)-starts.get(a)
+  assert.equal(elapsed,long?1547520:758720)
+  assert.equal(starts.get('arithmetic'),4700)
+  assert.equal(elapsed-starts.get('last-line'),25000)
+  assert.equal(span('seven','reciprocity'),long?60000:30000)
+  assert.equal(span('everything',long?'last-j':'triple'),3020)
+  if(long){
+    assert.equal(span('last-d','seven'),20000)
+    assert.equal(span('reciprocity','check-gln'),lengths.get('reciprocity'))
+    assert.equal(span('check-gln','shtuka'),lengths.get('check-gln'))
+  }else{
+    assert.equal(elapsed-starts.get('first-pages')+opening.length,648520)
+    for(const [,id,...marks] of opening.edit){
+      assert.ok(marks.every(([,local])=>local<=lengths.get(id)),id)
+    }
+  }
+})

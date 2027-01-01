@@ -72,7 +72,7 @@ export function december(v,{id,local:t,short,left,next}){
   v.view(...cam)
   const stack=notes.map((_,j)=>j).filter(j=>j<=i&&(!short||[0,1,3,7,9].includes(j)))
   for(const j of stack){
-    folio(v,j,j===i?t:18,j===i||t<.48&&j===stack.at(-2))
+    folio(v,j,j===i?(i===3&&short?t*1.35:t):18,j===i||t<.48&&j===stack.at(-2))
   }
   if(next!=='avalanche'||left>=3.15)return
   for(let j=0;j<16;j++){

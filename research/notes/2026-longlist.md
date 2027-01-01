@@ -1,8 +1,8 @@
 # 2026 年的数学 · 年度选材讨论稿
 
-合成算术上同调与 Shtuka　／　Finisveld Story　／　核读至 2026 年 12 月 30 日
+合成算术上同调与 Shtuka　／　Finisveld Story　／　核读至 2026 年 12 月 31 日
 
-[提问分镜与出处](2026-questions.md) · [年末补页](2026-last-week.md) · [一月到四月](#spring) · [五月到七月](#summer) · [八月到十月](#autumn) · [十一月](#nov) · [十二月](#dec) · [2027](#next) · [另查 382 组索引](2026-openai-index.md)
+[提问分镜与出处](2026-questions.md) · [年末补页](2026-last-week.md) · [一月到四月](#spring) · [五月到七月](#summer) · [八月到十月](#autumn) · [十一月](#nov) · [十二月](#dec) · [2027](#next) · [另查 386 组索引](2026-openai-index.md)
 
 先讨论选什么、怎样连起来。开场十条，2026 年内八十一条，十月另选六条细看路线，片尾留四个回访点。暂不定片长。每行是一条能进镜头的材料，一行可能是一个发现、一次重写、一场评审或几项相关工作。一个结果在两处出现，表示故事有了后续。日期取论文首发、公告或明确注明的报道时间。原件链接供内部核读，成片集中署名。
 
@@ -117,7 +117,7 @@
 
 ### 十月的长镜头可以停在哪些地方
 
-[按原件整理的 382 组中文检索词](2026-openai-index.md)是年末版本，含首批之后的增补。开画面时按首发快照，往后才让增补进入。每个小标题都是进原稿的入口，暂时只选焦点，避免让观众在运动中读完一面字。
+[按原件整理的 386 组中文检索词](2026-openai-index.md)是年末版本，含首批之后的增补。开画面时按首发快照，往后才让增补进入。每个小标题都是进原稿的入口，暂时只选焦点，避免让观众在运动中读完一面字。
 
 | 镜头追的物件 | 目录里可点名的组别 | 为什么停一下 |
 | --- | --- | --- |
@@ -301,3 +301,14 @@
 [mit]: https://math.mit.edu/~roed/conferences/Dioph27/
 [bonn]: https://www.mpim-bonn.mpg.de/node/23369/program/all/index.html
 [endyear]: https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/
+
+[year-end]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026
+[merge-12]: https://github.com/openai/math/pull/12
+[guide]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md
+[degree]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex#L464-L469
+[comparison]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex#L254-L260
+[family-158]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/158.md
+[family-388]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/388.md
+[family-389]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md
+[family-390]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/390.md
+[family-391]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/391.md

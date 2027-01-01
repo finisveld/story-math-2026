@@ -16,12 +16,14 @@ const captions:Record<string,string>={
   rank:'Three points on the curve where y = 1',cohomology:'Three intersections on the curve where y = 1'
 }
 const diagram=illustration(id).replace(/<figcaption>(.*?)<\/figcaption>/,(_m:string,text:string)=>'<figcaption>'+(en?captions[id]:text)+'</figcaption>')
+const quick=/^last-[d-h]$/.test(id)
 const year=id.startsWith('year-')
 const closing=id==='last-line'||id==='year-2027'
 const products=id==='tensor'||id==='powers'
 const direct=year||id.endsWith('-line')||['mail','inbox-return','everything'].includes(id)
 const blue=id==='everything'||(!!display&&!year&&!products&&id!=='why')
 const prompt=id==='unit-distance'?title.replace('，','，\n'):title
+const verdict=id==='seven'?body.search(en?/The (?:authors now|new claim)/:/这次的新稿称|新稿称/):-1
 const lines=body?body.split('／'):[]
 const impact=id==='current'||id==='riemann'
 const sweep=['unit-reveal','unforced','papers','kakeya'].includes(id)
@@ -30,7 +32,7 @@ const beat=id==='inbox-return'?'reprise':impact?'wave':sweep?'strike':burst?'bat
 ---
 <section id={id} tabindex="-1" aria-labelledby={'title-'+id} data-long={extra||undefined} data-hold={duration} data-beat={beat}
   data-detail={id==='unit-distance'||id==='papers'?true:undefined}
-  class:list={[{closing,illustrated:!!diagram,year,blue,mail:['mail','inbox-return'].includes(id),board:id==='unit-distance',wall:id==='papers',gold:['gold','perfect'].includes(id)}]}>
+  class:list={[{quick,closing,illustrated:!!diagram,year,blue,mail:['mail','inbox-return'].includes(id),board:id==='unit-distance',wall:id==='papers',gold:['gold','perfect'].includes(id)}]}>
   <article>
     <div class="words">
       {closing ? <>
@@ -55,6 +57,7 @@ const beat=id==='inbox-return'?'reprise':impact?'wave':sweep?'strike':burst?'bat
       </div>}
       {id==='papers' && <div class="number" aria-hidden="true">722</div>}
       {lines.map(line=><p class={lines.length>1?'entry':'answer'}>{
+        verdict>=0?<>{line.slice(0,verdict)}<span class="verdict">{line.slice(verdict)}</span></>:
         id==='gold'?<>{line.split('35 / 42')[0]}<span class="result">35 / 42</span>{line.split('35 / 42')[1]}</>:
         burst && /^\d{3}　/.test(line)?<><span class="group-id">{line.slice(0,3)}</span>{line.slice(3)}</>:line
       }</p>)}

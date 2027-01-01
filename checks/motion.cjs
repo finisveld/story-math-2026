@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
-const root='http://127.0.0.1:4398/math-2026/'
+const root=(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'
 const chrome=process.env.BROWSER_PATH||process.env.CHROME_PATH
 async function inspect(browser,width,height,short){
   const page=await browser.newPage({viewport:{width,height}})
@@ -78,7 +78,7 @@ async function inspect(browser,width,height,short){
   console.log(width,height,report)
   assert.deepEqual(report.problems,[])
   assert.ok(report.drift<1)
-  assert.equal(report.samples,(short?52:106)*5)
+  assert.equal(report.samples,(short?55:111)*5)
   assert.ok(report.kinds.includes('six')&&report.kinds.includes('medal'))
   await page.mouse.move(100,100)
   await page.mouse.wheel(0,110)

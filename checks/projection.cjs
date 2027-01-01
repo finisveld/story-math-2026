@@ -4,13 +4,16 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {pathToFileURL}=require('node:url')
 process.chdir(path.resolve(__dirname,'..'))
 const chrome=process.env.BROWSER_PATH
+const live=process.argv.includes('--dev')
 const joins=['arithmetic','silver','spheres','gold','party','unit-distance','perfect','papers','why','rank','cohomology']
 async function check(browser,cut,en){
   const file='.renders/math-2026-'+(cut==='full'?'reader':'short')+(en?'-en':'')+'.html'
-  const page=await browser.newPage({offline:true,viewport:{width:1920,height:1080}})
+  const page=await browser.newPage({offline:!live,viewport:{width:1920,height:1080}})
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
-  await page.goto(pathToFileURL(path.resolve(file)).href+'?studio&film')
+  const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'+(en?'en/':'')+(cut==='short'?'short/':''):pathToFileURL(path.resolve(file)).href
+  await page.goto(url+'?studio&film')
+  await page.waitForFunction(()=>typeof window.mathDirectorFrame==='function')
   const seek=ms=>page.evaluate(t=>window.mathDirectorFrame(t),ms)
   await seek(0)
   const timing=await page.evaluate(()=>window.mathTiming())
@@ -73,6 +76,8 @@ async function check(browser,cut,en){
     })
     assert.deepEqual(visible,[expected],file+' reaction at '+offset)
   }
+  assert.equal(at.reciprocity-at.seven,cut==='full'?60000:30000)
+  assert.equal(timing.duration,cut==='full'?1547520:758720)
   const schedule='.checks/projection-'+cut+'.json'
   if(en)assert.deepEqual(timing,JSON.parse(fs.readFileSync(schedule)))
   else{
@@ -133,11 +138,12 @@ async function check(browser,cut,en){
       assert.ok(state.error<1,id+' detached handle at '+offset+' by '+state.error+' px')
     }
     if(at['title-roll']){
-      assert.ok(at.reciprocity-at['last-d']>5*8000,'Every silent insert has a readable hold')
-      await seek(at['title-roll']+14500)
+      assert.equal(at.seven-at['last-d'],20000)
+      assert.equal(await page.locator('.quick p').count(),0)
+      await seek(at['title-roll']+9500)
       assert.equal(await page.locator('#titles .focus-paper').count(),3)
     }
-    for(const [id,offset] of [['answer-line',3350],['gold',2170],['unit-distance-detail',1400],
+    for(const [id,offset] of [['seven',7800],['tensor-curve',8500],['answer-line',3350],['gold',2170],['unit-distance-detail',1400],
       ['powers',1820],['cohomology',1500],['cohomology',3000],['cohomology',6380],['everything',1250],['year-2027',5400]]){
       await seek(at[id]+offset)
       const frame=await page.screenshot()
@@ -148,7 +154,7 @@ async function check(browser,cut,en){
     fs.writeFileSync(schedule,JSON.stringify(timing,null,2))
   }
   assert.deepEqual(errors,[])
-  console.log(file,timing.cues.length,timing.duration)
+  console.log(url,timing.cues.length,timing.duration)
   await page.close()
 }
 ;(async()=>{

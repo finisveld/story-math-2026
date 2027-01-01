@@ -2,7 +2,7 @@
 import re
 
 from full_cues import schedule
-from short_voice import ROOT
+from short_voice import ROOT, recording_names
 
 # Pronunciation variants affect the recording input alone. Retain the author's
 # spelling in the listening script, captions and film metadata.
@@ -39,8 +39,9 @@ def prepare(lang='zh'):
     if len(cues) != len(paragraphs):
         raise ValueError('Review full-script paragraph breaks against full_cues.py')
     takes = []
+    recordings = recording_names(cues, lang, full=True)
     for n, ((scene, start), words) in enumerate(zip(cues, paragraphs), 1):
-        stem = f'{n:03}'
+        stem = next(recordings)
         if scene == 'unity':
             stem += '-grader' if n < len(cues) else '-workbooks'
         spoken = reading(lang, words)

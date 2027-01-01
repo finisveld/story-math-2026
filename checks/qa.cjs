@@ -5,7 +5,7 @@ const path=require('path'),assert=require('assert/strict')
 process.chdir(path.resolve(__dirname,'..'))
 require('node:fs').mkdirSync('.checks',{recursive:true})
 const live=process.argv.includes('--dev')
-const url=live?'http://127.0.0.1:4398/math-2026/short/':pathToFileURL(path.resolve('.renders/math-2026-short.html')).href
+const url=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/short/':pathToFileURL(path.resolve('.renders/math-2026-short.html')).href
 async function main(){
 const browser=await chromium.launch({headless:true,executablePath:chrome||undefined,channel:chrome?undefined:'chrome',args:['--disable-background-networking','--no-first-run']})
 try{
@@ -74,7 +74,7 @@ await go('papers')
 await p.locator('#gear').click()
 await p.locator('#book').click()
 await p.locator('#browse').click()
-assert.equal(await p.locator('dialog li:visible').count(),382)
+assert.equal(await p.locator('dialog li:visible').count(),386)
 for(const key of ['ArrowDown','End','Home','ArrowUp']){
   await p.keyboard.press(key)
   const focus=await p.evaluate(()=>{
@@ -85,7 +85,7 @@ for(const key of ['ArrowDown','End','Home','ArrowUp']){
   })
   if(key==='ArrowUp')assert.ok(focus.input)
   else{
-    assert.equal(focus.index,key==='End'?381:0)
+    assert.equal(focus.index,key==='End'?385:0)
     assert.ok(focus.visible,JSON.stringify({key,width,focus}))
   }
 }
@@ -107,7 +107,7 @@ assert.equal(await p.locator('#play').getAttribute('aria-pressed'),'false')
 await go('unit-distance',.41)
 const pos=()=>p.locator('#unit-distance').evaluate(s=>s.getBoundingClientRect().top)
 const origin=await pos()
-for(const count of [107,53]){
+for(const count of [112,56]){
   await p.locator('#gear').click()
   await p.locator('#editions').click()
   await p.locator('#cut').click()
@@ -115,7 +115,7 @@ for(const count of [107,53]){
     Math.abs(document.querySelector('#unit-distance').getBoundingClientRect().top-origin)<1.1,[count,origin])
   assert.equal(await p.locator('section:visible').count(),count)
   assert.ok(Math.abs((await pos())-origin)<1.1)
-  if(count===107)await checkLayout()
+  if(count===112)await checkLayout()
 }
 console.log('controls, chapter position and catalog OK')
 await p.close()

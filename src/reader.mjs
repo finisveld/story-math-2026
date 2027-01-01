@@ -39,7 +39,7 @@ const cohomology=one('#cohomology')
 const beforeNames=cohomology.previousElementSibling.id
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const board = one('#plane')
-const recording=location.protocol==='file:'&&new URLSearchParams(location.search).has('studio')
+const recording=(location.protocol==='file:'||location.hostname==='127.0.0.1'||location.hostname==='localhost')&&new URLSearchParams(location.search).has('studio')
 if(recording)document.documentElement.classList.add('recording')
 if(!en)setCopy(page)
 const exchange=dialogue(document)
@@ -117,7 +117,7 @@ function projectCue(cursor){
   piano?.frame(cursor)
   sound?.(directedEnding)
   const close=cursor.id==='unit-distance-detail'
-  const at=close&&cursor.phase==='hold'?Math.min(1,cursor.fraction*13800/5100):0
+  const at=close&&cursor.phase==='hold'?Math.min(1,cursor.fraction*Number(unit.dataset.detailHold)/5100):0
   // Keep all four sides one unit long while the two upper vertices rotate.
   // Pause just short of the solution until the audience has seen the question.
   if(!free&&(close||cursor.id==='unit-distance')){
@@ -165,9 +165,9 @@ function measure(keep=null){
   document.documentElement.classList.toggle('screening',!reduce.matches)
   for(const s of page){
     if(isClosing(s.id)||s.id==='answer-line')continue
-    s.dataset.readHold??=s.dataset.hold
-    const dwell=shotLength(s.id,Number(s.dataset.readHold),0).hold
-    const length=s.hasAttribute('data-detail')?215:Math.min(185,Math.max(55,Math.round(dwell/150)))
+    const dwell=Number(s.dataset.hold)
+    const motion=s.matches('.engraved,.illustrated,[data-beat],[data-focus-end],.year,#title-roll,#unity,#tensor,#powers')
+    const length=s.hasAttribute('data-detail')?215:motion?Math.min(135,Math.max(36,Math.round(dwell/170))):0
     s.style.minHeight=reduce.matches?'':(100+length)+'svh'
   }
   lens.measure(reduce.matches)
@@ -187,16 +187,14 @@ function measure(keep=null){
     const end=top+Math.max(0,s.offsetHeight-s.firstElementChild.offsetHeight)
     const active=s.hasAttribute('data-detail')
     const kind=passage(s.id,visible[i+1]?.id)
-    const normal=reduce.matches||kind==='margin'?1900:kind==='intertitle'?900:kind==='six'?3200:kind==='medal'?3900:3100
-    s.dataset.readHold??=s.dataset.hold
-    const {hold,travel}=shotLength(s.id,Number(s.dataset.readHold),normal)
+    const {hold,travel}=shotLength(s.id,Number(s.dataset.hold))
     s.dataset.hold=hold
     s.dataset.travel=travel
     const rest=reduce.matches||kind==='six'?top:s.id==='last-line'?visible[i+1].offsetTop:end
     const span=rest-top
-    rows.push({id:s.id,top,rest:active?top+.39*span:rest,hold,travel:active?4200:travel})
+    rows.push({id:s.id,top,rest:active?top+.39*span:rest,hold,travel})
     if(active){
-      const detail=shotLength(s.id+'-detail',3400,normal)
+      const detail=shotLength(s.id+'-detail')
       s.dataset.detailHold=detail.hold
       s.dataset.travel=detail.travel
       rows.push({id:s.id+'-detail',top:reduce.matches?end:top+.57*span,rest:reduce.matches?end:rest,...detail})

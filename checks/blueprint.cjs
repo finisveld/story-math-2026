@@ -1,5 +1,7 @@
 const {chromium}=require('playwright-core')
 const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=require('node:assert/strict')
+const live=process.argv.includes('--dev')
+const reader=live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/':pathToFileURL(path.resolve('.renders/math-2026-reader.html')).href
 const chrome=process.env.BROWSER_PATH||process.env.CHROME_PATH
 process.chdir(path.resolve(__dirname,'..'))
 require('node:fs').mkdirSync('.checks',{recursive:true})
@@ -7,13 +9,13 @@ require('node:fs').mkdirSync('.checks',{recursive:true})
  const browser=await chromium.launch({channel:chrome?undefined:'chrome',executablePath:chrome,headless:true})
  try{
  for(const [width,height,touch] of [[1366,768,false],[390,844,true]]){
-  const p=await browser.newPage({viewport:{width,height},offline:true,hasTouch:touch})
+  const p=await browser.newPage({viewport:{width,height},offline:!live,hasTouch:touch})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(7000)
   const hit=s=>touch?p.tap(s):p.click(s)
   const state=()=>p.evaluate(()=>[score.paused,score.currentTime,score.duration,document.querySelector('#music').getAttribute('aria-checked')])
-  await p.goto(pathToFileURL(path.resolve('.renders/math-2026-reader.html')).href+'#unit-distance')
+  await p.goto(reader+'#unit-distance')
   await p.waitForSelector('#gear')
   assert.equal(await p.locator('aside button:visible').count(),1)
   assert.equal(await p.locator('#titles li').count(),722)
@@ -31,7 +33,7 @@ require('node:fs').mkdirSync('.checks',{recursive:true})
   await p.waitForSelector('html[data-length=short] #gear')
   console.log(width,'Short',await state())
   assert.equal(await p.locator('#titles').count(),0)
-  assert.match(await p.locator('#names').textContent(),/004.*074.*003/)
+  assert.match(await p.locator('#names').textContent(),/003.*7\/8.*1\/2/)
   await hit('#gear')
   const muted=await state()
   assert.equal(muted[3],'false')
@@ -48,7 +50,7 @@ require('node:fs').mkdirSync('.checks',{recursive:true})
   await hit('#book')
   await hit('#browse')
   const view=p.locator('#index-view'),stats=p.locator('dialog output'),input=p.locator('dialog input')
-  for(const [key,expected] of Object.entries({'0':'372 组 · 722 篇','1':'372 组 · 719 篇','2':'382 组 · 764 篇',annual:'567 条题录',month:'12305 条题录',groups:'382 组 · 764 篇'})){
+  for(const [key,expected] of Object.entries({'0':'372 组 · 722 篇','1':'372 组 · 719 篇','2':'382 组 · 764 篇','3':'386 组 · 821 篇',annual:'574 条题录',month:'12305 条题录',groups:'386 组 · 821 篇'})){
    await view.selectOption(key)
    assert.equal(await stats.textContent(),expected)
    if(key==='0'){
@@ -73,11 +75,14 @@ require('node:fs').mkdirSync('.checks',{recursive:true})
    }
   }
   await hit('#close')
+  await p.locator('dialog').waitFor({state:'hidden'})
   if(touch){
-   await p.goto(pathToFileURL(path.resolve('.renders/math-2026-reader.html')).href+'#title-roll')
+   await p.goto(reader+'#title-roll')
    const table=p.locator('#titles')
    await table.waitFor()
    await p.evaluate(()=>document.fonts.ready)
+   // A touch hands the roll to the reader before the list moves.
+   await table.tap()
    await table.evaluate(ol=>ol.scrollTop=ol.scrollHeight*.6)
    await p.waitForTimeout(180)
    const first=await table.evaluate(ol=>Array.from(ol.children).findIndex(li=>{
@@ -96,25 +101,30 @@ require('node:fs').mkdirSync('.checks',{recursive:true})
    }
    console.log(width,'rotation preserved title',first+1)
    await p.emulateMedia({reducedMotion:'reduce'})
-   await p.goto(pathToFileURL(path.resolve('.renders/math-2026-reader.html')).href+'#papers')
+   await p.goto(reader+'#papers')
    await p.waitForFunction(()=>document.querySelector('#papers figcaption')?.textContent.includes('3 篇撤回'))
    assert.equal(await p.locator('.letter-wait').count(),0)
   }
   if(!touch){
    // DOM offsets are rounded while the camera measures the fractional top.
-   await p.goto(pathToFileURL(path.resolve('.renders/math-2026-reader.html')).href+'?manual')
+   await p.goto(reader+'?manual')
    await p.waitForSelector('main.tracking')
    await p.evaluate(()=>document.fonts.ready)
    await p.evaluate(()=>scrollTo(0,document.getElementById('unit-distance').offsetTop))
-   await p.waitForFunction(()=>document.querySelector('#unit-distance .typing')&&document.querySelector('#unit-distance .letter-wait'))
-   await p.screenshot({path:'.checks/blue-typing.png'})
+   // The complete question must be on the page before the first vertex moves.
+   await p.waitForFunction(()=>Math.abs(document.querySelector('#unit-distance').getBoundingClientRect().top)<1)
+   const board=p.locator('#unit-distance')
+   assert.equal(await board.locator('.letter-wait').count(),0)
+   assert.equal(await board.locator('#plane line').count(),4)
+   assert.match(await board.locator('.prompt').innerText(),/能连多少条线/)
+   await p.screenshot({path:'.checks/blue-ruler.png'})
    await p.keyboard.press('PageDown')
    await p.waitForFunction(()=>!document.querySelector('#unit-distance .letter-wait'))
    await p.emulateMedia({reducedMotion:'reduce'})
    await p.waitForFunction(()=>!document.querySelector('.letter-wait'))
   }
   assert.deepEqual(errors,[])
-  console.log(width,'music transfer, six indices and offline search OK')
+  console.log(width,'music transfer, seven indices and search OK')
   await p.close()
  }
  }finally{await browser.close()}

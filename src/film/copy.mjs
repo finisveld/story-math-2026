@@ -1,5 +1,14 @@
 // Screen copy, paired by shot. The reading manuscripts remain independent.
 export const copy={
+  added:['+57 manuscripts','新增 57 篇稿件'],unitPair:['One unit apart. Same colour?','相距 1，能同色吗？'],
+  sevenFit:['Seven colours suffice','七色，已经够了。'],
+  schematic:['Schematic','示意图'],light:['A light ray','一束光'],
+  initialStates:['Starting states','初始状态'],phaseVolume:['Positive phase volume','相空间体积大于零'],
+  curveGuide:['The arithmetic tensor curve  /  Guide','算术张量曲线   /   导读'],
+  degree:['Degrees','次数公式'],lineZeros:['Zeros','零点'],reciprocity:['Reciprocity','互反'],
+  firstVolume:['Synthetic Arithmetic Cohomology I','《合成算术上同调》第一卷'],
+  theorem:['Theorem 27.1','定理 27.1'],
+  localQuestion:['Tensor curve to analytic stack · local comparison open','算术张量曲线与解析叠   ·   局部比较仍待解决'],
   decA:['Invariant subspaces','不变子空间问题'],decAa:['A bounded operator on a complex Hilbert space','复 Hilbert 空间上的有界算子'],decAb:['Must a nonzero proper closed subspace stay put?','总有个非零的真闭不变子空间吗？'],
   decB:['Smooth Poincaré in dimension four','四维光滑庞加莱猜想'],decBa:['Same sphere. Same smooth structure?','拓扑相同，光滑结构也相同吗？'],decBb:['Two teams report counterexamples.','相隔三天，两支团队各自公布了反例稿。'],
   decC:['Resolution of singularities','奇点消解'],decCa:['Can a cusp be resolved?','能把一个尖点理顺吗？'],decCb:['Anonymous submission   /   Perfect fields of positive characteristic','匿名提交 · 正特征完美域'],

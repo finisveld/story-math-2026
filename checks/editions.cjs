@@ -11,17 +11,22 @@ async function check(browser,root,short,js){
   page.setDefaultTimeout(4500)
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
-  page.on('request',r=>{if(!r.isNavigationRequest())errors.push(r.url().slice(0,120))})
+  page.on('request',r=>{
+    if(r.isNavigationRequest())return
+    const url=new URL(r.url())
+    if(url.origin===new URL(root).origin&&url.pathname.startsWith('/_astro/')&&r.resourceType()==='script')return
+    errors.push(r.url().slice(0,120))
+  })
   await page.addInitScript(()=>{
     for(const key of ['localStorage','sessionStorage'])Object.defineProperty(window,key,{get(){throw new Error('blocked')}})
   })
   async function verify(url,count){
     await page.waitForURL(href=>href.origin===new URL(url).origin&&href.pathname.replace(/\/index\.html$/,'/')===new URL(url).pathname.replace(/\/index\.html$/,'/'))
     assert.equal(await page.locator('main section').count(),count)
-    assert.equal(await page.locator('section[data-long]').count(),count-53)
-    assert.equal(await page.locator('dialog li').count(),382)
+    assert.equal(await page.locator('section[data-long]').count(),count-56)
+    assert.equal(await page.locator('dialog li').count(),386)
     const {edition}=await import('../src/edition.mjs')
-    const rows=edition(count===107)
+    const rows=edition(count===112)
     const links=await page.locator('footer li').evaluateAll(items=>items.map(li=>[li.firstElementChild.hash.slice(1),li.querySelectorAll('a[target="_blank"]').length]))
     assert.deepEqual(links,rows.filter(r=>r.links.length).map(r=>[r.id,r.links.length]))
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>a.hash && a.pathname===location.pathname && !document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[])
@@ -43,7 +48,7 @@ async function check(browser,root,short,js){
   }
   try{
     await page.goto(root)
-    await verify(root,107)
+    await verify(root,112)
     if(js)await jump('#collatz')
     else{
       assert.equal(await page.locator('#unit-distance figure line').count(),5)
@@ -51,7 +56,7 @@ async function check(browser,root,short,js){
       assert.equal(await page.locator('aside').isVisible(),false)
     }
     await change()
-    await verify(short,53)
+    await verify(short,56)
     if(js){
       await expect('#closed',0)
       assert.equal(await page.locator('#music').getAttribute('aria-checked'),'false')
@@ -59,7 +64,7 @@ async function check(browser,root,short,js){
       await jump('#unit-distance')
     }
     await change()
-    await verify(root,107)
+    await verify(root,112)
     if(js){
       await expect('#unit-distance',.375)
       assert.equal(await page.locator('#music').getAttribute('aria-checked'),'false')
@@ -76,16 +81,17 @@ async function check(browser,root,short,js){
 }
 async function main(){
   const {preview}=await import('astro')
-  const server=await preview({logLevel:'silent',server:{host:'127.0.0.1',port:4398}})
+  const live=process.argv.includes('--dev')
+  const server=live?null:await preview({logLevel:'silent',server:{host:'127.0.0.1',port:4398}})
   let browser
   try{
     browser=await chromium.launch({headless:true,executablePath:chrome,channel:chrome?undefined:'chrome',args:['--disable-background-networking']})
-    const base='http://127.0.0.1:'+server.port+'/math-2026/'
+    const base=(live?(process.env.STORY_PREVIEW||'http://127.0.0.1:4398'):'http://127.0.0.1:'+server.port)+'/math-2026/'
     for(const js of [false,true]){
-      await check(browser,local('.renders/math-2026-reader.html'),local('.renders/math-2026-short.html'),js)
-      await check(browser,local('dist/math-2026/index.html'),local('dist/math-2026/short/index.html'),js)
+      if(!live)await check(browser,local('.renders/math-2026-reader.html'),local('.renders/math-2026-short.html'),js)
+      if(!live)await check(browser,local('dist/math-2026/index.html'),local('dist/math-2026/short/index.html'),js)
       await check(browser,base,base+'short/',js)
     }
-  }finally{await browser?.close();await server.stop()}
+  }finally{await browser?.close();await server?.stop()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

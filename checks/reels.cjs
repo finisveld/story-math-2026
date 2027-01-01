@@ -1,6 +1,6 @@
 // With the dev server running: [BROWSER_PATH=/path/to/chrome] node checks/reels.cjs
 const {chromium}=require('playwright-core')
-const root='http://127.0.0.1:4398/math-2026/'
+const root=(process.env.STORY_PREVIEW||'http://127.0.0.1:4398')+'/math-2026/'
 const chrome=process.env.BROWSER_PATH||process.env.CHROME_PATH
 
 // Independent of the production dispatch table: a missing registration must not
@@ -19,6 +19,8 @@ function sweep({short,reels}){
   const owner=new Map(Object.entries(reels).flatMap(([name,ids])=>ids.split(' ').map(id=>[id,name])))
   function expected(from,to){
     if(from==='answer-line')return 'six'
+    if(from==='shelves')return 'margin'
+    if(/^last-[d-h]$/.test(from))return 'intertitle'
     if(to==='gold')return 'medal'
     if(from==='gold')return 'archive'
     if(to==='mail'||to==='riemann')return 'phrase'
@@ -57,7 +59,7 @@ function sweep({short,reels}){
   // Each landing now starts fresh, even on repeat visits. Keep the actual
   // glyph spans and every camera rule. arrival.cjs checks the live masks.
   document.documentElement.classList.remove('typeset')
-  check(n===(short?52:106),`expected ${short?52:106} edges, found ${n}: ${rows.map(r=>r.id).join(' ')}`)
+  check(n===(short?55:111),`expected ${short?55:111} edges, found ${n}: ${rows.map(r=>r.id).join(' ')}`)
   const edges=rows.slice(0,-1).map((a,i)=>{
     const b=rows[i+1],fits=Math.max(a.article,b.article)<=innerHeight+2
     let kind=fits?expected(a.id,b.id):'margin'

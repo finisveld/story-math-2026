@@ -26,13 +26,13 @@ test('the two rewrites keep the date and the curve off the opening plate',()=>{
     const at=cut.findIndex(s=>s.id==='shtuka')
     assert.equal(cut[at+1].title,'万物理论？')
     assert.equal(cut[at+1].duration,2500)
-    assert.equal(cut.find(s=>s.id==='cohomology').duration-nameLanding,21500)
+    assert.equal(cut.find(s=>s.id==='cohomology').duration-nameLanding,cut===all?21500:19600)
   }
 })
 
 test('the annual index, the last week and every shared scene are accounted for',()=>{
-  assert.equal(scenes.length,53)
-  assert.equal(all.length,107)
+  assert.equal(scenes.length,56)
+  assert.equal(all.length,112)
   assert.equal(all.length,scenes.length+inserts.length)
   assert.equal(new Set(all.map(row=>row.id)).size,all.length)
   assert.deepEqual(all.flatMap(r=>r.annual).sort((a,b)=>a-b),Array.from({length:81},(_,i)=>i+1))
@@ -44,14 +44,14 @@ test('the annual index, the last week and every shared scene are accounted for',
     for(const [text,href] of links)assert.ok(text&&new URL(href).protocol==='https:',id)
   }
 })
-test('three fixed bibliographies retain the original withdrawals and same-title papers',()=>{
-  assert.deepEqual(books.map(b=>b.papers.length),[722,719,764])
-  assert.deepEqual(books.map(b=>new Set(b.papers.map(r=>r[0])).size),[372,372,382])
+test('four fixed bibliographies retain the original withdrawals and same-title papers',()=>{
+  assert.deepEqual(books.map(b=>b.papers.length),[722,719,764,821])
+  assert.deepEqual(books.map(b=>new Set(b.papers.map(r=>r[0])).size),[372,372,382,386])
   assert.equal(new Set(books[0].papers.map(r=>r[2])).size,721)
   assert.deepEqual(books[0].papers.filter(r=>r[3]).map(r=>r[0]),['032','032','032'])
   assert.equal(month.length,12305)
   assert.equal(month[0][0],'2612.12583v1')
-  assert.equal(annual.length,567)
+  assert.equal(annual.length,574)
   for(const [date,title,url] of annual){
     assert.match(date,/^2026-\d{2}-\d{2}$/)
     assert.ok(title.trim()&&new URL(url).protocol==='https:')
@@ -61,7 +61,7 @@ test('three fixed bibliographies retain the original withdrawals and same-title 
 })
 for(const edition of [scenes,all])test(edition.length+' scenes retain both callbacks, the October examples and major December questions',()=>{
   const ids=edition.map(row=>row.id)
-  const order=['answer-line','mail','gold','year-2026','unit-distance','unit-reveal','philadelphia','kinetic','current','papers','unit-again','names','withdrawn','kakeya','unforced','inbox-return','riemann','tensor','december','sphere-four','abc','powers','beal','rank','cohomology','coefficient','reciprocity','shtuka','everything','triple','last-line','year-2027']
+  const order=['answer-line','mail','gold','year-2026','unit-distance','unit-reveal','philadelphia','kinetic','current','papers','unit-again','names','withdrawn','kakeya','unforced','inbox-return','riemann','tensor','december','sphere-four','abc','powers','beal','rank','cohomology','coefficient','seven','stability','tensor-curve','reciprocity','shtuka','everything','triple','last-line','year-2027']
   const item=id=>edition[ids.indexOf(id)]
   assert.deepEqual(ids.filter(id=>order.includes(id)),order)
   assert.equal(item('mail').title,item('inbox-return').title)

@@ -117,7 +117,7 @@
     "label": "29 Jan · 700 open problems",
     "display": "",
     "title": "Thirteen solutions. Eight already in print.",
-    "body": "Gemini attempted 700 problems marked open. Of the thirteen solutions it returned, eight turned up in the literature. The researchers were careful about the other five. They called them potentially new."
+    "body": "Gemini tried 700 open problems and returned 13 answers. A literature search found eight in print. The team called the remaining five “possibly new.”"
   },
   "coefficients": {
     "label": "30 Jan – 2 Feb · Collaboration",
@@ -540,10 +540,10 @@
     "body": "On the nineteenth we got the exponent. Six days later a new manuscript gave a formula for the coefficient too. It also reached beyond elliptic curves to abelian varieties over number fields."
   },
   "bsd-check": {
-    "label": "29 Dec · Verification log · 06:46 UTC",
+    "label": "31 Dec · 387 · Sutherland",
     "display": "",
     "title": "Eighty-eight ticks. How many claims?",
-    "body": "Eleven statements went through eight checks apiece. Nine needed patches supplied by the authors. To know what a tick buys you, read the column heading."
+    "body": "Eleven statements, eight checks apiece. The authors’ patches used for nine of the statements were merged on 31 December."
   },
   "last-d": {
     "label": "27 Dec · Notebook 4",
@@ -575,29 +575,59 @@
     "title": "No turning the tile",
     "body": "Slide copies of a tile across the plane. Can they cover it in such a way that no periodic tiling is possible? This time even rotation is off the table."
   },
+  "seven": {
+    "label": "31 Dec · 22:34 UTC · OpenAI",
+    "display": "",
+    "title": "Would six colours do?",
+    "body": "The list grew from 764 to 821 papers. In October, group 158 ruled out five colours. The new claim says even six force a same-colour pair one unit apart. A seven-colour tiling was already known."
+  },
+  "stability": {
+    "label": "31 Dec · 388 · 3D · No forcing",
+    "display": "",
+    "title": "Nudge the starting flow.",
+    "body": "The authors report that near a particular initial velocity, small divergence-free changes still lead to blowup in finite time. The time and place can shift."
+  },
+  "censorship": {
+    "label": "31 Dec · 390 · Four-dimensional vacuum",
+    "display": "",
+    "title": "Can light escape a singularity?",
+    "body": "The papers claim that both weak and strong cosmic censorship fail on the same open set of initial data."
+  },
+  "escape": {
+    "label": "31 Dec · 391 · Newtonian gravity",
+    "display": "",
+    "title": "Infinity in finite time?",
+    "body": "For six or more positive masses in two or three dimensions, the authors find a positive volume of initial states in phase space that lead to escape in finite time."
+  },
+  "tensor-curve": {
+    "label": "31 Dec · 389 · The arithmetic tensor curve",
+    "display": "",
+    "title": "Same line, different functions.",
+    "body": "Paper VII of 39 puts the nontrivial zeros of standard L-functions of unitary cuspidal representations of GLₙ over number fields on Re s = 1/2. VIII concerns Langlands reciprocity. The guide traces I back to Theorem 27.1 in Synthetic Arithmetic Cohomology I."
+  },
   "reciprocity": {
-    "label": "27–30 Dec · Anonymous repository · constantterm/gln",
+    "label": "27–30 Dec · A separate project · constantterm/gln",
     "display": "Langlands reciprocity",
     "title": "Two notebooks, the same numbers",
-    "body": "One notebook starts with equations and records a number at each prime. The other starts with symmetries. Langlands reciprocity predicts a match, entry by entry.\nAn anonymous repository posted a formal proof for GLₙ over number fields. Readers still have to check that its definitions capture the intended mathematics."
+    "body": "One book starts with equations, the other with symmetries. At each prime, Langlands predicts the numbers will match.\nAn anonymous project also posted a formal proof for GLₙ over number fields. Do the definitions capture the intended mathematics?"
+  },
+  "check-gln": {
+    "label": "31 Dec · 23:42 UTC · constantterm/gln",
+    "display": "",
+    "title": "Two boxes left blank",
+    "body": "Sutherland checked the anonymous project. Six checks passed. Two exports were too large to finish checking. Neither received a verdict."
   },
   "shtuka": {
     "label": "29 Dec · Back to page 46",
     "display": "Shtuka",
     "title": "Back to the January paper",
-    "body": "In January we went straight to page 46 to see what Gemini wrote. On the cover is a word we skipped. Shtuka.\nOn a curve you mark a few points and allow changes to geometric data there. Could primes play the part of those points for the integers? An anonymous project proposed a definition. Even Peter Scholze was unsure how it fitted with his lectures."
+    "body": "Mark points on a curve. Could primes play that role for the integers? Scholze was unsure how the anonymous definition fitted with his lectures.\nSeparately, the arithmetic tensor curve guide leaves a local comparison with Scholze’s proposed analytic stack open."
   },
   "everything": {
     "label": "",
     "display": "",
     "title": "A theory of everything?",
     "body": ""
-  },
-  "check-gln": {
-    "label": "30 Dec · 15:40 UTC · Sutherland",
-    "display": "",
-    "title": "Two boxes left blank",
-    "body": "Sutherland’s log shows six checks completed out of eight. The files for the other two were too large to process. There’s a difference between a failed check and a check that never finished."
   },
   "last-j": {
     "label": "29–30 Dec · Read the abstract",
@@ -609,13 +639,13 @@
     "label": "30 Dec · Submitted by James Leng · Preprint v2",
     "display": "Pythagorean triples",
     "title": "Give 3, 4 and 5 different colours",
-    "body": "That splits up one Pythagorean triple. What about 5, 12 and 13? A preprint says any finite colouring of the positive integers leaves a triple all one colour.／The submission form asked how much of the proof people had understood. The contributor ticked “none.”"
+    "body": "That splits up one Pythagorean triple. What about 5, 12 and 13? A preprint says any finite colouring of the positive integers leaves a triple all one colour.／This paper’s submission form asked how much of the proof people had understood. The contributor ticked “none.”"
   },
   "unity": {
-    "label": "December · Two workbooks",
+    "label": "December · Two earlier workbooks",
     "display": "",
     "title": "Paul Nelson has homework",
-    "body": "Two workbooks on Paul Nelson’s desk this December. One on BSD, the other on Langlands. An AI had broken the new proofs down into exercises. Nelson was working his way through them, one at a time."
+    "body": "Before the last batch arrived, Paul Nelson already had two workbooks on his desk. One on BSD, one on Langlands. AI had turned the proofs into exercises. He was solving them one by one."
   },
   "letter": {
     "label": "January 1967 · Princeton archives",

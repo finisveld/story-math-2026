@@ -5,10 +5,12 @@ const path = require('node:path')
 const assert = require('node:assert/strict')
 
 async function check(browser, file, width, height) {
-  const page = await browser.newPage({viewport: {width, height}, offline: true})
+  const live = process.argv.includes('--dev')
+  const page = await browser.newPage({viewport: {width, height}, offline: !live})
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  const url = pathToFileURL(path.resolve(__dirname, '../.renders/math-2026-' + file + '.html'))
+  const route = '/math-2026/'+(file.endsWith('-en')?'en/':'')+(file.startsWith('short')?'short/':'')
+  const url = live ? new URL(route,process.env.STORY_PREVIEW||'http://127.0.0.1:4398') : pathToFileURL(path.resolve(__dirname, '../.renders/math-2026-' + file + '.html'))
   await page.goto(url.href + '?studio')
   await page.waitForFunction(() => !!window.mathTiming)
   const report = await page.evaluate(async () => {
@@ -49,8 +51,8 @@ async function check(browser, file, width, height) {
     check(first.text.includes('60%') && !first.text.includes('55%'), 'words', 12900, 'separate the scores')
     const last = await seek('words', 13710)
     check(last.text.includes('55%') && same(last.image, sum.image), 'words', 13710, 'no late answer')
-    const rest = await seek('words', 16900)
-    check(last.text === rest.text && same(last.image, rest.image), 'words', 16900, 'quiet ending')
+    const rest = await seek('words', 15200)
+    check(last.text === rest.text && same(last.image, rest.image), 'words', 15200, 'quiet ending')
     const question = await seek('steps', 5200)
     const right = await seek('steps', 8100)
     const flip = await seek('steps', 17800)

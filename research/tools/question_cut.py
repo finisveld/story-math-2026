@@ -17,7 +17,9 @@ SNAPS = [
     ('fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb', 'october/fd4aeeb2e-CONTENTS.md',
      'cc7c0b8a1cdedd845a777e77cf682657308503daf8346c1349e06e9259d063c2', 372, 719),
     ('0364b3e06d1c3b91010358658966a9ae79491f15', 'synthetic/files/CONTENTS.md',
-     '331a1f4e5a0c06d7cac2cc796b1f9ff95c9f1876ba3459ce0645b7eb99de4813', 382, 764)
+     '331a1f4e5a0c06d7cac2cc796b1f9ff95c9f1876ba3459ce0645b7eb99de4813', 382, 764),
+    ('a2bbc6fd79ca59f967fa6599169d1e688ca75185', 'december31/CONTENTS.md',
+     '900a968e8e09cd6bef71bdae44190feecf2ac8370d6d7e25c1267cc5d67527fe', 386, 821)
 ]
 
 
@@ -69,11 +71,11 @@ def catalog(spec, fetch):
     assert len(paths) == len(papers) == count and len(headings) == groups
     assert {p[0] for p in papers} == set(headings)
     return dict(url=f'https://github.com/openai/math/blob/{sha}/CONTENTS.md?plain=1#L',
-                papers=papers, headings=headings)
+                papers=papers, headings=headings, paths=paths)
 
 
 def contents(fetch):
-    day, revision, end = [catalog(s, fetch) for s in SNAPS]
+    day, revision, december, end = [catalog(s, fetch) for s in SNAPS]
     titles = lambda x: Counter((p[0], p[2]) for p in x['papers'])
     lost = titles(day) - titles(revision)
     assert sorted(lost.elements()) == sorted(('032', t) for t in [
@@ -86,7 +88,9 @@ def contents(fetch):
         if (p[0], p[2]) in lost:
             p.append('10.07 撤回')
     sizes = lambda x: Counter(p[0] for p in x['papers'])
-    delta = sizes(end) - sizes(revision)
+    assert december['paths'] < end['paths']
+    assert sizes(end) - sizes(december) == {'158': 2, '388': 5, '389': 39, '390': 6, '391': 5}
+    delta = sizes(december) - sizes(revision)
     assert sum(delta.values()) == 45 and {g:n for g,n in delta.items()
                                           if g in day['headings']} == {'079': 1}
     labels = {}
@@ -125,8 +129,8 @@ def contents(fetch):
             or r[1].startswith('**主场')]
     assert len(year) == 81 and sorted(covered) == list(range(1,82))
     print(f"{len(cards)} full / {sum(c['shared'] for c in cards)} short, 81 annual entries, "
-          f"{len(late)} additions, {len(lost)} withdrawals, 722 / 719 / 764 titles")
-    return dict(cards=cards, labels=labels, late=late, editions=[day,revision,end])
+          f"{len(late)} additions, {len(lost)} withdrawals, 722 / 719 / 764 / 821 titles")
+    return dict(cards=cards, labels=labels, late=late, editions=[day,revision,december,end])
 
 
 
@@ -147,6 +151,9 @@ def main():
                 continue
             assert take['q'] and isinstance(take['hold'],int) and take['hold']>0, card['id']
             card.update(q=take['q'],reply=take['reply'],hold=take['hold'])
+            if 'shortHold' in take:
+                assert card['shared'] and take['shortHold'] > 0, card['id']
+                card['shortHold'] = take['shortHold']
     def save(name,value):
         path=ROOT/'src'/name
         text='[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in value)+'\n]\n'

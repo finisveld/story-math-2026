@@ -8,6 +8,7 @@ import {magazine} from './people.mjs'
 import {critical,fluids,pointTables} from './review.mjs'
 import {december} from './december.mjs'
 import {pies} from './pies.mjs'
+import {returns} from './returns.mjs'
 import {capSet} from './cap-set.mjs'
 
 const directions=new Map()
@@ -16,6 +17,7 @@ function track(render,ids){
 }
 track(pies,'words steps')
 track(capSet,'cap')
+track(returns,'seven stability censorship escape tensor-curve')
 track(pointTables,'cohomology')
 track(exams,'aime gold-review library beyond')
 track(desk,'exam unity')
@@ -68,6 +70,10 @@ export function theatre(en,pages){
     }else canvas.style.opacity=String(alpha)
     if(v.position===fraction)return
     const local=fraction*row.hold/1000
+    if(id==='seven'){
+      const reveal=stationary?1:ease(local,short?4.04:8.36,short?4.63:8.95)
+      canvas.parentElement.style.setProperty('--answer-ink',String(reveal))
+    }
     const u=render===pointTables?4.34+Math.min(1,progress/.79)*9.56:local
     render(v,{id,local:u,time:local+(render===archive?12:0),left:(1-fraction)*row.hold/1000,next:row.next,short,fraction})
     v.position=fraction

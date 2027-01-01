@@ -60,7 +60,7 @@ function move({id,time:t,local:u,left,next}){
   const to=target(next),a=id==='dots'?1.85:id==='gas'?2.51:2.18
   return pose(-left,[[-a,...base],[-a*.48,mix(base[0],to[0],.48),mix(base[1],to[1],.48),362,-.036],[0,...to]])
 }
-function question(v,name,u){
+function question(v,name,u,short){
   function note(label){v.text(label,0,18,4.14,soft,76)}
   function title(label,size=6.7){v.text(label,0,-18,size,navy,75)}
   if(name==='unit-again'){
@@ -71,10 +71,11 @@ function question(v,name,u){
     for(let i=0;i<=20;i++)v.line(-x+i*x/10,y,-x+i*x/10,y-(i%5?.8:2),navy,.14)
     v.text('1',0,-3,6,navy)
     v.dot(-x,y,2,cobalt);v.dot(x,y,2,pigment[f===1?3:Math.floor(f*5)%5])
-    note(v.word(u>9.4?'no':'colorQ'))
+    note(v.word(u>(short?6.2:9.4)?'no':'colorQ'))
     for(let i=0;i<5;i++)v.dot(-10+i*5,10,1.5,pigment[i])
   }else if(name==='names'){
-    const reveal=ease(u,8.48,9.28)*(1-ease(u,15.65,16.47))
+    if(short)u*=2.65
+    const reveal=ease(u,8.48,9.28)
     v.fade(1-reveal,()=>{
       for(const [i,k] of ['rational','needle','quasi'].entries()){
         v.text(['004','074','003'][i],-35,-15+i*14,4.4,cobalt,10,'left','mono')
@@ -183,7 +184,7 @@ export function archive(v,cue){
       }
       if(bad&&inspection)v.border(-44,-55,88,110,red,Math.min(7,W*.0028)*inspection)
       if(bad&&warn>=0)withdrawals(v,name,warn)
-      else if(name&&!bad&&W<740&&t>8.8)question(v,name,id===name?u:0)
+      else if(name&&!bad&&W<740&&t>8.8)question(v,name,id===name?u:0,cue.short)
       else{
         const lead=name==='unit-again'&&t<8.8
         if(lead){
