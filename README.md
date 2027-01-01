@@ -53,7 +53,7 @@ yarn film zh short --candidate
 yarn film en full
 ```
 
-Choose one language (`zh` or `en`) and one cut (`short` or `full`). The [Story command](scripts/narrate.mjs) checks the recordings and their spacing, mixes the score, captures the picture if needed and finishes a local 4K film. The short command also finishes the 48-second opening. The [shared workflow](scripts/narrated_film.py) checks the picture, audio, chapter marks and embedded captions before replacing the files in `.renders/`. If only the voice changes, it verifies the previous movie and copies its video stream without re-encoding. A change to the reader, edit or capture profile invalidates that shortcut.
+Choose one language (`zh` or `en`) and one cut (`short` or `full`). The [Story command](scripts/narrate.mjs) checks the recordings and their spacing, mixes the score, captures the picture if needed and finishes a local 4K film. The short command also finishes the 56-second opening. The [shared workflow](scripts/narrated_film.py) checks the picture, audio, chapter marks and embedded captions before replacing the files in `.renders/`. If only the voice changes, it verifies the previous movie and copies its video stream without re-encoding. A change to the reader, edit or capture profile invalidates that shortcut.
 
 | Option | Behavior |
 | --- | --- |
@@ -75,7 +75,7 @@ With the local player running, use `node checks/film-player.cjs full-en` to veri
 
 ## Narrated short films
 
-The [Mandarin](narration/zh-Hans.json) and [English](narration/en.json) short scripts use 64 and 59 paragraphs respectively. The film opens on the same unfinished sum as the reader. The [48-second edit](scripts/short-opening.cjs) keeps the first action at 1.5 seconds, puts the correct answer ahead of the mistaken reading and shows the special case before 2016. It cuts from silver to the mail and then gold. Both web editions give the opening problems more time. The AIME sheet and the sphere demonstration appear only in the full cut. January begins at 48 seconds in both films.
+The [Mandarin](narration/zh-Hans.json) and [English](narration/en.json) short scripts use 64 and 59 paragraphs respectively. The film opens on the same unfinished sum as the reader. The [56-second edit](scripts/short-opening.cjs) keeps the first action at 1.5 seconds, puts the correct answer ahead of the mistaken reading and shows the special case before 2016. It cuts from silver to the mail and then gold. Both web editions give the opening problems more time. The AIME sheet and the sphere demonstration appear only in the full cut. The zero opens onto 2026. A [paper sweep and press impact](scripts/short_film.py) mark the year at 00:51.450. The six settles onto the January rule at 00:56 in both narrated shorts.
 
 The [speech marks](scripts/short_cues.py) are relative to the shot after January begins. The [Mandarin](http://127.0.0.1:4418/math-2026/zh/) and [English](http://127.0.0.1:4418/math-2026/en/) players serve the finished films and switchable captions on loopback. The MP4 and SRT follow the director clock. The MP3 and WAV under `.renders/math-2026-short-{zh,en}-moss.*` are continuous listening copies. The aligned voice and mix stay in `.cache/moss-short-48/{zh,en}/`. Check the two name changes, the silent question after Shtuka and the last exchange before approving an export.
 
@@ -144,9 +144,9 @@ For a listening session, run `node checks/projection.cjs --dev` against the loca
 
 Recording filenames in the speech marks stay with their original words when the edit moves a paragraph. New pickups use descriptive filenames. Display numbers in the [screenplay](SCREENPLAY.md#voice-cues) follow the current scripts.
 
-[December 31](research/notes/december-31.md) enters at 18:05.570 in [full Play](http://127.0.0.1:4398/math-2026/?play=seven), 07:49.940 in [short Play](http://127.0.0.1:4398/math-2026/short/?play=seven) and 06:35.040 in the narrated short. From the ruler to the two notebooks, allow 106.620 seconds in the full cut and 68.600 in the short cut. Both languages share an edit. Scene holds and short overrides live in [the reading book](narration/scenes.json). [Joins and detail shots](src/director/projection.mjs) are independent of display height and sentence length.
+[December 31](research/notes/december-31.md) enters at 18:05.570 in [full Play](http://127.0.0.1:4398/math-2026/?play=seven), 07:46.840 in [short Play](http://127.0.0.1:4398/math-2026/short/?play=seven) and 06:38.540 in the narrated short. From the ruler to the two notebooks, allow 106.620 seconds in the full cut and 68.600 in the short cut. Both languages share an edit. Scene holds and short overrides live in [the reading book](narration/scenes.json). [Joins and detail shots](src/director/projection.mjs) are independent of display height and sentence length.
 
-The planned picture lengths for narration are 21:58.000 in the feature and 09:23.300 in the short. The short has a different opening from the web reader. The first line of the February callback is scheduled at 20:56.270 and 08:29.480 respectively. The final 25 seconds are shared.
+The planned picture lengths for narration are 21:58.000 in the feature and 09:26.800 in the short. The short has a different opening from the web reader. The first line of the February callback is scheduled at 20:56.270 and 08:32.980 respectively. The final 25 seconds are shared.
 
 The [page camera](src/reader.mjs) uses the same composition for reading, playback and recording. [The clock](src/director/clock.mjs) maps pinned holds and eased travel to reversible page positions. [Article illustrations](src/film/theatre.mjs) remain in the page during a handoff. The apple-pie example uses an editorial addition problem followed by a documented reversal of the quantities in a subtraction problem. Read [the source note](research/notes/2026-questions.md) and compare the label under 26 before and after the reveal. In the [year-end questions](http://127.0.0.1:4398/math-2026/?play=last-a) and [strong cosmic censorship](http://127.0.0.1:4398/math-2026/?play=censorship), follow the underlined dates to scope notes and sources. The [short version](http://127.0.0.1:4398/math-2026/short/?play=censorship) shares the opening thought experiment and closing question with the feature. Let the star trails collapse into one instant before comparing the two tidal readings. The manuscript explains the scope of the claim. The [paragraph entrances](src/reader/passages.mjs) use elapsed time on the illustration clock. Static and reduced-motion reading show the passage in order. Run `node checks/passages.cjs` for the four offline editions, or add `--dev` for the local site.
 
@@ -168,7 +168,7 @@ The [page camera](src/reader.mjs) uses the same composition for reading, playbac
 
 ## Frame review
 
-For silent MP4 and PNG exports from current source, run `yarn film:prepare`, then `yarn film:picture render --variant zh-full --shot rank --incremental`. See [Web Film](WEB-FILM.md) for setup, verification and the separate 48-second narrated opening.
+For silent MP4 and PNG exports from current source, run `yarn film:prepare`, then `yarn film:picture render --variant zh-full --shot rank --incremental`. See [Web Film](WEB-FILM.md) for setup, verification and the separate 56-second narrated opening.
 
 Run `yarn check:studio` for key frames and `.checks/reader-timing.json` and `.checks/short-timing.json`. The schedules include two interaction close-ups each, for 114 and 56 holds. Compare forward and reverse samples, including two instants in the unit-distance and manuscript overview transitions. Use the same Chrome, viewport and software rendering.
 

@@ -27,7 +27,8 @@ window.webFilmAdapter = async (page, {fps,density,data}) => {
       let ms = frame*1000/fps
       if (intro) {
         const inOpening = frame < intro.times.length
-        openingStyle.disabled = !inOpening
+        // Change the treatment only at a cut, including out-of-order seeks.
+        if (openingStyle.disabled === inOpening) openingStyle.disabled = !inOpening
         steps.classList.toggle('audited',inOpening && ms>=intro.auditAt)
         ms = inOpening ? intro.times[frame] : (frame+intro.shift)*1000/fps
       }

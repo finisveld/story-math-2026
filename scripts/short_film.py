@@ -6,11 +6,34 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import soundfile as sf
+from scipy.signal import butter, sosfilt
 from short_voice import ROOT, OUT, INTRO, RATE, read_clip
 from film_profile import FilmProfile, optional_subtitles
 
 FPS = 30
 ASSETS = ROOT / 'src/assets'
+
+
+# The iris opens on the zero. The numerals settle a moment before the hold.
+YEAR_LAND = INTRO - 4550
+
+
+def year_impact():
+    """A brief paper sweep into a single damped printing-press impact."""
+    lead = 900
+    t = np.arange(-lead*48, 1950*48) / RATE
+    noise = np.random.default_rng(2026).standard_normal((len(t), 2))
+    air = sosfilt(butter(2, [240, 2900], fs=RATE, btype='bandpass', output='sos'), noise, axis=0)
+    sweep = np.interp(t, [-.90, -.43, -.08, .05, .46], [0, .15, 1, .32, 0])
+    result = .064 * air * sweep[:, None]
+    elapsed = np.maximum(t, 0)
+    body = np.sin(2*np.pi*(54*elapsed + 4.6*(1-np.exp(-22*elapsed))))
+    body *= .29 * (1-np.exp(-600*elapsed)) * np.exp(-5.4*elapsed)
+    result += body[:, None]
+    tap = read_clip(ASSETS/'press.mp3')
+    result[lead*48:lead*48+len(tap)] += tap * .64
+    result[-1440:] *= np.linspace(1, 0, 1440)[:, None]
+    return YEAR_LAND-lead, result.astype(np.float32)
 
 
 def mixdown(folder, lang, clock, full=False):
@@ -32,7 +55,8 @@ def mixdown(folder, lang, clock, full=False):
         dip(at['silver']-2410, at['silver']-120, 32, 940, 650)
         dip(at['library']+5220, at['library']+6700, 13, 730, 1900)
     else:
-        dip(37430, 38900, 13, 730, 1900)
+        dip(41430, 42900, 13, 730, 1900)
+        dip(YEAR_LAND-770, YEAR_LAND+130, 10, 640, 1320)
     dip(at['unit-reveal']-1550, at['unit-reveal']+210, 22, 650, 1040)
     dip(at['withdrawn']+3650, at['withdrawn']+6950, 23, 530, 1750)
     dip(at['avalanche']-130, at['avalanche']+2350, 19, 1150, 2600)
@@ -74,6 +98,9 @@ def mixdown(folder, lang, clock, full=False):
         if tail:
             pcm[-tail*48:] *= np.cos(np.linspace(0,np.pi/2,tail*48))[:,None]
         mix[a*48:a*48+n] += pcm
+    if not full:
+        start, effect = year_impact()
+        mix[start*48:start*48+len(effect)] += effect
     for id, sound, delta, db in [
         ('unit-reveal','press',0,-2), ('current','pressure',2830 if lang=='zh' else 2770,-8),
         ('riemann','converge',6320 if lang=='zh' else 6010,1),

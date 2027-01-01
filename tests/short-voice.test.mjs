@@ -9,10 +9,10 @@ import opening from '../scripts/short-opening.cjs'
 const {edit, length, sourceTime} = opening
 const at = Object.fromEntries(scenes.map(({id},i) => [id,i*30000]))
 
-test('the voice edit covers all 1,440 opening frames and keeps the reader in order', () => {
-  assert.equal(length,48000)
+test('the voice edit covers all 1,680 opening frames and keeps the reader in order', () => {
+  assert.equal(length,56000)
   assert.equal(sourceTime(at,1500),1500)
-  assert.equal(sourceTime(at,length)-at['year-2026'],5500)
+  assert.equal(sourceTime(at,length)-at['year-2026'],6000)
   for (const [i,row] of edit.entries()) {
     const [start,scene,...marks] = row
     assert.ok(Object.hasOwn(at,scene))
@@ -20,7 +20,7 @@ test('the voice edit covers all 1,440 opening frames and keeps the reader in ord
     assert.equal(start+marks.at(-1)[0],edit[i+1]?.[0]??length)
   }
   let previous=-1
-  for (let frame=0;frame<1440;frame++) {
+  for (let frame=0;frame<length*30/1000;frame++) {
     const current=sourceTime(at,frame*1000/30)
     assert.ok(current>previous)
     previous=current
@@ -33,8 +33,8 @@ test('the correct answer precedes the wrong explanation in the short recording',
   assert.ok(local(14640)>working.tick)
   assert.equal(piePose('steps',local(14640)).reverse,0)
   assert.equal(piePose('steps',local(18000)).reverse,1)
-  assert.ok(sourceTime(at,36000)-at.library<3520)
-  assert.ok(sourceTime(at,38300)-at.library>5130)
+  assert.ok(sourceTime(at,40000)-at.library<3520)
+  assert.ok(sourceTime(at,42300)-at.library>5130)
 })
 
 for (const [lang,count,censorship] of [['zh',64,49],['en',59,45]]) {

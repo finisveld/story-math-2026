@@ -1,17 +1,17 @@
-"""Place the short-film narration on the 48-second opening and reader body clocks."""
+"""Place the short-film narration on the 56-second opening and reader body clocks."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INTRO = 48000
-OPEN_END = (7400, 11500, 14600, 19600, 25500, 34000, 38000, 42000, 45500)
+INTRO = 56000
+OPEN_END = (7400, 11500, 14600, 19600, 26800, 38000, 42000, 46000, 49520)
 
 # The film opens with the reader's 2020–2025 shots recut in short-opening.cjs.
 # The first nine takes use absolute milliseconds. From January on, each mark
 # is local to the reader shot. Each language has its own marks.
 OPEN = [('arithmetic', 3180), ('words', 7860), ('steps', 11950), ('steps', 14640),
-        ('silver', 21980), ('gold', 29330), ('library', 34300), ('library', 38300),
-        ('beyond', 42100)]
+        ('silver', 23280), ('gold', 33330), ('library', 38300), ('library', 42300),
+        ('beyond', 46100)]
 # Local milliseconds and recording stems. Paragraph numbers can change
 # without invalidating the existing readings of names or the shared pickups.
 CENSORSHIP = [
@@ -33,8 +33,8 @@ MANDARIN = {
     'kinetic': [(440, '22-kinetic')],
     'critical': [(330, '23-critical'), (7030, '24-critical')],
     'current': [(510, '25-current')],
-    'papers': [(430, '26-papers'), (14220, '27-papers')],
-    'unit-again': [(730, 'cut-unit-again-short')],
+    'papers': [(430, '26-papers'), (7520, '27-papers')],
+    'unit-again': [(400, 'unit-colours')],
     'names': [(520, '29-names')],
     'withdrawn': [(750, '30-withdrawn'), (6400, '31-withdrawn')],
     'kakeya': [(340, 'cut-kakeya')],
@@ -71,8 +71,8 @@ ENGLISH_CUES = {
     'kinetic': [(440, '21-kinetic-reading')],
     'critical': [(360, '22-critical')],
     'current': [(320, 'cut-current-short')],
-    'papers': [(430, '24-papers'), (14220, '25-papers')],
-    'unit-again': [(730, 'cut-unit-again-short')],
+    'papers': [(430, '24-papers'), (7520, '25-papers')],
+    'unit-again': [(400, 'unit-colours')],
     'names': [(520, '27-names')],
     'withdrawn': [(510, '28-withdrawn')],
     'kakeya': [(340, 'cut-kakeya')],

@@ -611,7 +611,9 @@
     "voice": [
       "On October the sixth, OpenAI put out a little light reading.",
       "Seven hundred and twenty-two papers."
-    ]
+    ],
+    "shortCaption": "OpenAI released 372 groups of papers in a day. Group 167 tightened the upper bound on May’s line count. Group 158 claimed five colours can’t cover the plane under the unit-distance rule.",
+    "shortReadingText": "OpenAI released 722 papers in 372 groups in a day. Group 167 tightened the upper bound on May’s line count. Group 158 claimed five colours can’t cover the plane under the unit-distance rule."
   },
   "unit-again": {
     "label": "6 Oct · Groups 158 and 167",
@@ -625,7 +627,7 @@
       "Turn to group one fifty-eight. In May, if the ruler’s ends landed on two dots, we drew a line. Now they have to land on different colours. Can you colour the whole page with five pencils?"
     ],
     "shortVoice": [
-      "The dots we joined in May now have to be different colours."
+      "The dots we joined in May now need different colours. One paper says five colours won’t suffice for the whole plane."
     ]
   },
   "names": {

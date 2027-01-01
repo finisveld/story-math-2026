@@ -43,7 +43,7 @@ yarn film:picture warm --variant zh-full --changed --limit 1 --json
 yarn film:proof --variant zh-full --changed --limit 1 --json
 ```
 
-Choose `zh-full`, `en-full`, `zh-short` or `en-short` for the regular editions. Use `zh-narrated-short` or `en-narrated-short` for the [48-second narrated opening](scripts/short-opening.cjs). The first 1,440 frames follow the voice edit and its own title treatment. From `first-pages` onward the body reuses the regular short edition's original samples and cache keys. The importer checks the remaining clock, chapter boundaries and holds. A dense comparison uses the complete edited reader across the splice.
+Choose `zh-full`, `en-full`, `zh-short` or `en-short` for the regular editions. Use `zh-narrated-short` or `en-narrated-short` for the [56-second narrated opening](scripts/short-opening.cjs). The first 1,680 frames follow the voice edit and its own title treatment. From `first-pages` onward the body reuses the regular short edition's original samples and cache keys. The importer checks the remaining clock, chapter boundaries and holds. A dense comparison uses the complete edited reader across the splice.
 
 Use `yarn film:dev rank --variant zh-full` for a simple local playback view. For editorial rehearsal, follow the actual reader in the [project workflow](README.md). Use `MATH_READERS` with the bare CLI to select a different reader folder.
 

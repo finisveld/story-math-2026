@@ -186,20 +186,21 @@ function measure(keep=null){
     id:el.id,top:el.getBoundingClientRect().top+scrollY,extra:el.hasAttribute('data-extra')
   }))))
   const visible=page.filter(s=>!s.hidden)
+  const short=document.documentElement.dataset.length==='short'
   const rows=[]
   for(const [i,s] of visible.entries()){
     const top=s.offsetTop
     const end=top+Math.max(0,s.offsetHeight-s.firstElementChild.offsetHeight)
     const active=s.hasAttribute('data-detail')
     const kind=passage(s.id,visible[i+1]?.id)
-    const {hold,travel}=shotLength(s.id,Number(s.dataset.hold))
+    const {hold,travel}=shotLength(s.id,Number(s.dataset.hold),short)
     s.dataset.hold=hold
     s.dataset.travel=travel
     const rest=reduce.matches||kind==='six'?top:s.id==='last-line'?visible[i+1].offsetTop:end
     const span=rest-top
     rows.push({id:s.id,top,rest:active?top+.39*span:rest,hold,travel})
     if(active){
-      const detail=shotLength(s.id+'-detail')
+      const detail=shotLength(s.id+'-detail',undefined,short)
       s.dataset.detailHold=detail.hold
       s.dataset.travel=detail.travel
       rows.push({id:s.id+'-detail',top:reduce.matches?end:top+.57*span,rest:reduce.matches?end:rest,...detail})

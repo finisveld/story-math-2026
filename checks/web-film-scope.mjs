@@ -22,7 +22,7 @@ for (const lang of ['zh', 'en']) {
     normal.map((b) => b.action),
     replacement.map((b) => b.action)
   )
-  assert.equal(start, 48 * voice.fps)
+  assert.equal(start, 56 * voice.fps)
   stats[lang] = { ...checkPartitions(voice), sharedBodyBlocks: replacement.length }
   if (checkVideo) {
     const original = await render(
@@ -32,7 +32,7 @@ for (const lang of ['zh', 'en']) {
     )
     const join = await render(
       voice,
-      { output: '.web-film/' + lang + '-splice.mp4', from: start - 30, to: start + 120, check: true },
+      { output: '.web-film/' + lang + '-splice.mp4', from: voice.shots.find(s => s.id === 'year-2026').start, to: start + 120, check: true },
       opts
     )
     assert.equal(join.comparison?.exact, true)

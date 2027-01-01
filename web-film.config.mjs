@@ -71,7 +71,7 @@ export default async function film({variant = 'zh-full', quality = 'master', onM
   }
   const {clock,dwell,layout,lessonHolds} = JSON.parse(readFileSync(sheet,'utf8'))
   onMeasure?.({lessonHolds})
-  const {intro,...timeline} = pictureTimeline(clock,dwell,cut === 'narrated')
+  const {intro,...timeline} = pictureTimeline(clock,dwell,cut === 'narrated',cut !== 'full')
   const html = readFileSync(entry,'utf8')
   const regions = []
   for (const id of ['rank','steps']) {
@@ -89,7 +89,7 @@ export default async function film({variant = 'zh-full', quality = 'master', onM
   // Import the body from the ordinary cut, including its original sample phase.
   const edit = intro ? spliceStory(picture,await film({variant:lang+'-short',quality}),'first-pages') : picture
   if (!audio) return edit
-  if (cut === 'short') throw Error('Use '+lang+'-narrated-short for the 48-second narration edit')
+  if (cut === 'short') throw Error('Use '+lang+'-narrated-short for the 56-second narration edit')
   const base = resolve(root,'.cache',intro ? 'moss-short-48/'+lang : 'moss-full-'+lang)
   const candidates = process.env.MATH_AUDIO ? [resolve(process.env.MATH_AUDIO)] : [resolve(base,'audio'),base]
   const audioRoot = candidates.find(path=>{
@@ -114,7 +114,7 @@ export function matchesAudioClock(recorded,clock,narratedShort) {
 
 // Match the existing recorder's absolute source frame grid. Only the narrated
 // opening uses a time remap. The reader's normal short cut remains untouched.
-export function pictureTimeline(clock,dwell,narrated=false) {
+export function pictureTimeline(clock,dwell,narrated=false,short=narrated) {
   const fps = 30
   const frame = ms => Math.ceil(ms*fps/1000)
   let shift = 0, intro
@@ -139,6 +139,8 @@ export function pictureTimeline(clock,dwell,narrated=false) {
     const {id,ms} = clock.cues[i]
     const start = frame(ms)-shift, end = frame(clock.cues[i+1]?.ms ?? clock.duration)-shift
     shots.push({id,start,end})
+    // Capture the landing of the six on the January rule in both short edits.
+    if (short && id==='first-pages') continue
     if (still.has(id) && dwell[id]>0)
       holds.push({start,end:Math.min(end,frame(ms+dwell[id])-shift)})
   }

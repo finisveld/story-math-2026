@@ -16,6 +16,13 @@ const joins={
   'last-e':360, 'last-f':360, 'last-g':360, 'last-h':360
 }
 const details={'unit-distance-detail':15520,'papers-detail':8260}
-export function shotLength(id,hold){
-  return {hold:details[id]??hold,travel:joins[id]??560}
+// The short route seals the February problems straight after page 46.
+// In the feature, the same page turns into a library shelf instead.
+const shortJoins={
+  beyond:2080, 'year-2026':1200, 'first-pages':1350, footnote:3120,
+  curve:2060, philadelphia:1520, papers:2000, 'papers-detail':760
+}
+export function shotLength(id,hold,short=false){
+  const travel=(short?shortJoins[id]:undefined)??joins[id]??560
+  return {hold:short&&id==='papers-detail'?4540:details[id]??hold,travel}
 }
