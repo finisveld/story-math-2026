@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import opening from '../scripts/short-opening.cjs'
-import {pictureTimeline} from '../web-film.config.mjs'
+import {pictureTimeline,matchesAudioClock} from '../web-film.config.mjs'
 
 const cues = opening.edit.map(([,id],i)=>({id,ms:i*30000}))
 const at = Object.fromEntries(cues.map(({id,ms})=>[id,ms]))
@@ -33,4 +33,14 @@ test('a stale opening cannot silently shift the narration', () => {
   const changed = clock.cues.map(c=>c.id==='first-pages' ? {...c,ms:c.ms+1} : c)
   assert.throws(()=>pictureTimeline({...clock,cues:changed},dwell,true),/first-pages/)
   assert.throws(()=>pictureTimeline({...clock,cues:clock.cues.slice(1)},dwell,true),/cue/)
+})
+
+test('the audition requires the recorded edit clock, including the narrated opening', () => {
+  const short = {duration:57000,at:{'first-pages':48000,why:55000}}
+  assert.ok(matchesAudioClock(short,clock,true))
+  assert.ok(!matchesAudioClock(short,clock,false))
+  assert.ok(!matchesAudioClock({...short,at:{...short.at,why:55001}},clock,true))
+  const full = {duration:clock.duration,at:Object.fromEntries(clock.cues.map(c=>[c.id,c.ms]))}
+  assert.ok(matchesAudioClock(full,clock,false))
+  assert.ok(!matchesAudioClock({...full,duration:clock.duration+1},clock,false))
 })

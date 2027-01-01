@@ -1,6 +1,8 @@
 """Mix the existing score and private speech for the narrated reader cuts."""
 import json
 import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import soundfile as sf
@@ -84,11 +86,18 @@ def mixdown(folder, lang, clock, full=False):
     mix[fade+2150*48:] = 0
     struck = subprocess.check_output(['node',str(ROOT/'scripts/ending-sound.mjs'),lang])
     mix[at['last-line']*48:] += np.frombuffer(struck,'<f4')[:,None]
-    mix += voice[:,None]
-    peak = max(abs(float(mix.min())), float(mix.max()))
-    mix *= min(1,.87/peak)
-    sf.write(folder/'mix.wav',mix,RATE,subtype='PCM_24')
-    print(lang, 'mix', total, 'ms, peak',round(min(.87,peak),3),flush=True)
+    with TemporaryDirectory(prefix='.dialogue-', dir=folder) as work:
+        stage = Path(work)
+        mix.astype('<f4', copy=False).tofile(stage/'music.f32')
+        voice.astype('<f4', copy=False).tofile(stage/'voice.f32')
+        del mix, voice
+        peak = float(subprocess.check_output([
+            'node', str(ROOT/'scripts/mix-dialogue.mjs'), str(stage)
+        ], stdin=subprocess.DEVNULL))
+        result = np.fromfile(stage/'mix.f32', dtype='<f4').reshape(total*48, 2)
+        sf.write(stage/'mix.wav',result,RATE,subtype='PCM_24')
+        (stage/'mix.wav').replace(folder/'mix.wav')
+    print(lang, 'mix', total, 'ms, peak',round(peak,3),flush=True)
 
 
 def chapter_file(folder, clock, lang, full=False):

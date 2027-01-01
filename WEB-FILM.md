@@ -2,9 +2,23 @@
 
 Keep the reader as the source of poses, typography and timing. [The project config](web-film.config.mjs) measures the offline page with Chrome, preserves a 1920 × 1080 CSS layout and passes the measured clock to the [capture adapter](scripts/web-film.browser.js). Playback, seeking and capture share `mathDirectorFrame`.
 
+## Audio workflow
+
+The [score edit](scripts/short_film.py) retains its music, effects and language-specific ducking. The [Web Film adapter](scripts/mix-dialogue.mjs) sums float32 backing and aligned narration, applies one program-wide peak ceiling and returns the samples for 24-bit encoding. Both lengths use this path. The mixer and dependency lock participate in the mix receipt.
+
+The audio commands use the current private mix and offer the aligned voice as an alternative take. They preserve the original score and effect edits. For short narration choose `zh-narrated-short` or `en-narrated-short`. The ordinary short reader has a different opening. The CLI checks the matching narration cache first. Set `MATH_AUDIO` to an explicit private mix folder if needed. An incompatible recording clock stops the audition. Use the normal narration workflow to refresh the mix when all the takes exist.
+
+```sh
+yarn film:audio list --variant zh-narrated-short --json
+yarn film:audio mix --variant zh-narrated-short --from 500 --to 800 --take mix=voice -o .web-film/voice.wav
+yarn film:audio ab --variant zh-narrated-short --quality preview --from 500 --to 800 --take mix=voice -o .web-film/voice.html
+```
+
+Use A for the finished mix and B for speech alone. Keep the comparison page private because it embeds both recordings. These auditions leave the picture command and master gates unchanged.
+
 ## Local framework
 
-Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) release from npm and locks its dependencies, including seek2mp4. Dependabot checks the framework weekly. Review the adapter checks and run the local film checks before merging an upgrade. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
+Install with `yarn install --immutable`. The project pins a reviewed [Web Film](https://github.com/finisveld/web-film) archive in `vendor/` for the audio changes ahead of the next npm release. Yarn locks the archive and dependencies, including seek2mp4. Review the adapter checks and run the local film checks before merging an upgrade. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
 
 For an agent, start with the installed `node_modules/@finisveld/web-film/skills/web-film/SKILL.md` and `yarn film:picture schema --json`. Use `status --json` for compact planning. Adjust `--limit` for a larger list. Use `cache explain <shot> --json` for individual block decisions. Frames are zero-based. With a shot, `--from`, `--to` and `--frames` use offsets within that shot. Ranges exclude the end. Receipts report absolute positions.
 

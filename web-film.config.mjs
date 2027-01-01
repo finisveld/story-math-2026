@@ -1,4 +1,5 @@
 // Capture exactly the offline rehearsal used by Play.
+import {premix} from '@finisveld/web-film'
 import {defineStory,readerRegions,storyEditions,storyEdition,spliceStory} from '@finisveld/web-film/story'
 import {createHash, randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
@@ -46,7 +47,7 @@ async function measure(entry, viewport) {
   } finally { await browser.close() }
 }
 
-export default async function film({variant = 'zh-full', quality = 'master', onMeasure} = {}) {
+export default async function film({variant = 'zh-full', quality = 'master', onMeasure, audio = false} = {}) {
   const editions = [...storyEditions,'zh-narrated-short','en-narrated-short']
   const {lang,cut} = storyEdition(variant,editions)
   const filename = 'math-2026-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '') + '.html'
@@ -85,9 +86,30 @@ export default async function film({variant = 'zh-full', quality = 'master', onM
     inputs:['scripts/film-profile.json'], width,height,viewport,...timeline,
     data:{lang,clock,filmStyle,intro}
   },{root,layout,regions})
-  if (!intro) return picture
   // Import the body from the ordinary cut, including its original sample phase.
-  return spliceStory(picture,await film({variant:lang+'-short',quality}),'first-pages')
+  const edit = intro ? spliceStory(picture,await film({variant:lang+'-short',quality}),'first-pages') : picture
+  if (!audio) return edit
+  if (cut === 'short') throw Error('Use '+lang+'-narrated-short for the 48-second narration edit')
+  const base = resolve(root,'.cache',intro ? 'moss-short-48/'+lang : 'moss-full-'+lang)
+  const candidates = process.env.MATH_AUDIO ? [resolve(process.env.MATH_AUDIO)] : [resolve(base,'audio'),base]
+  const audioRoot = candidates.find(path=>{
+    const timing = resolve(path,'timing.json')
+    if (!existsSync(timing)||!existsSync(resolve(path,'mix.wav'))||!existsSync(resolve(path,'voice.wav'))) return false
+    const result = JSON.parse(readFileSync(timing,'utf8'))
+    return matchesAudioClock(result,clock,!!intro)
+  })
+  if (!audioRoot) throw Error('Prepare a matching private narration with yarn film '+lang+' '+(intro?'short':'full')+' --listen-only')
+  const mix = premix(resolve(audioRoot,'mix.wav'),edit.frameCount/edit.fps)
+  mix.cues[0].takes = {voice:resolve(audioRoot,'voice.wav')}
+  return {...edit,finish:{timeline:mix}}
+}
+
+// Two edits can have the same duration but different narration entrances.
+export function matchesAudioClock(recorded,clock,narratedShort) {
+  const first = narratedShort ? clock.cues.find(c=>c.id==='first-pages')?.ms : 0
+  const shift = narratedShort ? first-opening.length : 0
+  return recorded.duration === clock.duration-shift &&
+    clock.cues.every(({id,ms})=>ms<first || recorded.at?.[id]===ms-shift)
 }
 
 // Match the existing recorder's absolute source frame grid. Only the narrated
