@@ -57,7 +57,7 @@ async function run(){
         // The reply is only present in motion. A manual text audit cannot
         // catch an isolated character on the first line of the portrait shot.
         await page.evaluate(()=>window.mathDirectorFrame(
-          window.mathTiming().cues.find(c=>c.id==='inbox-return').ms+13800))
+          window.mathTiming().cues.find(c=>c.id==='inbox-return').ms+9270))
         const reply=await page.locator('.today').evaluate(el=>{
           const [a,b]=Array.from(el.children,e=>e.getBoundingClientRect())
           return a.width>0&&a.left>=0&&Math.abs(a.top-b.top)<2&&b.right<=innerWidth

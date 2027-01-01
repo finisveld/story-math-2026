@@ -22,13 +22,16 @@ function seal(v,x,y,r){
   })
 }
 
-export function magazine(v,{id,local:t,left,next}){
+export function magazine(v,{id,local,short}){
   const first=id==='philadelphia',hall=id==='honors'
+  // Arrive at Wang before the roll call. Leave the last name in view for the next voice.
+  const t=first?local*(short?1.23:1.13):hall?local*1.16:local
+  const lastName=local>=1.36
   const base=[0,0,1538],names=[1656,177,1400]
   const camera=first?pose(t,[[0,-115,35,3000,-.04],[1.65,...base],[4.61,...base],
     [6.3,766,-16,2270,.06],[7.86,1450,-282,971],[8.92,1450,-282,971],
     [10.04,1510,34,1110],[11.8,1510,34,1110],[14,...names]]):
-    hall?pose(t,[[0,...names],[1.47,1615,276,1370],[4.81,1615,276,1370],[6.08,1588,321,1230],[9.88,1588,321,1230],[12.28,3466,51,1810]]):
+    hall?pose(t,[[0,...names],[1.47,1615,276,1370],[2.64,1588,321,1230],[9.88,1588,321,1230],[12.28,3466,51,1810]]):
     pose(t,[[0,3466,51,1810],[2.12,3466,51,1561],[10.86,3466,51,1561]])
   v.start(midnight)
   v.view(...camera)
@@ -52,11 +55,11 @@ export function magazine(v,{id,local:t,left,next}){
   for(const [i,label] of namesList.entries()){
     const h=i===0?134:i===1?87:72,y=[63,83,254,409][i]
     const x=i===1?1643:1056
-    const lit=first?i===0:hall?i===(t<4.97?2:3):false
+    const lit=first?i===0:hall?i===(lastName?3:2):false
     v.text(label,x,y,h,lit?gold:paper,i===0?516:i===1?388:1138,'left')
   }
   if(first)v.line(1047,158,1047+337*ease(t,9.01,10.07),158,gold,6)
-  if(hall)v.text(v.word(t<4.97?'knot':'signature'),1587,548,45,gold,924)
+  if(hall)v.text(v.word(lastName?'signature':'knot'),1587,548,45,gold,924)
   v.line(2590,-582,2590,652,gold,3)
   v.text(v.word('ceremony'),3480,-272,54,gold,1121)
   for(const [i,[medal,person]] of [['abacus','Shayan Oveis Gharan'],['gauss','Yurii Nesterov'],['chern','Graeme Segal'],['leela','Hannah Fry']].entries()){

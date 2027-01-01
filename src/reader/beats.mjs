@@ -77,6 +77,9 @@ export function beats(page,recording){
     }
     function paint(ms,clock){
       press?.frame(clock,ms)
+      // Fade the article out for the two quotes, then bring back the sources.
+      const delayed=press&&document.documentElement.classList.contains('screening')
+      const responseTime=delayed?clock-press.responsesAt:ms
       frameTime=ms
       // Start the press on the first frame, including a cold offline arrival.
       if(ms<0||!Number.isFinite(ms))struck=false
@@ -90,9 +93,8 @@ export function beats(page,recording){
         const rounding=kind==='flow'?0:480
         const close=ease(ms,rounding-125,rounding+110)
         const fade=ease(ms,rounding+1170,rounding+1660)
-        const delayed=press&&document.documentElement.classList.contains('screening')
         const open=press&&!delayed?ease(ms,press.openAt,press.openAt+490):fade
-        lead.style.setProperty('--presence',(1-close+open)*(delayed?1-ease(clock,13500,13840)+ease(clock,20160,20620):1))
+        lead.style.setProperty('--presence',(1-close+open)*(delayed?1-ease(responseTime,1400,1740)+ease(responseTime,8060,8520):1))
         blast.style.setProperty('--presence',close*(1-fade))
         blast.style.setProperty('--zoom',1+.19*(1-ease(ms,rounding,rounding+360))+.075*open)
         canvas.style.opacity=String(.12+.88*ease(ms,0,kind==='flow'?150:980))
@@ -108,14 +110,13 @@ export function beats(page,recording){
         appear(body,ease(ms,1570,1990))
       }else if(body)appear(body,ease(ms,typed?0:280,typed?450:690))
       for(const [i,link] of rows.entries()){
-        const delayed=press&&document.documentElement.classList.contains('screening')
-        const start=(delayed?20800:replyStart)+i*840
-        const v=ease(delayed?clock:ms,start,start+380)
+        const start=(delayed?8700:replyStart)+i*840
+        const v=ease(responseTime,start,start+380)
         appear(link,v,20)
         link.style.visibility=v>0?'visible':'hidden'
       }
       if(label){
-        const v=press&&document.documentElement.classList.contains('screening')?ease(clock,20490,20820):ease(ms,replyStart-310,replyStart+20)
+        const v=delayed?ease(responseTime,8390,8720):ease(ms,replyStart-310,replyStart+20)
         appear(label,v,4)
         label.style.visibility=v>0?'visible':'hidden'
       }

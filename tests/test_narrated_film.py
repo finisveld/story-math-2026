@@ -85,17 +85,19 @@ class VoicePlan(unittest.TestCase):
         for cut, voice, counts, offsets in [
                 ('full', film.full_voice, (153, 135),
                  [300, 10500, 19300, 31200, 41600]),
-                ('short', film.short_voice, (63, 58), [200, 8200, 15000, 24800, 33400])]:
+                ('short', film.short_voice, (64, 59), [200, 7300, 15000, 24800, 33400])]:
             for lang, count in zip(('zh', 'en'), counts):
                 takes, at, duration = voice.prepare(lang)
                 self.assertEqual(count, len(takes))
                 self.assertEqual(len({t['file'] for t in takes}), count)
                 self.assertEqual([t['start']-at['censorship'] for t in takes if t['scene']=='censorship'], offsets)
-                self.assertEqual([t['start']-at['unity'] for t in takes if t['scene']=='unity'], [360, 6690, 14500])
+                self.assertEqual([t['start']-at['unity'] for t in takes if t['scene']=='unity'], [360, 6690, 11400])
                 self.assertEqual(takes[-1]['scene'], 'unity')
                 if cut == 'short':
                     self.assertEqual(at['first-pages'], 48000)
                     self.assertEqual(takes[9]['start'], 48100)
+                    curve = [t['start']-at['cohomology'] for t in takes if t['scene']=='cohomology']
+                    self.assertEqual(curve, [6020, 12470])
                 else:
                     for scene, offset in [('exam', 18200), ('avalanche', 10800)]:
                         last = [t for t in takes if t['scene'] == scene][-1]

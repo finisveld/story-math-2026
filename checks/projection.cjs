@@ -56,7 +56,7 @@ async function check(browser,cut,en){
   }
   // The reprise must hold a readable subject through the cut. The body of
   // the announcement is visible on its first frame, before the italic reveal.
-  for(const offset of [-3340,-3200,1,1100,2290]){
+  for(const offset of [-2140,-1900,1,1100,2290]){
     await seek(at.riemann+offset)
     const selector=offset<0?'#inbox-return .held-title':'#riemann .declaration'
     const visible=await page.locator(selector).evaluate(el=>{
@@ -67,7 +67,7 @@ async function check(browser,cut,en){
     assert.ok(visible,'press handoff '+file+' '+offset)
   }
   // A direct seek or reversal must not put the opening quote behind the two replies.
-  for(const [offset,expected] of [[15100,'first'],[18500,'second'],[15100,'first']]){
+  for(const [offset,expected] of [[12870,'first'],[16270,'second'],[12870,'first']]){
     await seek(at.riemann+offset)
     const visible=await page.locator('#riemann .bulletin').evaluate(el=>{
       const active=[...el.querySelectorAll('.declaration,.echo')].filter(line=>
@@ -75,9 +75,11 @@ async function check(browser,cut,en){
       return active.map(line=>line.dataset.screening??'announcement')
     })
     assert.deepEqual(visible,[expected],file+' reaction at '+offset)
+    const opacity=await page.locator('#riemann .lead').evaluate(el=>Number(getComputedStyle(el).opacity))
+    assert.ok(opacity<.01,file+' article behind reaction at '+offset)
   }
   assert.equal(at.reciprocity-at.seven,cut==='full'?106620:68600)
-  assert.equal(timing.duration,cut==='full'?1342800:660100)
+  assert.equal(timing.duration,cut==='full'?1318000:638200)
   // Long holds need a change on screen. Keep the complete reading with its evidence.
   const stills=await page.locator('main section').evaluateAll(sections=>sections
     .filter(s=>Number(s.dataset.hold)>=8000&&!s.matches(
@@ -138,7 +140,7 @@ async function check(browser,cut,en){
       const live=await page.locator('#'+id+' figure '+(id==='arithmetic'?'circle[opacity="1"]':'path')+':not(.unfilled)').count()
       assert.equal(live,n,id+' at '+t)
     }
-    for(const [id,offset,edges] of [['unit-distance',8200,4],['unit-distance',13400,4],
+    for(const [id,offset,edges] of [['unit-distance',8200,4],['unit-distance',10300,4],
       ['unit-distance-detail',180,4],['unit-distance-detail',1370,5],['unit-distance-detail',2870,5]]){
       await seek(at[id]+offset)
       const state=await page.locator('#plane').evaluate(board=>{

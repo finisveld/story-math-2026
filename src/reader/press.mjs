@@ -8,7 +8,7 @@ export function createReprise(scene){
   const replies=Array.from(pile.querySelectorAll('.dispatch'))
   const cards=replies.map((el,i)=>{
     const phase=i/(replies.length-1)
-    const start=1180+3770*phase
+    const start=780+2280*phase
     return {el,start,duration:270-125*phase,turn:i%2?-1:1}
   })
   const before=pile.querySelector('.past-sheet')
@@ -16,27 +16,27 @@ export function createReprise(scene){
   const elapsed=after.querySelector('.elapsed')
   const title=pile.querySelector('.held-title')
   const beats=[
-    ['.interview .dateline',5980,6340],
-    ['.interview .speaker',6100,6470],
-    ['.estimate',6330,6790],
-    ['.estimate b',6490,6770],
-    ['.original',6610,7010],
-    ['.reply-sheet .dateline',10600,10950],
-    ['.reply-sheet .speaker',10750,11180],
-    ['.today span',11380,11530],
-    ['.today strong',11950,12200],
+    ['.interview .dateline',3480,3760],
+    ['.interview .speaker',3580,3860],
+    ['.estimate',3710,4050],
+    ['.estimate b',3860,4050],
+    ['.original',3920,4240],
+    ['.reply-sheet .dateline',7040,7320],
+    ['.reply-sheet .speaker',7160,7500],
+    ['.today span',7650,7810],
+    ['.today strong',8140,8380],
   ].map(([selector,start,end])=>({el:pile.querySelector(selector),start,end}))
   function paint(t){
     // Hold the title in the center from the reply to the original statement.
     // An infinite clock restores the regular reading page.
-    title.hidden=!(t>=15600&&Number.isFinite(t)&&document.documentElement.classList.contains('screening'))
-    const active=t>=1180
-    const show=ease(t,12750,13100)
+    title.hidden=!(t>=9840&&Number.isFinite(t)&&document.documentElement.classList.contains('screening'))
+    const active=t>=780
+    const show=ease(t,8630,8950)
     index.style.setProperty('--shown',show)
     pile.toggleAttribute('data-rolling',active)
     if(!active)return
-    pile.style.setProperty('--night',ease(t,2260,3850))
-    const part=ease(t,5780,6370)
+    pile.style.setProperty('--night',ease(t,1380,2450))
+    const part=ease(t,3350,3790)
     pile.style.setProperty('--shade',part)
     for(const {el,start,duration,turn} of cards){
       if(t<start){el.style.visibility='hidden';continue}
@@ -45,10 +45,10 @@ export function createReprise(scene){
       el.style.opacity=1-f
       el.style.transform='translate(-50%,-50%) translate('+turn*f*9+'cqw,'+(-f*21+turn*part*7)+'cqh) rotate(calc(var(--tilt) + '+turn*(8*f+3*part)+'deg)) scale('+(1+.33*f-.055*part)+')'
     }
-    const push=ease(t,8870,9520)
-    const lift=ease(t,10410,10830)
+    const push=ease(t,5860,6440)
+    const lift=ease(t,6980,7250)
     elapsed.style.opacity=1-lift
-    elapsed.style.transform='translateY('+(-lift*25)+'%) scale('+(1.18-.18*ease(t,9170,9650))+')'
+    elapsed.style.transform='translateY('+(-lift*25)+'%) scale('+(1.18-.18*ease(t,6070,6520))+')'
     before.style.transform='translateX('+(-100*push)+'%)'
     after.style.transform='translateX('+(100*(1-push))+'%)'
     for(const {el,start,end} of beats){
@@ -57,7 +57,7 @@ export function createReprise(scene){
       el.style.transform='translateY('+(1-k)*.19+'em)'
     }
   }
-  return {paint,typed:false,tail:13150}
+  return {paint,typed:false,tail:9000}
 }
 
 // The announcement precedes the typed title. Reactions only start after
@@ -89,11 +89,12 @@ export function createPress(scene){
     lead.style.setProperty('--news-scale',1+(scale-1)*distance)
     lead.style.setProperty('--news-label',1-ease(t,0,320)+ease(dt,land+160,clearAt))
   }
+  const responsesAt=9870
   function frame(t,ms){
     place(t)
     // The quoted response follows the entire announcement, even on a cold seek.
     const late=document.documentElement.classList.contains('screening')
-    if(late&&ms>=0)ms=t-12100
+    if(late&&ms>=0)ms=t-responsesAt
     const active=t>=0&&(t<intro||ms>=1740&&ms<8520)
     bulletin.toggleAttribute('data-rolling',active)
     if(!active)return
@@ -117,5 +118,5 @@ export function createPress(scene){
   observer.observe(scene)
   observer.observe(title)
   fit()
-  return {intro,linePause,frame,openAt:8300,replyStart:8940}
+  return {intro,linePause,frame,openAt:8300,replyStart:8940,responsesAt}
 }

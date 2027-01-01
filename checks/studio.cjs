@@ -58,7 +58,7 @@ async function main(){
      }
    }
    for(const [name,offset] of [['unit-reveal',1200],['current',4750],['kakeya',1450],
-     ['inbox-return',650],['inbox-return',3150],['inbox-return',5500],['inbox-return',7620],['inbox-return',9160],['inbox-return',9950],['inbox-return',11650],['inbox-return',13300],
+     ['inbox-return',650],['inbox-return',2100],['inbox-return',3300],['inbox-return',4520],['inbox-return',6150],['inbox-return',6610],['inbox-return',7900],['inbox-return',9200],
      ['riemann',1200],['riemann',2650],['riemann',3380],['riemann',7880],['riemann',11050],['riemann',13900]]){
      const ms=times[name]+offset
      await seek(ms)

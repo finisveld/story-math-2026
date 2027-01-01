@@ -1132,7 +1132,8 @@
       "We’d like to read all these counts as information about a single object."
     ],
     "shortVoice": [
-      "One curve. Seven dots on each of the last two grids. Do they match?"
+      "Draw the same curve using remainders modulo three, five and seven.",
+      "Seven points in each of the last two grids. Are they in the same places?"
     ]
   },
   "coefficient": {

@@ -8,9 +8,9 @@ const joins={
   jacobian:890, perfect:950, honors:1020, 'more-awards':970, critical:1190,
   lattice:900, pressure:1180, century:860, closed:640, penalty:930, collatz:1140,
   october:1240, why:1050, tensor:1540, rank:1420,
-  footnote:820, curve:1160, party:1250, 'unit-distance':4200, 'unit-distance-detail':1380,
+  footnote:820, curve:1160, party:1250, 'unit-distance':2600, 'unit-distance-detail':1380,
   'unit-reveal':1450, product:840, philadelphia:820, kinetic:1250, current:1600,
-  routes:1160, papers:4200, 'papers-detail':1040, 'inbox-return':3100, riemann:2200,
+  routes:1160, papers:4200, 'papers-detail':1040, 'inbox-return':1800, riemann:2200,
   unforced:1130, cohomology:3100, shtuka:520, everything:520, unity:2000,
   letter:1650, calendar:1720, 'last-line':0, 'year-2027':0, 'last-d':360,
   'last-e':360, 'last-f':360, 'last-g':360, 'last-h':360

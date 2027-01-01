@@ -16,7 +16,7 @@ OPEN = [('arithmetic', 3180), ('words', 7860), ('steps', 11950), ('steps', 14640
 # without invalidating the existing readings of names or the shared pickups.
 CENSORSHIP = [
     (200, 'censorship-1'),
-    (8200, 'censorship-2'),
+    (7300, 'censorship-2'),
     (15000, 'censorship-3'),
     (24800, 'censorship-4'),
     (33400, 'censorship-5'),
@@ -26,10 +26,10 @@ MANDARIN = {
     'footnote': [(420, '11-footnote')],
     'exam': [(470, '12-exam'), (7150, '13-exam')],
     'curve': [(210, 'cut-curve-short')],
-    'unit-distance': [(520, '15-unit-distance'), (17500, '16-unit-distance'), (24500, '17-unit-distance')],
+    'unit-distance': [(520, '15-unit-distance'), (12500, '16-unit-distance'), (19500, '17-unit-distance')],
     'unit-reveal': [(410, '18-unit-reveal')],
     'product': [(200, 'cut-product-short')],
-    'philadelphia': [(510, '20-philadelphia'), (11500, '21-philadelphia')],
+    'philadelphia': [(510, '20-philadelphia'), (7500, '21-philadelphia')],
     'kinetic': [(440, '22-kinetic')],
     'critical': [(330, '23-critical'), (7030, '24-critical')],
     'current': [(510, '25-current')],
@@ -39,7 +39,7 @@ MANDARIN = {
     'withdrawn': [(750, '30-withdrawn'), (6400, '31-withdrawn')],
     'kakeya': [(340, 'cut-kakeya')],
     'unforced': [(210, 'cut-unforced')],
-    'riemann': [(120, '36-riemann'), (6830, '37-riemann'), (13720, '38-riemann')],
+    'riemann': [(120, '36-riemann'), (6830, '37-riemann'), (10900, '38-riemann')],
     'why': [(250, 'cut-why')],
     'december': [(640, '40-december')],
     'sphere-four': [(340, '41-sphere-four')],
@@ -47,7 +47,7 @@ MANDARIN = {
     'beal': [(530, '43-beal')],
     'rank': [(240, '44-rank'), (7670, '45-rank')],
     'avalanche': [(1640, '46-avalanche')],
-    'cohomology': [(12470, 'cut-cohomology-short')],
+    'cohomology': [(6020, 'curve-remainders'), (12470, 'curve-compare')],
     'coefficient': [(120, 'cut-coefficient')],
     'seven': [(160, 'dec31-seven-1')],
     'stability': [(240, 'dec31-stability-1')],
@@ -56,7 +56,7 @@ MANDARIN = {
     'reciprocity': [(200, 'cut-reciprocity-short')],
     'shtuka': [(550, '50-shtuka'), (7950, '51-shtuka')],
     'triple': [(2130, '52-triple'), (11690, '53-triple')],
-    'unity': [(360, '54-unity-grader'), (6690, '55-unity-workbooks'), (14500, 'unity-problems')],
+    'unity': [(360, '54-unity-grader'), (6690, '55-unity-workbooks'), (11400, 'unity-problems')],
 }
 
 ENGLISH_CUES = {
@@ -64,10 +64,10 @@ ENGLISH_CUES = {
     'footnote': [(420, '11-footnote')],
     'exam': [(260, 'cut-exam')],
     'curve': [(210, 'cut-curve-short')],
-    'unit-distance': [(520, '14-unit-distance'), (16700, '15-unit-distance-reading'), (24200, '16-unit-distance-reading')],
+    'unit-distance': [(520, '14-unit-distance'), (11700, '15-unit-distance-reading'), (19200, '16-unit-distance-reading')],
     'unit-reveal': [(410, '17-unit-reveal')],
     'product': [(200, 'cut-product-short')],
-    'philadelphia': [(510, '19-philadelphia'), (11500, '20-philadelphia')],
+    'philadelphia': [(510, '19-philadelphia'), (7500, '20-philadelphia')],
     'kinetic': [(440, '21-kinetic-reading')],
     'critical': [(360, '22-critical')],
     'current': [(320, 'cut-current-short')],
@@ -77,7 +77,7 @@ ENGLISH_CUES = {
     'withdrawn': [(510, '28-withdrawn')],
     'kakeya': [(340, 'cut-kakeya')],
     'unforced': [(210, 'cut-unforced')],
-    'riemann': [(120, '32-riemann-reading-name'), (6530, '33-riemann'), (13700, '34-riemann')],
+    'riemann': [(120, '32-riemann-reading-name'), (6530, '33-riemann'), (11600, '34-riemann')],
     'why': [(250, 'cut-why')],
     'december': [(460, 'cut-december-short')],
     'sphere-four': [(340, '37-sphere-four')],
@@ -85,7 +85,7 @@ ENGLISH_CUES = {
     'beal': [(530, '39-beal')],
     'rank': [(770, 'cut-rank-short')],
     'avalanche': [(1640, '41-avalanche')],
-    'cohomology': [(12470, 'cut-cohomology-short')],
+    'cohomology': [(6020, 'curve-remainders'), (12470, 'curve-compare')],
     'coefficient': [(120, 'cut-coefficient')],
     'seven': [(160, 'dec31-seven-1')],
     'stability': [(240, 'dec31-stability-1')],
@@ -94,7 +94,7 @@ ENGLISH_CUES = {
     'reciprocity': [(200, 'cut-reciprocity-short')],
     'shtuka': [(500, '45-shtuka')],
     'triple': [(2130, '46-triple'), (11690, '47-triple')],
-    'unity': [(360, '48-unity-grader'), (6690, '49-unity-workbooks'), (14500, 'unity-problems')],
+    'unity': [(360, '48-unity-grader'), (6690, '49-unity-workbooks'), (11400, 'unity-problems')],
 }
 
 
