@@ -1,4 +1,5 @@
-// Run the optional silent-picture exporter against the same offline rehearsal as Play.
+// Capture exactly the offline rehearsal used by Play.
+import {defineStory,readerRegions,storyEditions,storyEdition,spliceStory} from '@finisveld/web-film/story'
 import {createHash, randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -33,6 +34,8 @@ async function measure(entry, viewport) {
           !s.querySelector('canvas,video'))
       return {
         clock: window.mathTiming(),
+        layout: Array.from(document.querySelectorAll('main section')).filter(s=>!s.hidden).map(s=>
+          [s.id,s.offsetTop,s.offsetHeight,s.firstElementChild.offsetHeight]),
         dwell: Object.fromEntries(sections.map(s => [s.id,Number(s.dataset.hold)]))
       }
     })
@@ -42,9 +45,8 @@ async function measure(entry, viewport) {
 }
 
 export default async function film({variant = 'zh-full', quality = 'master'} = {}) {
-  if (!/^(zh|en)-(short|full|narrated-short)$/.test(variant))
-    throw Error('Choose zh or en with -full, -short or -narrated-short')
-  const [lang, cut] = variant.split('-')
+  const editions = [...storyEditions,'zh-narrated-short','en-narrated-short']
+  const {lang,cut} = storyEdition(variant,editions)
   const filename = 'math-2026-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '') + '.html'
   const entry = resolve(root,process.env.MATH_READERS || '.renders',filename)
   const {width,height,pageOptions,filmStyle} = profile(quality === 'preview')
@@ -64,13 +66,25 @@ export default async function film({variant = 'zh-full', quality = 'master'} = {
       renameSync(temp,sheet)
     } finally { rmSync(temp,{force:true}) }
   }
-  const {clock,dwell} = JSON.parse(readFileSync(sheet,'utf8'))
+  const {clock,dwell,layout} = JSON.parse(readFileSync(sheet,'utf8'))
   const {intro,...timeline} = pictureTimeline(clock,dwell,cut === 'narrated')
-  return {
-    name:'math-2026', entry, query:'studio&film', adapter:'scripts/web-film.browser.js',
-    inputs:[sheet,'scripts/film-profile.json'], width,height,viewport,...timeline,
-    data:{lang,clock,filmStyle,intro}
+  const html = readFileSync(entry,'utf8')
+  const regions = []
+  for (const id of ['rank','steps']) {
+    if (!timeline.shots.some(shot=>shot.id===id)) continue
+    const start = html.indexOf('<section id="'+id+'"')
+    const stop = html.indexOf('</section>',start)
+    if (start<0 || stop<=start) throw Error('Expected a bounded reader section for '+id)
+    regions.push(...readerRegions(html,id,start,stop))
   }
+  const picture = defineStory({
+    namespace:'finisveld/math-2026',name:'math-2026',variant,editions, entry, query:'studio&film', adapter:'scripts/web-film.browser.js',
+    inputs:['scripts/film-profile.json'], width,height,viewport,...timeline,
+    data:{lang,clock,filmStyle,intro}
+  },{root,layout,regions})
+  if (!intro) return picture
+  // Import the body from the ordinary cut, including its original sample phase.
+  return spliceStory(picture,await film({variant:lang+'-short',quality}),'first-pages')
 }
 
 // Match the existing recorder's absolute source frame grid. Only the narrated

@@ -7,7 +7,8 @@
   "scripts": {
     "build": "astro build && node scripts/portable.mjs",
     "film:prepare": "astro build --outDir .web-film/dist && node scripts/portable.mjs .web-film/dist .web-film/editions",
-    "film:picture": "MATH_READERS=.web-film/editions node ../../tools/web-film/dist/cli.js",
+    "film:picture": "MATH_READERS=.web-film/editions web-film",
+    "film:scope": "node checks/web-film-scope.mjs",
     "film:check": "MATH_READERS=.web-film/editions node checks/web-film.mjs",
     "build:web": "node scripts/web.mjs",
     "build:offline": "yarn build && python scripts/package_reader.py",
@@ -21,12 +22,17 @@
     "check:projection": "node checks/projection.cjs",
     "check:typesetting": "node checks/typesetting.cjs",
     "check:studio": "node checks/studio.cjs",
-    "check:english": "node checks/english.cjs"
+    "check:english": "node checks/english.cjs",
+    "film:plan": "yarn film:picture plan --changes",
+    "film:dev": "yarn film:picture dev --quality preview",
+    "film:proof": "yarn film:picture proof"
   },
   "dependencies": {
     "astro": "^7.5.0"
   },
   "devDependencies": {
-    "playwright-core": "1.66.1"
+    "@finisveld/web-film": "file:./vendor/web-film-0.2.0-d181a09c5edf9fbe.tgz",
+    "playwright-core": "1.66.1",
+    "seek2mp4": "0.2.12"
   }
 }

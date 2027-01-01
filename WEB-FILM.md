@@ -1,38 +1,51 @@
-# Web Film capture
+# Web Film for Mathematics
 
-Use the [Web Film CLI](https://github.com/finisveld/web-film) for silent pictures. Install it at `../../tools/web-film` and run `npm ci`, `npm run build` and `npm run setup` there. Install the reader dependencies with `yarn install --immutable` here. The Yarn shortcuts use that checkout directly. A global installation is optional.
+Keep the reader as the source of poses, typography and timing. [The project config](web-film.config.mjs) measures the offline page with Chrome, preserves a 1920 × 1080 CSS layout and passes the measured clock to the [capture adapter](scripts/web-film.browser.js). Playback, seeking and capture share `mathDirectorFrame`.
 
-## Review a shot
+## Local framework
 
-Run these commands from the story root. Repeat `film:prepare` after source changes. It builds to `.web-film/dist` and `.web-film/editions`, leaving the ordinary readers, public builds and production sound inputs in place. Finish preparing a revision before capturing it.
+Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) package under `vendor/` and locks its dependencies, including seek2mp4. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
+
+For an agent, start with the installed `node_modules/@finisveld/web-film/skills/web-film/SKILL.md` and `yarn film:picture schema --json`. Use `status --json` for compact planning. Adjust `--limit` for a larger list. Use `cache explain <shot> --json` for individual block decisions. Frames are zero-based. With a shot, `--from`, `--to` and `--frames` use offsets within that shot. Ranges exclude the end. Receipts report absolute positions.
+
+Use `--quality preview` for 1920 × 1080 layout checks. The default capture profile is 3840 × 2160. Render reusable proofs with the same quality, encoder, worker count, raster mode and block duration as the master. The default grid starts at each shot and uses two-second blocks. A proof may also encode its partial boundaries. Plans and proofs never turn a preview into master footage.
+
+Run `yarn film:picture cache stats --json` to see the machine-local store and limits. It is shared by trusted projects on this machine. Use `cache pin <manifest>` to retain selected builds and `cache prune` for a dry run. The project keeps portable editions, local receipts, proof clips and screenings in the ignored `.web-film/` tree. Repeat an interrupted job to use its completed batches. Never add the cache or generated movies to Git. To test an SDK checkout locally, set the appropriate reader folder and run its built CLI with `-c web-film.config.mjs`. The config itself still imports the pinned SDK.
+
+A verification mismatch exits nonzero and leaves the dense reference at the requested output. Inspect `comparison.first` and `fallback`. A previously compared range has a `lastDecoded` record for the exact input revision. Cached bytes and verification reports are technical evidence. Editorial review and publication remain separate decisions.
+
+## Work on a shot
+
+Run these commands from the story root. Repeat `film:prepare` after reader changes. It builds isolated pages under `.web-film/editions/`. Keep the regular readers and their reviewed movies in place.
 
 ```powershell
 yarn film:prepare
-yarn film:check
-yarn film:picture plan --variant zh-full
-yarn film:picture frame rank --at 2 --variant en-full --quality preview
-yarn film:picture render --shot rank --handles 24 --variant zh-short --quality preview
-yarn film:picture verify --shot rank --variant zh-full --incremental --json
-yarn film:picture render --shot rank --variant zh-full --incremental --json
+yarn film:picture status --variant zh-full --json
+yarn film:picture cache explain rank --variant zh-full --json
+yarn film:picture frames rank --variant zh-full --frames 0,60,120 --json
+yarn film:proof rank --variant zh-full --handles 15 --json
+yarn film:picture verify steps --variant zh-full --json
+yarn film:picture warm --variant zh-full --changed --limit 1 --json
+yarn film:proof --variant zh-full --changed --limit 1 --json
 ```
 
-`zh-full`, `en-full`, `zh-short` and `en-short` select the four editions. Omit `--shot` for a whole picture. Use `--quality master` for 3840 × 2160 and `--quality preview` for 1920 × 1080. Both preserve the director's 1920 × 1080 CSS layout. Outputs and cached blocks live in `.web-film/`. A bundled reader edit invalidates its visual cache. Reuse an output only with its matching clock.
+Choose `zh-full`, `en-full`, `zh-short` or `en-short` for the regular editions. Use `zh-narrated-short` or `en-narrated-short` for the [48-second narrated opening](scripts/short-opening.cjs). The first 1,440 frames follow the voice edit and its own title treatment. From `first-pages` onward the body reuses the regular short edition's original samples and cache keys. The importer checks the remaining clock, chapter boundaries and holds. A dense comparison uses the complete edited reader across the splice.
 
-## Keep the clocks together
+Use `yarn film:dev rank --variant zh-full` for a simple local playback view. For editorial rehearsal, follow the actual reader in the [project workflow](README.md). Use `MATH_READERS` with the bare CLI to select a different reader folder.
 
-The [config](web-film.config.mjs) measures the selected offline reader with Chrome. The [adapter](scripts/web-film.browser.js) checks language, density, duration and every cue in Electron. Both recorders use `mathDirectorFrame(ms,true)` to apply the same pose immediately. The compositor handles paint. Ordinary rehearsal still waits for the display.
+## Check the change
 
-`film:check` compares the first, middle and last pictures of every declared hold across four editions in Chrome. It also compares normal seeks and immediate reverse seeks. These samples help locate suspect holds. Use `verify` for every decoded frame in a selected passage.
+- `yarn film:check` compares first, middle and last poses of each declared hold and checks immediate and reverse seeks across the regular editions.
+- `yarn film:scope --video` checks the narrated clocks and body keys in both languages. It compares every decoded frame around each splice and perturbs a temporary copy of an English reader.
+- Only measured content inside `rank` and `steps` has local scope. Such a change invalidates the shot and both neighbors. A shared style, font, layout, clock or adapter change expands the scope. A new motion must be removed from the still set until its stationary intervals are known.
+- Keep the opening move, carets, year roll, reveals and transitions live. Inspect the actual first moving frame and verify any new hold or narrowed dependency. Sample the end of each changed cut.
 
-When a shot gains motion, remove its ID from the still set until its stationary intervals are known. Keep the first move, carets, year roll, reveals and transitions live. Verify both languages, both cuts, a reverse seek and the last frame before using new holds. A failed comparison retains the dense picture at the requested output and returns a failure code. Use a separate candidate path for screening.
+## Screen a narrated film
 
-## Narrated short
-
-Choose `zh-narrated-short` or `en-narrated-short` for the silent picture matching the [narrated opening](scripts/short-opening.cjs). Its 1,440 frames use the original edit and caption treatment. Body frames rejoin the reader at `first-pages`. The exporter rejects a changed join or duration. Use `zh-short` and `en-short` for the regular reading clock.
+Use the existing [narration workflow](README.md#film-masters) and the matching reader, projection sheet and approved takes. The new picture provider checks the measured cues and duration against `.checks/projection-<cut>.json`. Resolve a mismatch by rebuilding the matching reader and projection sheet. Keep the paid recording switch separate.
 
 ```powershell
-yarn film:picture verify --variant zh-narrated-short --from 1350 --to 1650 --quality preview
-yarn film:picture frame steps --variant en-narrated-short --at 3.5 --quality preview
+node scripts/narrate.mjs zh short --picture web-film --candidate --encoder nvenc --workers 2
 ```
 
-To use a production reader from `.renders/`, call `node ../../tools/web-film/dist/cli.js` directly. Set `MATH_READERS` to select a different folder. Use matching readers and `node checks/projection.cjs` with the [narration workflow](README.md#film-masters) for the finished movie with audio, chapters and captions. The picture command never installs a finished master.
+This produces a local 4K screening in `.web-film/screenings/zh-short/`, including the opening, captions, chapter sheet and receipts. Use `en` or `full` as needed. Choose `--encoder x264` for software encoding. The story still owns the sound mix, text, subtitle checks, chapter marks and delivery checks. Omit `--picture` for the existing recorder. Keep `--candidate` on review jobs to protect the destinations of the ordinary narration workflow.

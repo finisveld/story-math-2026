@@ -35,9 +35,17 @@ def record(lang, missing):
         mark.unlink()
 
 
-def visual_inputs(profile, cut, lang, software):
+def visual_inputs(profile, cut, lang, software, web_film=False):
     edition = 'reader' if cut == 'full' else 'short'
     reader = OUT/('math-2026-' + edition + ('-en' if lang == 'en' else '') + '.html')
+    if web_film:
+        paths = [ROOT/'.web-film/editions'/reader.name, ROOT/'web-film.config.mjs', ROOT/'yarn.lock',
+                 ROOT/'scripts/web-film.browser.js', ROOT/'scripts/web-film-picture.mjs',
+                 ROOT/'scripts/film-profile.cjs', ROOT/'scripts/film-profile.json',
+                 ROOT/'scripts/short-opening.cjs', ROOT/f'.checks/projection-{cut}.json']
+        return dict(provider='web-film', cut=cut, lang=lang, fps=FPS, software=software,
+                    workers=int(os.environ.get('FILM_WORKERS', 2)), raster=os.environ.get('SEEK2MP4_GPU_RASTER', '0'),
+                    sources={str(p.relative_to(ROOT)): digest(p) for p in paths})
     return dict(cut=cut, lang=lang, fps=FPS, software=software,
                 projection=digest(ROOT/f'.checks/projection-{cut}.json'),
                 body=profile.revision(reader, 'full-frames.cjs'),
@@ -159,40 +167,57 @@ def finish(args, cut, folder, plan):
     lang = args.lang
     full = cut == 'full'
     stem = f'math-2026-{cut}-{lang}-moss'
-    audio, clock, files = soundtrack(folder, stem, lang, plan, full, args.film)
+    audio, clock, files = soundtrack(folder, stem, lang, plan, full, args.film or args.web_film)
     if args.audio_only:
         print('Audition ready', audio/(stem+'.mp3'), flush=True)
         return
 
     profile = FilmProfile(args.preview)
-    inputs = visual_inputs(profile, cut, lang, args.software)
+    inputs = visual_inputs(profile, cut, lang, args.software, args.web_film)
     receipt = folder/(profile.cache('picture')+'.json')
     destination = folder if args.preview else OUT
+    if args.candidate:
+        destination = ROOT/'.web-film/screenings'/f'{lang}-{cut}'
+        destination.mkdir(parents=True, exist_ok=True)
+        receipt = destination/'picture.json'
     movies = {}
     for opening in ([False] if full else [True, False]):
         name = (('opening-preview' if opening else 'preview') if args.preview else
                 stem+('-opening' if opening else ''))+'.mp4'
         movies[opening] = reusable_picture(profile, inputs, destination/name, receipt,
                                            INTRO if opening else clock['duration'])
-    capture(folder, profile, inputs, args.preview, opening=not full and not movies[True],
-            body=not movies[False])
+    if not args.web_film:
+        capture(folder, profile, inputs, args.preview, opening=not full and not movies[True],
+                body=not movies[False])
     captions = (OUT if audio == folder else audio)/(stem+'.srt')
     with tempfile.TemporaryDirectory(dir=folder, prefix='screening-') as temp:
         stage = Path(temp)
         results = []
+        web_picture = stage/'web-film.mp4'
+        if args.web_film and not all(movies.values()):
+            subprocess.run(['node', 'scripts/web-film-picture.mjs', lang, cut,
+                            'preview' if args.preview else 'master',
+                            'x264' if args.software else 'nvenc', web_picture, str(clock['duration'])],
+                           cwd=ROOT, check=True)
         for opening, previous in movies.items():
             result = encode(folder, lang, clock, opening, args.software, full=full,
-                            preview=args.preview, staging=stage, picture=previous, audio=audio,
+                            preview=args.preview, staging=stage, picture=previous or (web_picture if args.web_film else None), audio=audio,
                             captions=captions)
             verify_export(result, captions, opening, clock['duration'])
             results.append(result)
-        if inputs != visual_inputs(profile, cut, lang, args.software):
+        if inputs != visual_inputs(profile, cut, lang, args.software, args.web_film):
             raise ValueError('Picture inputs changed during rendering. Run the voice command again.')
         current = (full_voice if full else short_voice).prepare(lang)
         if sound_inputs(folder, *current) != json.loads((audio/'ready.json').read_bytes())['inputs']:
             raise ValueError('Recordings changed during rendering. Run the voice command again.')
         pairs = []
-        if not args.preview:
+        if args.candidate:
+            shutil.copy2(captions, stage/(stem+'.srt'))
+            pairs.extend([(stage/'chapters.txt', destination/'chapters.txt'),
+                          (stage/(stem+'.srt'), destination/(stem+'.srt'))])
+            if web_picture.exists():
+                pairs.append((stage/'web-film.mp4.json', destination/'web-film.json'))
+        elif not args.preview:
             if audio != folder:
                 pairs.extend((audio/n, (OUT if n.startswith(stem) else folder)/n) for n in files+['ready.json'])
             pairs.append((stage/'chapters.txt', folder/'chapters.txt'))
@@ -215,6 +240,8 @@ def main(cut, argv=None):
     target.add_argument('--audio-only', action='store_true', help='Stop after the audition and mix')
     target.add_argument('--preview', action='store_true', help='Render a 1080p rehearsal in the cache')
     parser.add_argument('--software', action='store_true', help='Use libx264 instead of NVENC')
+    parser.add_argument('--web-film', action='store_true', help='Use the prepared Web Film edition')
+    target.add_argument('--candidate', action='store_true', help='Keep the 4K screening outside reviewed exports')
     args = parser.parse_args(argv)
     if args.audio_only and args.film:
         parser.error('Choose either --audio-only or --film')

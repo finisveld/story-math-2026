@@ -11,18 +11,24 @@ export function command(args) {
   const flag = {type: 'boolean'}, string = {type: 'string'}
   const {positionals, values} = parseArgs({args, allowPositionals: true, options: {
     submit: flag, 'listen-only': flag, preview: flag, prepare: flag,
-    workers: string, encoder: string, python: string
+    workers: string, encoder: string, python: string, picture:string, candidate:flag
   }})
   const [lang, cut] = positionals
   if (positionals.length !== 2 || !['zh', 'en'].includes(lang) || !['short', 'full'].includes(cut))
-    throw Error('Usage: node scripts/narrate.mjs <zh|en> <short|full> [--submit] [--listen-only | --preview]')
+    throw Error('Usage: node scripts/narrate.mjs <zh|en> <short|full> [--picture web-film|legacy] [--candidate | --listen-only | --preview] [--submit]')
   if (values.preview && values['listen-only']) throw Error('Choose listening or rehearsal')
   if (values.prepare && values.submit) throw Error('Preparation is offline')
   if (values.workers !== undefined && !/^(?:[1-9]|[12]\d|3[0-2])$/.test(values.workers))
     throw Error('Choose 1 to 32 capture workers')
   if (values.encoder !== undefined && !['x264', 'nvenc'].includes(values.encoder))
     throw Error('Choose x264 or nvenc')
+  if (values.picture && !['web-film','legacy'].includes(values.picture))
+    throw Error('Choose web-film or legacy as the picture provider')
+  if (values.candidate && (values.preview || values['listen-only'] || values.prepare))
+    throw Error('A candidate is a separate full-resolution screening')
   const argv = ['-X', 'utf8', 'scripts/'+cut+'_voice.py', lang]
+  if (values.picture==='web-film') argv.push('--web-film')
+  if (values.candidate) argv.push('--candidate')
   if (values.prepare) argv.push('--prepare')
   if (values.submit) argv.push('--record')
   if (values['listen-only']) argv.push('--audio-only')
