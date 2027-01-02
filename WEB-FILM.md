@@ -8,7 +8,9 @@ Run `yarn film:dev` and open the printed loopback URL. Studio starts the Astro d
 
 The [development adapter](src/director/live.mjs) reads chapter labels from the current contents, scene boundaries from the measured director clock, and paragraph and animation cues from the page. The untimed sources after the ending stay outside the sequence. Dragging the timeline, scrolling the monitor and reversing through a close-up use the same page. The development adapter is excluded from published and portable readers.
 
-Edit the hold or outgoing travel in seconds to millisecond precision. Save writes a [timing override](src/director/timing.json) for the active cut. The override applies to both languages, regular playback and the next build. Restoring both authored values removes the override. The final 25-second exchange stays fixed. A concurrent file change requires a reload before saving. A private mix is available only while all recorded cue times match the saved clock. Recheck sound, editorial timing and source material after an edit.
+Studio starts read-only. Select **Unlock** beside the project name and confirm **Unlock editing** to change a hold or outgoing travel in seconds to millisecond precision. **Lock** keeps a draft without saving. Saving or reloading locks the tab again.
+
+Save writes a [timing override](src/director/timing.json) for the active cut. The override applies to both languages, regular playback and the next build. Restoring both authored values removes the override. The final 25-second exchange stays fixed. A concurrent file change requires a reload before saving. A private mix is available only while all recorded cue times match the saved clock. Recheck sound, editorial timing and source material after an edit.
 
 Studio range exports rebuild the portable reader and verify its clock against the saved edit. Run `node checks/live-studio.mjs` for Chrome checks of scene navigation, local edits, scroll feedback and reverse seeks. Run `node checks/live-studio.mjs --portable` after a build for the four offline clock comparisons. The production review in `yarn film:prepare` also checks the approved timings and key frames.
 
