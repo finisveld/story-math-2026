@@ -47,7 +47,9 @@ test('the examples include only affine points, before counting the point at infi
 })
 
 test('the illustrations leave the full travel interval for the page camera',()=>{
-  assert.deepEqual(shotLength('shelves',11440),{hold:11440,travel:560})
+  assert.deepEqual(shotLength('shelves',11440),{hold:11440,travel:1100})
+  for(const [id,travel] of [['arithmetic',2600],['spheres',3090],['lattice',2400],['last-c',560]])
+    assert.equal(shotLength(id,0).travel,travel,id)
   assert.equal(shotLength('inbox-return',10200).travel,1800)
   assert.deepEqual(shotLength('unit-distance-detail'),{hold:15520,travel:1380})
   assert.deepEqual(shotLength('last-line',12100),{hold:12100,travel:0})

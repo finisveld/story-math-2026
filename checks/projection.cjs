@@ -78,8 +78,8 @@ async function check(browser,cut,en){
     const opacity=await page.locator('#riemann .lead').evaluate(el=>Number(getComputedStyle(el).opacity))
     assert.ok(opacity<.01,file+' article behind reaction at '+offset)
   }
-  assert.equal(at.reciprocity-at.seven,cut==='full'?106620:68600)
-  assert.equal(timing.duration,cut==='full'?1314400:631500)
+  assert.equal(at.reciprocity-at.seven,cut==='full'?109320:70760)
+  assert.equal(timing.duration,cut==='full'?1347500:645400)
   // Long holds need a change on screen. Keep the complete reading with its evidence.
   const stills=await page.locator('main section').evaluateAll(sections=>sections
     .filter(s=>Number(s.dataset.hold)>=8000&&!s.matches(

@@ -25,7 +25,7 @@ import voice_windows
 class TitleSound(unittest.TestCase):
     def test_year_opens_with_the_iris_and_fades_into_january(self):
         for at, title in [({'first-pages': short_cues.INTRO}, 51600),
-                          ({'year-2026': 187720, 'first-pages': 190120}, 187720)]:
+                          ({'year-2026': 192340, 'first-pages': 194740}, 192340)]:
             start, audio = short_film.year_bloom(at)
             self.assertEqual(start, title - 1810)
             self.assertEqual(audio.shape, (211200, 2))

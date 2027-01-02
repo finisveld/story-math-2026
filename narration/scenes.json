@@ -9,7 +9,7 @@
 {"shared":false,"id":"aime","links":[["openai.com","https://openai.com/index/learning-to-reason-with-llms/"]],"annual":[],"hold":10990},
 {"shared":false,"id":"variants","links":[["arxiv.org","https://arxiv.org/abs/2410.05229"]],"annual":[],"hold":4840},
 {"shared":true,"id":"inbox","links":[["arxiv.org","https://arxiv.org/abs/2501.12948v1"],["bilibili.com","https://www.bilibili.com/video/BV1b8AkePE7F/"]],"annual":[],"hold":10950,"shortHold":8550},
-{"shared":true,"id":"mail","links":[["bilibili.com","https://www.bilibili.com/video/BV1b8AkePE7F/"]],"annual":[],"hold":3600,"shortHold":2200},
+{"shared":true,"id":"mail","links":[["bilibili.com","https://www.bilibili.com/video/BV1b8AkePE7F/"]],"annual":[],"hold":1600},
 {"shared":false,"id":"spheres","links":[["deepmind.google","https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"]],"annual":[],"hold":11650},
 {"shared":true,"id":"gold","links":[["deepmind.google","https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"]],"annual":[],"hold":9800,"shortHold":9300},
 {"shared":false,"id":"gold-review","links":[["deepmind.google","https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"],["axios.com","https://www.axios.com/2025/07/21/openai-deepmind-math-olympiad-ai"]],"annual":[],"hold":9440},

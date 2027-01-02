@@ -44,23 +44,24 @@ for(const long of [true,false])test((long?'full':'short')+' keeps the questions,
     elapsed+=hold+travel
     if(id==='unit-distance'||id==='papers'){
       const close=shotLength(id+'-detail',undefined,!long)
-      assert.equal(travel,id==='unit-distance'?2600:2000)
+      assert.equal(travel,id==='unit-distance'?4200:2000)
       elapsed+=close.hold+close.travel
     }
   }
   const span=(a,b)=>starts.get(b)-starts.get(a)
   assert.equal(span('year-2026','first-pages'),2400)
-  assert.equal(elapsed,long?1314400:631500)
+  assert.equal(elapsed,long?1347500:645400)
   // The 30 fps reader, the splice and both muxers must use the same frame boundary.
   assert.equal(elapsed*30%1000,0)
   assert.equal(starts.get('arithmetic'),4700)
+  assert.equal(span('mail',long?'spheres':'gold'),2800)
   assert.equal(span('inbox-return','riemann'),12000)
   assert.equal(elapsed-starts.get('last-line'),25000)
-  assert.equal(span('seven','reciprocity'),long?106620:68600)
+  assert.equal(span('seven','reciprocity'),long?109320:70760)
   assert.equal(span('everything',long?'last-j':'triple'),3020)
   assert.equal(span('papers','unit-again'),10600)
   if(long){
-    assert.equal(starts.get('year-2026'),187720)
+    assert.equal(starts.get('year-2026'),192340)
     assert.equal(shotLength('footnote',0).travel,1860)
     assert.equal(shotLength('party',0).travel,shotLength('curve',0,true).travel)
     assert.equal(shotLength('more-awards',0).travel,shotLength('philadelphia',0,true).travel)
@@ -74,6 +75,8 @@ for(const long of [true,false])test((long?'full':'short')+' keeps the questions,
     assert.equal(starts.get('first-pages')*30%1000,0)
     // The title and January rule run at native speed through both cuts.
     const at=Object.fromEntries(starts)
+    assert.equal(opening.sourceTime(at,31650),at.mail+1600)
+    assert.ok(opening.sourceTime(at,32999)>at.gold-2)
     assert.equal(opening.sourceTime(at,49520),at['year-2026']-2080)
     assert.equal(opening.sourceTime(at,51600),at['year-2026'])
     assert.equal(opening.sourceTime(at,52800),at['first-pages']-1200)
@@ -81,7 +84,7 @@ for(const long of [true,false])test((long?'full':'short')+' keeps the questions,
     assert.equal(shotLength('footnote',0,true).travel,3120)
     assert.equal(span('footnote','exam'),13150)
     assert.equal(lengths.get('papers'),5300)
-    assert.equal(elapsed-starts.get('first-pages')+opening.length,564800)
+    assert.equal(elapsed-starts.get('first-pages')+opening.length,575600)
     for(const [,id,...marks] of opening.edit){
       assert.ok(marks.every(([,local])=>local<=lengths.get(id)),id)
     }
