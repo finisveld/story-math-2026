@@ -2,6 +2,16 @@
 
 Keep the reader as the source of poses, typography and timing. [The project config](web-film.config.mjs) measures the offline page with Chrome, preserves a 1920 × 1080 CSS layout and passes the measured clock to the [capture adapter](scripts/web-film.browser.js). Playback, seeking and capture share `mathDirectorFrame`.
 
+## Live Studio
+
+Run `yarn film:dev` and open the printed loopback URL. Studio starts the Astro development server with the actual reader and a 1920 × 1080 layout. It needs no portable build. To start at a particular scene, use `yarn film:dev rank`. Page source changes reload through Astro. Keep this local session private and use Ctrl+C to close both servers.
+
+The [development adapter](src/director/live.mjs) reads chapter labels from the current contents, scene boundaries from the measured director clock, and paragraph and animation cues from the page. The untimed sources after the ending stay outside the sequence. Dragging the timeline, scrolling the monitor and reversing through a close-up use the same page. The development adapter is excluded from published and portable readers.
+
+Edit the hold or outgoing travel in seconds to millisecond precision. Save writes a [timing override](src/director/timing.json) for the active cut. The override applies to both languages, regular playback and the next build. Restoring both authored values removes the override. The final 25-second exchange stays fixed. A concurrent file change requires a reload before saving. A private mix is available only while all recorded cue times match the saved clock. Recheck sound, editorial timing and source material after an edit.
+
+Studio range exports rebuild the portable reader and verify its clock against the saved edit. Run `node checks/live-studio.mjs` for Chrome checks of scene navigation, local edits, scroll feedback and reverse seeks. Run `node checks/live-studio.mjs --portable` after a build for the four offline clock comparisons. The production review in `yarn film:prepare` also checks the approved timings and key frames.
+
 ## Shortening the feature title
 
 Before trimming a static year hold, keep a copy of the prepared readers under a separate local directory. Set `MATH_TITLE_REFERENCE` to that directory for the full film command to reuse cached shots from January onward. The capture checks that only the year hold changed, the layout agrees, and the shift is a whole number of frames. Web Film checks the remaining shot boundaries and holds. Leave the variable unset for any other edit. The short films already splice their own opening into the short reader.
@@ -49,7 +59,7 @@ yarn film:proof --variant zh-full --changed --limit 1 --json
 
 Choose `zh-full`, `en-full`, `zh-short` or `en-short` for the regular editions. Use `zh-narrated-short` or `en-narrated-short` for the [54-second narrated opening](scripts/short-opening.cjs). The first 1,620 frames follow the voice edit and its own title treatment. From `first-pages` onward the body reuses the regular short edition's original samples and cache keys. The importer checks the remaining clock, chapter boundaries and holds. A dense comparison uses the complete edited reader across the splice.
 
-Use `yarn film:dev rank --variant zh-full` for a simple local playback view. For editorial rehearsal, follow the actual reader in the [project workflow](README.md). Use `MATH_READERS` with the bare CLI to select a different reader folder.
+Use `yarn film:dev --capture` for a prepared capture preview. The two narrated openings require the capture path. Use `MATH_READERS` with the bare CLI to select a different reader folder.
 
 ## Check the change
 

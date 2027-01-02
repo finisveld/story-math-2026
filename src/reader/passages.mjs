@@ -15,7 +15,7 @@ export function passages(page){
   const scenes=new Map()
   for(const section of page){
     const lines=[...section.querySelectorAll('[data-entrance]')]
-    if(lines.length)scenes.set(section.id,{lines,active:0,hold:Number(section.dataset.hold)})
+    if(lines.length)scenes.set(section.id,{lines,active:0,section})
   }
   function show(scene,index){
     if(index===scene.active)return
@@ -29,7 +29,8 @@ export function passages(page){
     if(current&&current!==scene)show(current,0)
     current=scene
     if(!scene)return
-    const ms=phase==='travel'?scene.hold:Math.round(scene.hold*fraction)
+    const hold=Number(scene.section.dataset.hold)
+    const ms=phase==='travel'?hold:Math.round(hold*fraction)
     show(scene,scene.lines.findLastIndex(p=>Number(p.dataset.entrance)<=ms))
   }
 }

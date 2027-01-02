@@ -65,7 +65,9 @@ export function lesson(section, en, focusEnd) {
       group.append(span)
       // The close-up hides this line until the cut. Let it land already
       // inked, without a blank frame between the year and the question.
-      entries.push({span, at: el === heading && at === focusEnd ? 0 : at})
+      const start = el === heading && at === focusEnd ? 0 : at
+      entries.push({span, at: start})
+      if (import.meta.env?.DEV) span.dataset.inkAt = start
     }
     el.replaceChildren(group)
   }

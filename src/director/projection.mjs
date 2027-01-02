@@ -1,3 +1,5 @@
+import timing from './timing.json' with {type:'json'}
+
 // Milliseconds. Text turns quickly. Keep the time needed to follow a
 // transformation, the early voice over the inbox, and the two detail moves.
 // The edit stays identical across languages, viewports and reduced motion.
@@ -21,7 +23,13 @@ const details={'unit-distance-detail':15520,'papers-detail':4540}
 const shortJoins={
   silver:760, footnote:3120, curve:2060, product:860
 }
-export function shotLength(id,hold,short=false){
+export function authoredLength(id,hold,short=false){
   const travel=(short?shortJoins[id]:undefined)??joins[id]??1100
   return {hold:details[id]??hold,travel}
+}
+
+// Saved timing belongs to the cut, independent of language or page geometry.
+export function shotLength(id,hold,short=false){
+  const patch=timing[short?'short':'full'][id]
+  return patch ? {...patch} : authoredLength(id,hold,short)
 }

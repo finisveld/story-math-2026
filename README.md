@@ -168,6 +168,8 @@ The [page camera](src/reader.mjs) uses the same composition for reading, playbac
 
 ## Frame review
 
+Run `yarn film:dev` to open the current reader in [Web Film Studio](WEB-FILM.md#live-studio). Play, scroll the page, seek by chapter or adjust a scene's hold and travel on the same director clock. No offline build or prior export is needed.
+
 For silent MP4 and PNG exports from current source, run `yarn film:prepare`, then `yarn film:picture render --variant zh-full --shot rank --incremental`. See [Web Film](WEB-FILM.md) for setup, verification and the separate 54-second narrated opening.
 
 Run `yarn check:studio` for key frames and `.checks/reader-timing.json` and `.checks/short-timing.json`. The schedules include two interaction close-ups each, for 114 and 56 holds. Compare forward and reverse samples, including two instants in the unit-distance and manuscript overview transitions. Use the same Chrome, viewport and software rendering.

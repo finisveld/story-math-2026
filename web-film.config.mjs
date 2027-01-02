@@ -8,8 +8,34 @@ import {fileURLToPath, pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import profile from './scripts/film-profile.cjs'
 import opening from './scripts/short-opening.cjs'
+import {route} from './src/lib/routes.mjs'
 
 const root = fileURLToPath(new URL('.',import.meta.url))
+// Live Studio uses the reader directly. The default export below remains the
+// capture path, including the separately timed narrated introduction.
+export async function studio({variant}={}){
+  const {lang,cut}=storyEdition(variant)
+  const {studioTiming,studioAudio,sources,prepareStudio}=await import('./scripts/studio.mjs')
+  const {currentClock,getRevision,save}=studioTiming(resolve(root,'src/director/timing.json'),cut)
+  const getAudio=()=>studioAudio(root,lang,cut,currentClock(),matchesAudioClock)
+  const {width,height}=profile(true).pageOptions.viewport
+  const {dev}=await import('astro')
+  const server=await dev({
+    root,logLevel:'silent',server:{host:'127.0.0.1',port:0},
+    vite:{server:{fs:{deny:[
+      '.env','.env.*','*.{crt,pem}','**/.git/**','**/.cache/**','**/.renders/**',
+      '**/.web-film/**','**/private/**','**/research/archive/**','**/research/work/**'
+    ]}}}
+  })
+  const path=route(lang==='en',cut==='short')
+  return {
+    name:'Mathematics in 2026',width,height,fps:30,
+    url:'http://127.0.0.1:'+server.address.port+path+'?studio&live',
+    sources,getAudio,getRevision,save,close:()=>server.stop(),
+    beforeRender:signal=>prepareStudio(root,signal)
+  }
+}
+
 // These pages hold a single illustration. Typing, active figures, scrolling text,
 // the year roll, the caret and the order-sensitive "why" entrance stay live.
 const still = new Set(`variants mail spheres year-2026 first-pages shelves coefficients

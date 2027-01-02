@@ -5,5 +5,8 @@ export default defineConfig({
   server: {host: '127.0.0.1', port: 4398},
   devToolbar: { enabled: false },
   build: {inlineStylesheets: 'always'},
-  vite: {server: {watch: {ignored: ['**/research/**','**/private/**','**/.renders/**','**/.checks/**','**/.yarn/**']}}}
+  vite: {server: {watch: {ignored: [
+    '**/research/**','**/private/**','**/.renders/**','**/.checks/**','**/.yarn/**',
+    '**/.cache/**','**/.web-film/**','**/.release/**'
+  ]}}}
 })

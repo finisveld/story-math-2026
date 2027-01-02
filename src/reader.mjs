@@ -36,6 +36,12 @@ const one = s=>document.querySelector(s)
 const all = s=>[...document.querySelectorAll(s)]
 const en=document.documentElement.lang==='en'
 const page = all('main section')
+const short=document.documentElement.dataset.length==='short'
+const authoredHolds=new Map(page.map(section=>[section.id,Number(section.dataset.hold)]))
+let timingEdits={}
+function lengthOf(id){
+  return timingEdits[id]??shotLength(id,authoredHolds.get(id),short)
+}
 const cohomology=one('#cohomology')
 const beforeNames=cohomology.previousElementSibling.id
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -94,7 +100,8 @@ const titles=one('#titles')
 const beforeTitles=titles?.closest('section').previousElementSibling?.id
 const titleRoll=createTitleRoll(titles)
 let readingTitles=false
-function inspectTitles(){
+function inspectTitles(event){
+  if(event.defaultPrevented)return
   readingTitles=true
   titleRoll.takeOver()
 }
@@ -171,6 +178,7 @@ function position(){
 function measure(keep=null){
   document.documentElement.classList.toggle('screening',!reduce.matches)
   for(const s of page){
+    s.dataset.hold=lengthOf(s.id).hold
     if(isClosing(s.id)||s.id==='answer-line')continue
     const dwell=Number(s.dataset.hold)
     const motion=s.matches('.engraved,.illustrated,[data-beat],[data-focus-end],.year,#title-roll,#unity,#tensor,#powers')
@@ -192,21 +200,19 @@ function measure(keep=null){
     id:el.id,top:el.getBoundingClientRect().top+scrollY,extra:el.hasAttribute('data-extra')
   }))))
   const visible=page.filter(s=>!s.hidden)
-  const short=document.documentElement.dataset.length==='short'
   const rows=[]
   for(const [i,s] of visible.entries()){
     const top=s.offsetTop
     const end=top+Math.max(0,s.offsetHeight-s.firstElementChild.offsetHeight)
     const active=s.hasAttribute('data-detail')
     const kind=passage(s.id,visible[i+1]?.id)
-    const {hold,travel}=shotLength(s.id,Number(s.dataset.hold),short)
-    s.dataset.hold=hold
+    const {hold,travel}=lengthOf(s.id)
     s.dataset.travel=travel
     const rest=reduce.matches||kind==='six'?top:s.id==='last-line'?visible[i+1].offsetTop:end
     const span=rest-top
     rows.push({id:s.id,top,rest:active?top+.39*span:rest,hold,travel})
     if(active){
-      const detail=shotLength(s.id+'-detail',undefined,short)
+      const detail=lengthOf(s.id+'-detail')
       s.dataset.detailTravel=travel
       s.dataset.detailHold=detail.hold
       s.dataset.travel=detail.travel
@@ -420,6 +426,7 @@ for(const type of ['wheel','touchstart','pointerdown'])addEventListener(type,e=>
   if(!e.target.closest('aside,#sound-start')){takeControl();closeNav()}
 },{passive:true})
 addEventListener('keydown',e=>{
+  if(e.defaultPrevented)return
   if(e.key==='Tab'&&!e.shiftKey&&e.target.matches?.('#unit-distance,#title-roll')){
     takeControl()
     printer.show(e.target.id)
@@ -456,6 +463,9 @@ if(!recording)manualCamera=createStoryCamera({
 // Let the camera update its native target before reading its position.
 // Otherwise the first jump after a wheel gesture can repaint the old pose.
 addEventListener('scroll',()=>{
+  // The live bridge paints manual takeovers itself. A delayed event from
+  // scrollTo must not redraw the same scene a second time during playback.
+  if(import.meta.env.DEV&&recording&&window.filmStudio)return
   manual=position()
   if(!recording)tracker.changed()
   update()
@@ -479,18 +489,30 @@ document.fonts.ready.then(()=>measure())
 if(recording){
   const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
   window.mathTiming=()=>({duration:rehearsal.duration,cues:rehearsal.cues.map(c=>({...c}))})
-  // Immediate seeks leave the final paint to the capture compositor.
-  window.mathDirectorFrame=async (ms,immediate=false)=>{
-    await document.fonts.ready
-    if(!immediate)await nextFrame()
+  function present(ms,manual=false){
     free=false
     const {cursor,y}=rehearsal.frame(ms)
     printer.frame(cursor)
     document.documentElement.style.setProperty('--caret',cursor.ms%1240<620?'1':'0')
-    scrollTo(0,y)
+    if(!manual)scrollTo(0,y)
     update()
+    return {...cursor,y:scrollY}
+  }
+  // Immediate seeks leave the final paint to the capture compositor.
+  window.mathDirectorFrame=async (ms,immediate=false)=>{
+    await document.fonts.ready
+    if(!immediate)await nextFrame()
+    const cursor=present(ms)
     if(!immediate)await nextFrame()
     return {...cursor,y:scrollY}
+  }
+  if(import.meta.env.DEV&&address.searchParams.has('live')){
+    Promise.all([import('./director/live.mjs'),document.fonts.ready]).then(([{connect}])=>{
+      connect({
+        short, labels, present, clock:()=>rehearsal,
+        apply(edits){timingEdits=edits;measure()}
+      })
+    })
   }
 }else if(!entry&&address.searchParams.has('play')&&!address.hash){
   // Opt-in preview links use the normal Play control. Never take the page

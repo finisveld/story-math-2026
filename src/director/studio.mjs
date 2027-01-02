@@ -6,7 +6,7 @@ export function studio(rows, reduced = false) {
   const starts = [];
   let start = 0;
   for (const { id, hold, travel = 0 } of rows) {
-    starts.push({ id, ms: start });
+    starts.push({ id, ms: start, hold, travel });
     start += hold + travel;
   }
 
@@ -17,9 +17,9 @@ export function studio(rows, reduced = false) {
 
   return {
     duration: clock.duration,
-    get cues() {
-      return starts.map(cue => ({ ...cue }));
-    },
+    get cues() { return starts.map(({ id, ms }) => ({ id, ms })); },
+    get scenes() { return starts.map(scene => ({ ...scene })); },
+    fromScroll(y) { return clock.seek(y).ms; },
     frame,
   };
 }
