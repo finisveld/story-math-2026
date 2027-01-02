@@ -54,7 +54,17 @@ export function geometryNames(section){
     const w=box.width,h=Math.min(box.height,innerHeight)
     const size=parseFloat(getComputedStyle(stage).fontSize)
     const gap=en?size*.221:0
+    // A worker can remeasure mid-title. Measure each English line in its
+    // own case, independent of the words last painted on this page.
+    if(rewrite&&en){
+      type[3].style.textTransform='none'
+      type[5].style.textTransform='none'
+    }
     const widths=type.map(el=>parseFloat(getComputedStyle(el).width))
+    function recase(i,style){
+      type[i].style.textTransform=style
+      widths[i]=parseFloat(getComputedStyle(type[i]).width)
+    }
     function set(ids){
       const length=ids.reduce((n,i)=>n+widths[i],0)+gap*(ids.length-1)
       let x=-length/2
@@ -64,7 +74,9 @@ export function geometryNames(section){
     }
     const a=set(rewrite?[0,1,2]:[0])
     const b=rewrite?set([3,tensor,2]):a
+    if(rewrite&&en)recase(3,'lowercase')
     const c=rewrite?set([4,5,3,6]):a
+    if(rewrite&&en)recase(5,'capitalize')
     const final=rewrite?set([5,3,6]):a
     const scale=Math.min(1,w*.88/Math.max(a.length,b.length,c.length))
     const land=parseFloat(getComputedStyle(heading).fontSize)/size

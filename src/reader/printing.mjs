@@ -38,7 +38,7 @@ export function printing(page,reduce,recording,isPlaying,callback=null,reveal=nu
     const row=addRow(s.id,s)
     if(s.dataset.detail!=null)addRow(s.id+'-detail',s)
     const focus=closeup(s)
-    const beat=cues?.get(s)??lesson(s,en)
+    const beat=cues?.get(s)??lesson(s,en,focus?.tail)
     if(focus)s.dataset.focusEnd=String(focus.tail)
     if(beat&&!beat.typed){
       row.stop={s,beat,focus,letters:[],duration:0,end:0,last:-1}

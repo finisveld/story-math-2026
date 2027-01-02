@@ -29,7 +29,7 @@ function workbooks(section, en) {
 
 // Place the final lines once. Each phrase has its own clock, independent of
 // the line breaks, and remains readable in print and with reduced motion.
-export function lesson(section, en) {
+export function lesson(section, en, focusEnd) {
   if (section.id === 'unity') return workbooks(section, en)
   const heading = section.querySelector('.words .prompt')
   const copy = section.querySelector('.words .answer')
@@ -63,7 +63,9 @@ export function lesson(section, en) {
         }
       }
       group.append(span)
-      entries.push({span, at})
+      // The close-up hides this line until the cut. Let it land already
+      // inked, without a blank frame between the year and the question.
+      entries.push({span, at: el === heading && at === focusEnd ? 0 : at})
     }
     el.replaceChildren(group)
   }

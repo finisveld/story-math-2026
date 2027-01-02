@@ -1,6 +1,6 @@
 import {connectStages,pinStage} from './shot-settle.mjs'
 import {track,reelFor} from './track.mjs'
-import {node,blue,dark} from './stage.mjs'
+import {node,blue,dark,paper} from './stage.mjs'
 import {cuts} from './cuts.mjs'
 import {margin} from './margin.mjs'
 import {medal} from './medal.mjs'
@@ -15,18 +15,23 @@ const reels={dawn,discovery,proof,fluids,manuscripts,finale}
 const named={medal,...cuts}
 const tone=el=>el.matches('.year,.blue')?blue:el.matches('.gold,.wall')?dark:'transparent'
 
+// The reader paints the new frame before releasing the old camera move.
+// Only the opening's custom properties belong to the camera. Keep current
+// scene variables, including removals, when undoing the temporary styles.
+const sceneVariable=name=>name.startsWith('--')&&!name.startsWith('--opening-')
 function saveStyles(elements){
   const styles=elements.map(el=>[el,el.getAttribute('style')])
   return ()=>{
     for(const [el,css] of styles){
       if(el.getAttribute('style')===css)continue
-      // The camera moves the figure. Its diagram and canvas share a
-      // frame-dependent mix which can change before this join is released.
-      const live=el.localName==='figure'?'--tables':el.localName==='article'?'--read-in':null
-      const value=live&&el.style.getPropertyValue(live)
+      const live=new Map()
+      for(const name of el.style)if(sceneVariable(name))live.set(name,el.style.getPropertyValue(name))
       if(css===null)el.removeAttribute('style')
       else el.setAttribute('style',css)
-      if(live)el.style.setProperty(live,value)
+      for(const name of Array.from(el.style)){
+        if(sceneVariable(name)&&!live.has(name))el.style.removeProperty(name)
+      }
+      for(const [name,value] of live)el.style.setProperty(name,value)
     }
   }
 }
@@ -179,7 +184,10 @@ export function camera(page){
     else dock()
     if(!moving){
       stop()
-      stock.style.background=hit?tone(hit.next&&y>=hit.row.end-.51?hit.next.el:hit.row.el):'transparent'
+      // A rounded scroll position can land before the title clock changes.
+      // Cover the outgoing blue window edge with the receiving page's paper.
+      const ground=hit&&tone(hit.next&&y>=hit.row.end-.51?hit.next.el:hit.row.el)
+      stock.style.background=ground==='transparent'?paper:ground||'transparent'
       return
     }
     if(active?.row!==hit.row){

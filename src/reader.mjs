@@ -91,6 +91,7 @@ function expose(progress){
 const lens=camera(page)
 let player,frame,rehearsal,running=false
 const titles=one('#titles')
+const beforeTitles=titles?.closest('section').previousElementSibling?.id
 const titleRoll=createTitleRoll(titles)
 let readingTitles=false
 function inspectTitles(){
@@ -106,7 +107,10 @@ function projectCue(cursor){
     (cursor.id===beforeNames&&cursor.phase==='travel'&&cursor.fraction>.52)
   document.documentElement.classList.toggle('title-view',quiet)
   if(cursor.id!=='title-roll')readingTitles=false
-  titleRoll.update(cursor,readingTitles?'read':'auto')
+  // During the incoming scroll the first rows are already visible. A render
+  // worker may have visited the end of the list on its preceding frame.
+  if(cursor.phase==='travel'&&cursor.id===beforeTitles)titleRoll.update({id:'title-roll',phase:'hold',fraction:0})
+  else titleRoll.update(cursor,readingTitles?'read':'auto')
   showPassage(cursor)
   house.draw(cursor)
   if(isClosing(cursor.id)){
@@ -173,7 +177,9 @@ function measure(keep=null){
     // Leave at least half a screen of scroll per change of paragraph.
     const reading=s.querySelectorAll('[data-entrance]').length*55
     const length=s.hasAttribute('data-detail')?215:motion?Math.max(reading,Math.min(135,Math.max(36,Math.round(dwell/170)))):0
-    s.style.minHeight=reduce.matches?'':(100+length)+'svh'
+    // Align the recording with the integer offsets used for camera stops.
+    const height=(100+length)+'svh'
+    s.style.minHeight=reduce.matches?'':recording?'round(up,'+height+',1px)':height
   }
   lens.measure(reduce.matches)
   limit=maximum()
@@ -201,6 +207,7 @@ function measure(keep=null){
     rows.push({id:s.id,top,rest:active?top+.39*span:rest,hold,travel})
     if(active){
       const detail=shotLength(s.id+'-detail',undefined,short)
+      s.dataset.detailTravel=travel
       s.dataset.detailHold=detail.hold
       s.dataset.travel=detail.travel
       rows.push({id:s.id+'-detail',top:reduce.matches?end:top+.57*span,rest:reduce.matches?end:rest,...detail})

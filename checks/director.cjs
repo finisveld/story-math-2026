@@ -43,11 +43,12 @@ try{
       }
       step(duration/2)
       if(['unit-distance','papers'].includes(s.id)){
-        step(2100)
+        const half=Number(s.dataset.detailTravel)/2
+        step(half)
         if(long&&s.id==='unit-distance'){
           click('#gear');step(120000);click('#gear');click('#play')
         }
-        step(2100)
+        step(half)
         if(!long&&s.id==='unit-distance'&&q('#plane line.extra'))bad.push('early diagonal')
         step(1450)
         if(s.id==='unit-distance'&&q('.keys output').textContent!=='5 条线')bad.push('slant')

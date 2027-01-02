@@ -53,7 +53,7 @@ Use `yarn film:dev rank --variant zh-full` for a simple local playback view. For
 
 ## Check the change
 
-- `yarn film:check` compares first, middle and last poses of each declared hold and checks immediate and reverse seeks across the regular editions.
+- `yarn film:check` compares the first, middle and last poses of each declared hold across the four regular editions. It also jumps from a transition into a later block of the incoming shot. Its first frame must match a clean seek, including the lesson text. The English title must keep its spacing after reflow.
 - `yarn film:scope --video` checks the narrated clocks and body keys in both languages. It compares every decoded frame around each splice and perturbs a temporary copy of an English reader.
 - Only measured content inside `rank` and `steps` has local scope. Such a change invalidates the shot and both neighbors. A shared style, font, layout, clock or adapter change expands the scope. A new motion must be removed from the still set until its stationary intervals are known.
 - Keep the opening move, carets, year roll, reveals and transitions live. Inspect the actual first moving frame and verify any new hold or narrowed dependency. Sample the end of each changed cut.
@@ -67,3 +67,11 @@ yarn film zh short --candidate --encoder nvenc --workers 2
 ```
 
 This produces a local 4K screening in `.web-film/screenings/zh-short/`, including the opening, captions, chapter sheet and receipts. Use `en` or `full` as needed. Choose `--encoder x264` for software encoding. The story still owns the sound mix, text, subtitle checks, chapter marks and delivery checks. Use `yarn film <lang> <cut>` or `yarn film:master <lang> <cut>` for the standard destination. Earlier scripts may still pass `--picture web-film`. The removed JPEG recorder cannot be selected. Keep `--candidate` on review jobs to protect the destinations of the ordinary narration workflow.
+
+For a feature, check the finished MP4 against the matching prepared reader. Use `en-full` and the English file for the other language.
+
+```powershell
+yarn film:check --variant zh-full --movie .web-film/screenings/zh-full/math-2026-full-zh-moss.mp4
+```
+
+This decodes the reading intervals in `arithmetic`, `steps`, `cap-limit` and `gold`. It measures the phrases in the reader and flags a loss of at least half their ink. It also compares the last frame of `everything` with the first of `last-j` to catch a flash of the outgoing blue background. Reported frame numbers are zero-based. Review the rest of the screening for motion and pacing.
